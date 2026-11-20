@@ -1,0 +1,5 @@
+tf,horizon,variant,train_rows,val_rows,inner_train_end,disc_end,frozen_threshold,val_accepted,conf_auc_diagnostic,decision_trades
+H1,16,H2|H1|h16,6788,2931,6975,9965,0.54,True,0.5063302963501275,470
+H1,32,H2|H1|h32,6772,2931,6975,9965,0.56,True,0.5048246968216459,235
+H4,16,H2|H4|h16,1550,684,1785,2551,,False,0.5105953518788671,0
+H4,32,H2|H4|h32,1536,684,1785,2551,,False,0.5739057396305668,0

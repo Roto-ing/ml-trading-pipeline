@@ -1,0 +1,44 @@
+{
+  "audit_families_kept": [
+    "session"
+  ],
+  "decision": {
+    "chosen": null,
+    "reason": "ningún experimento supera todas las puertas OOS del desarrollo (expectativa neta, límite inferior 95 %, PF, folds, costes ×1.5/×2, DSR, Reality Check); el holdout sellado no se abrió",
+    "state": "ABSTAIN"
+  },
+  "decision_counts": {
+    "ABSTAIN": 682,
+    "REJECTED": 248
+  },
+  "fingerprint": {
+    "cut_time": "2026-01-20 13:30:00+00:00",
+    "feature_version": "alpha-features-v2",
+    "hashes": {
+      "dxy_m15_mt5.csv": "5d872db5035370b5141a7cafc3ba3617caa6d09d7120216e35b1a6ebb9c6dca0",
+      "eurusd_m15_mt5.csv": "c806009ff7948d907c76da801449a1dc625d5429e0e79244c2a2d24525e4ffcb",
+      "gbpusd_m15_mt5.csv": "9cb1e643497e44baca4f550e0ec6e890714c17143b2af745d1a43a369c3948f5",
+      "usdjpy_m15_mt5.csv": "b915c62f45434f8f0a0b026ea50df7b58d4134cda194dbd990ad19e6f1933a68"
+    },
+    "hold_start": 79999,
+    "n_dev": 79973,
+    "rows": 99999
+  },
+  "holdout": null,
+  "holdout_looks_total": 1,
+  "n_candidates_tested": 200880,
+  "n_experiments": 930,
+  "reality_check": {
+    "T": 506,
+    "best_mean": 0.011824071690979892,
+    "best_t": 1.7347123478895128,
+    "mean_block": 10.0,
+    "n_boot": 2000,
+    "n_strategies": 187,
+    "rc_p": 0.9805097451274363,
+    "spa_p": 0.9225387306346826
+  },
+  "run_id": "20261108T040409Z",
+  "runtime_seconds": 2283.7,
+  "trials_sr_std": 0.2554028441457247
+}

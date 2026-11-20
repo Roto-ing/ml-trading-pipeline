@@ -1,0 +1,45 @@
+! ===== SW3 - Cisco 2960 =====
+enable
+configure terminal
+hostname SW3
+no ip domain-lookup
+enable secret CambiarEstaClave!
+!
+vlan 30
+ name ALMACENAMIENTO
+vlan 31
+ name VISUALIZACION
+vlan 40
+ name ANALISTAS
+!
+interface range FastEthernet0/1 - 4
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+!
+interface range FastEthernet0/5 - 8
+ switchport mode access
+ switchport access vlan 31
+ spanning-tree portfast
+!
+interface range FastEthernet0/9 - 24
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+!
+interface GigabitEthernet0/1
+ description TRUNK a R3 G0/0
+ switchport mode trunk
+ switchport trunk allowed vlan 30,31,40
+!
+interface Vlan40
+ ip address 172.16.0.126 255.255.255.128
+ no shutdown
+!
+ip default-gateway 172.16.0.1
+!
+line vty 0 4
+ password CambiarEstaClave!
+ login
+end
+write memory

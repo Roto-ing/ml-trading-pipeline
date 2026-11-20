@@ -1,0 +1,16 @@
+feature,family,mean_abs_shap
+dist_ema_200,trend,0.07861831474970217
+x_gbpusd_corr_96,cross,0.05496575806699891
+tickvol_z96,vol,0.05452139764005963
+x_usdjpy_rv_ratio,cross,0.05040077767238233
+x_dxy_rv_ratio,cross,0.040603269253494494
+dist_prev_day_low,levels,0.03978544118962605
+x_eur_vs_gbp_16,cross,0.037111693036916256
+rv_96,vol,0.03575293310991023
+x_gbpusd_rv_ratio,cross,0.03392424804721834
+ret_2,ret,0.031766027293905
+x_eur_vs_jpy_96,cross,0.031439420396088755
+x_eur_vs_dxy_96,cross,0.030744307681617233
+hour_cos,session,0.029125463890653357
+dist_prev_week_high,levels,0.028360024547984624
+dist_prev_week_low,levels,0.02788071930181513

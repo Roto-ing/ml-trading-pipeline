@@ -1,0 +1,307 @@
+{
+ "schema": 1,
+ "entries": [
+  {
+   "id": "ecb_policy_rates",
+   "file": "data/external/macro/ecb_policy_rates.csv",
+   "sha256": "bc9c1e504f02ec7afe1e1a50dd7f820abd6683e36a91b10b3d0e863c479e5c3d",
+   "bytes": 439505,
+   "rows": 1863,
+   "columns": [
+    "series_id",
+    "kind",
+    "observation_date",
+    "value",
+    "unit",
+    "available_at",
+    "anchor_pre_window",
+    "vintage_status",
+    "slow_regime_only",
+    "source",
+    "title"
+   ],
+   "downloaded_utc": "2026-11-08T06:57:48.411984+00:00",
+   "status": "obtained",
+   "source": "BCE — ECB Data Portal (API SDMX pública)",
+   "endpoint": "https://data-api.ecb.europa.eu/service/data/<flujo>/<clave>?format=csvdata&startPeriod=2015-01-01",
+   "series": {
+    "ECB_DFR": "FM/B.U2.EUR.4F.KR.DFR.LEV",
+    "ECB_MRO": "FM/B.U2.EUR.4F.KR.MRR_FR.LEV",
+    "ESTR": "EST/B.EU000A2X2A25.WT"
+   },
+   "sources": [
+    {
+     "series_id": "ECB_DFR",
+     "url": "https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.4F.KR.DFR.LEV?format=csvdata&startPeriod=2015-01-01",
+     "raw": "data/external/macro/raw/ecb_sdmx_ecb_dfr/20261108T065744025095Z/payload.csv",
+     "sha256": "2eacfa8315e4d375155b21bd1cd4f21bfdb7d34198eb3797d7501c844f8fee13",
+     "bytes": 7278
+    },
+    {
+     "series_id": "ECB_MRO",
+     "url": "https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.4F.KR.MRR_FR.LEV?format=csvdata&startPeriod=2015-01-01",
+     "raw": "data/external/macro/raw/ecb_sdmx_ecb_mro/20261108T065745825113Z/payload.csv",
+     "sha256": "b8851919b92c074993d3997596d02821a1372b6a6f79a34b31dbe87c7df77ba3",
+     "bytes": 8981
+    },
+    {
+     "series_id": "ESTR",
+     "url": "https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?format=csvdata&startPeriod=2015-01-01",
+     "raw": "data/external/macro/raw/ecb_sdmx_estr/20261108T065748312289Z/payload.csv",
+     "sha256": "4bfcb7322ec9fff03654fb16c9408aac2ac7ee7bd41fc47a2e9e9f3dc15425c6",
+     "bytes": 564756
+    }
+   ],
+   "license_terms": "Copyright © Banco Central Europeo. Su web permite el uso libre de la información obtenida directamente de ella citando al BCE como fuente (https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). El BCE no cobra ni licencia el uso del €STR.",
+   "timezone": "UTC (observation_date = fecha civil de la serie; available_at en UTC)",
+   "historical_availability": "Serie histórica completa desde la fecha pedida; DFR/MRO fechadas por entrada en vigor; €STR por fecha de referencia.",
+   "availability_rule": "Instante UTC más temprano de conocimiento, **conservador**.\n\n* Tipos de política (DFR, MRO): la fecha de la serie es la de entrada en vigor (``with effect from``), posterior o igual al anuncio (14:15 CET del día de la reunión).\n  Se toma el **final** de esa fecha (00:00 UTC del día siguiente): nunca antes del anuncio real.\n* €STR: la tasa de la fecha de referencia *D* se publica el siguiente día hábil TARGET a las 8:00 CET; se usa la siguiente fecha con observación de la propia serie\n  (día hábil TARGET real, incluidos festivos) a las 09:00 UTC; para la última observación, el siguiente día laborable a las 09:00 UTC.\n",
+   "intended_use": "Régimen de tasas (slow_regime_only): solo variables diarias/semanales, nunca decisión intradía alrededor de un anuncio.",
+   "vintage_status": "not_revised_by_construction (decisiones de política; €STR no se revisa salvo correcciones excepcionales: tratada como slow_regime_only)",
+   "contains_revised_data": false,
+   "contains_first_release": true,
+   "requires_api_key": false,
+   "attribution": "Fuente: Banco Central Europeo, ECB Data Portal."
+  },
+  {
+   "id": "economic_calendar_first_release",
+   "file": "data/external/macro/economic_calendar_first_release.csv",
+   "sha256": "acb80a937886f3b91519d7369c340c33b558aebaee09151ff64a60396ebb01a3",
+   "bytes": 78378,
+   "rows": 141,
+   "columns": [
+    "event_id",
+    "event",
+    "event_group",
+    "country",
+    "release_time",
+    "available_at",
+    "actual",
+    "consensus",
+    "previous",
+    "actual_is_first_release",
+    "first_release_verified",
+    "consensus_available",
+    "surprise_route_eligible",
+    "scheduled",
+    "meeting_kind",
+    "coverage_start",
+    "coverage_end",
+    "schedule_known_lead_days_min",
+    "release_time_basis",
+    "source",
+    "source_url",
+    "license_terms"
+   ],
+   "downloaded_utc": "2026-11-08T07:01:31.847555+00:00",
+   "status": "obtained",
+   "source": "Calendarios oficiales: Reserva Federal (FOMC) y BEA",
+   "sources": [
+    {
+     "id": "fed_fomc_calendar",
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+     "raw": "data/external/macro/raw/fed_fomc_calendar/20261108T070127655633Z/payload.html",
+     "sha256": "4983fc8a903eae2cef2df08b54c5f0c5dec71c17705fce158be97d2d1a74667c",
+     "meetings_parsed": 57
+    },
+    {
+     "id": "fed_fomc_hist_2019",
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2019.htm",
+     "raw": "data/external/macro/raw/fed_fomc_hist_2019/20261108T070129164037Z/payload.html",
+     "sha256": "de42ab28ca37019f450cb720c11c966fe9853a0f9200e0fd750d82cacc70704c",
+     "meetings_parsed": 9
+    },
+    {
+     "id": "fed_fomc_hist_2020",
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2020.htm",
+     "raw": "data/external/macro/raw/fed_fomc_hist_2020/20261108T070130674955Z/payload.html",
+     "sha256": "345ac6ca1936b92a4d41f05f3fa7bd8c35ffc95160f704f3979a0974cef1d0ff",
+     "meetings_parsed": 14
+    },
+    {
+     "id": "bea_release_dates_json",
+     "url": "https://apps.bea.gov/API/signup/release_dates.json",
+     "raw": "data/external/macro/raw/bea_release_dates_json/20261108T070131787771Z/payload.json",
+     "sha256": "5774525c10ec63520b36b7647a11fad4d192f5d1d609074109f692acd29ce721",
+     "events_parsed": 70
+    }
+   ],
+   "endpoint": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm · https://www.federalreserve.gov/monetarypolicy/fomchistorical{year}.htm · https://apps.bea.gov/API/signup/release_dates.json",
+   "license_terms": "Obra del Gobierno de EE. UU./Reserva Federal; contenido público de federalreserve.gov. Las páginas de calendario no declaran restricciones de acceso automatizado; se hicieron peticiones puntuales con pausa y User-Agent genérico. Hora del comunicado verificada: «For release at 2:00 p.m. EST/EDT» (comunicados 2024-07-31 y 2026-01-28). | Información pública del Bureau of Economic Analysis (apps.bea.gov, «Machine-Readable Format JSON» enlazado desde https://www.bea.gov/news/schedule). Obra del Gobierno de EE. UU.",
+   "timezone": "UTC (release_time y available_at); las horas locales ET se convierten con el cambio horario de Nueva York",
+   "historical_availability": "FOMC: todas las reuniones programadas 2019–2027 (el calendario se publica con >1 año de antelación). BEA: solo 2025–2027. NO incluye BLS (HTTP 403 a clientes automatizados), BCE, Eurostat, PMI ni comercio minorista (sin fuente oficial verificable y legítima).",
+   "availability_rule": "available_at = release_time + 1 min (latencia mínima); schedule_known_lead_days_min = 7 días: las variables «horas hasta el próximo evento» se limitan a 7 días.",
+   "intended_use": "Ruta scheduled_event_features (tipo y hora conocidos de antemano). NO hay consenso ni valor actual: la ruta release_surprise_features queda DESACTIVADA (consensus_available=False en todas las filas).",
+   "vintage_status": "schedule_only (sin valores publicados: no hay revisiones que filtrar)",
+   "contains_revised_data": false,
+   "contains_first_release": false,
+   "requires_api_key": false,
+   "excluded_meetings": [
+    {
+     "year": 2025,
+     "label": "August 22 (notation vote)",
+     "kind": "notation_vote",
+     "decision_date": "2025-08-22",
+     "has_sep": false,
+     "statement_link": "/newsevents/pressreleases/monetary20250822a.htm",
+     "minutes_release": NaN,
+     "reason": "kind=notation_vote"
+    },
+    {
+     "year": 2019,
+     "label": "October 4 (unscheduled)",
+     "kind": "unscheduled",
+     "decision_date": "2019-10-04",
+     "has_sep": false,
+     "statement_link": "/newsevents/pressreleases/monetary20191011a.htm",
+     "minutes_release": NaN,
+     "reason": "kind=unscheduled"
+    },
+    {
+     "year": 2020,
+     "label": "March 2 (unscheduled)",
+     "kind": "unscheduled",
+     "decision_date": "2020-03-02",
+     "has_sep": false,
+     "statement_link": "/newsevents/pressreleases/monetary20200303a.htm",
+     "minutes_release": NaN,
+     "reason": "kind=unscheduled"
+    },
+    {
+     "year": 2020,
+     "label": "March 15 (unscheduled)",
+     "kind": "unscheduled",
+     "decision_date": "2020-03-15",
+     "has_sep": false,
+     "statement_link": "/newsevents/pressreleases/monetary20200315a.htm",
+     "minutes_release": "2020-04-08",
+     "reason": "kind=unscheduled"
+    },
+    {
+     "year": 2020,
+     "label": "March 17-18 (cancelled)",
+     "kind": "cancelled",
+     "decision_date": "2020-03-18",
+     "has_sep": false,
+     "statement_link": NaN,
+     "minutes_release": NaN,
+     "reason": "kind=cancelled"
+    },
+    {
+     "year": 2020,
+     "label": "March 19 (notation vote)",
+     "kind": "notation_vote",
+     "decision_date": "2020-03-19",
+     "has_sep": false,
+     "statement_link": NaN,
+     "minutes_release": NaN,
+     "reason": "kind=notation_vote"
+    },
+    {
+     "year": 2020,
+     "label": "March 23 (notation vote)",
+     "kind": "notation_vote",
+     "decision_date": "2020-03-23",
+     "has_sep": false,
+     "statement_link": "/newsevents/pressreleases/monetary20200323a.htm",
+     "minutes_release": NaN,
+     "reason": "kind=notation_vote"
+    },
+    {
+     "year": 2020,
+     "label": "March 31 (notation vote)",
+     "kind": "notation_vote",
+     "decision_date": "2020-03-31",
+     "has_sep": false,
+     "statement_link": "/newsevents/pressreleases/monetary20200331a.htm",
+     "minutes_release": NaN,
+     "reason": "kind=notation_vote"
+    },
+    {
+     "year": 2020,
+     "label": "August 27 (notation vote)",
+     "kind": "notation_vote",
+     "decision_date": "2020-08-27",
+     "has_sep": false,
+     "statement_link": "/newsevents/pressreleases/monetary20200827a.htm",
+     "minutes_release": NaN,
+     "reason": "kind=notation_vote"
+    }
+   ]
+  },
+  {
+   "id": "bls_schedule_2019_2026",
+   "file": null,
+   "status": "not_obtained",
+   "source": "BLS — calendario oficial",
+   "endpoint": "https://www.bls.gov/schedule/{year}/home.htm",
+   "reason": "HTTP 403 al cliente automatizado (User-Agent genérico). Política: no eludir la barrera anti-bots ni usar un navegador para esquivarla; BLS pide contacto en el User-Agent y no se usa el correo del usuario sin su permiso.",
+   "parser_ready": "parse_bls_schedule_html",
+   "intended_use": "NFP, desempleo y CPI de EE. UU. (08:30 ET)",
+   "license_terms": "Contenido público del BLS; actividad robótica excesiva prohibida.",
+   "downloaded_utc": null,
+   "sha256": null,
+   "bytes": 0,
+   "rows": 0,
+   "columns": []
+  },
+  {
+   "id": "ecb_meeting_calendar",
+   "file": null,
+   "status": "not_obtained",
+   "reason": "El calendario oficial de reuniones del BCE solo lista reuniones futuras; usar solo las fechas con cambio de tipos codificaría el resultado (sesgo de selección).",
+   "downloaded_utc": null,
+   "sha256": null,
+   "bytes": 0,
+   "rows": 0,
+   "columns": []
+  },
+  {
+   "id": "eurostat_release_calendar",
+   "file": null,
+   "status": "not_obtained",
+   "reason": "Sin fuente histórica máquina-legible verificada (el calendario es JS y el .ics solo es prospectivo).",
+   "downloaded_utc": null,
+   "sha256": null,
+   "bytes": 0,
+   "rows": 0,
+   "columns": []
+  },
+  {
+   "id": "pmi_retail_sales_ez_cpi",
+   "file": null,
+   "status": "not_obtained",
+   "reason": "Sin fuente oficial gratuita: PMI (S&P Global/ISM) es comercial; ventas minoristas las publica el Census (no autorizado); IPC/PIB/paro de la zona euro requieren Eurostat.",
+   "downloaded_utc": null,
+   "sha256": null,
+   "bytes": 0,
+   "rows": 0,
+   "columns": []
+  },
+  {
+   "id": "fred_policy_rates",
+   "file": "data/external/macro/fred_policy_rates.csv",
+   "status": "not_obtained",
+   "source": "FRED/ALFRED (St. Louis Fed)",
+   "reason": "No hay FRED_API_KEY en .env/entorno. La API de FRED exige clave propia (gratuita: https://fredaccount.stlouisfed.org/apikeys) y los términos de su web prohíben extraer datos con scripts; por eso no se usó fredgraph.csv. Además sus términos resumidos restringen el uso para ML: pendiente de confirmación del usuario.",
+   "license_terms": "Términos de FRED (https://fred.stlouisfed.org/legal/): su web prohíbe extraer datos con scripts y almacenar contenido sin permiso; la API oficial exige clave propia y el aviso «This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.». Las series con «Copyright» en sus notas pertenecen a terceros. Los términos resumidos también restringen el uso del contenido para desarrollar/entrenar software o aprendizaje automático: confirmar el alcance antes de usar estas series en cualquier modelo.",
+   "intended_use": "Régimen de tasas (slow_regime_only)",
+   "requires_api_key": true,
+   "series_planned": [
+    "DFF",
+    "DFEDTARU",
+    "DFEDTARL",
+    "SOFR",
+    "DGS3MO",
+    "DGS2",
+    "DGS5",
+    "DGS10"
+   ],
+   "downloaded_utc": null,
+   "sha256": null,
+   "bytes": 0,
+   "rows": 0,
+   "columns": []
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "feature_names": [
+    "h4_rsi_14",
+    "volume_zscore",
+    "d1_rsi_14",
+    "adx_14"
+  ],
+  "feature_dtypes": {
+    "h4_rsi_14": "float64",
+    "volume_zscore": "float64",
+    "d1_rsi_14": "float64",
+    "adx_14": "float64"
+  },
+  "feature_config": {
+    "sma_fast": 40,
+    "sma_slow": 200,
+    "ema_fast": 48,
+    "ema_slow": 104,
+    "macd_signal": 36,
+    "rsi_period": 14,
+    "bb_period": 80,
+    "bb_std": 2.0,
+    "atr_period": 56,
+    "volume_period": 80,
+    "correlation_threshold": 0.9,
+    "frac_diff_d": 0.4,
+    "frac_diff_threshold": 0.0001,
+    "cmf_period": 20,
+    "mda_pruning": true,
+    "mda_max_features": 8
+  }
+}

@@ -1,0 +1,402 @@
+{
+ "available": true,
+ "meta": {
+  "symbol": "EURUSDz",
+  "symbol_info": {
+   "digits": 5,
+   "point": 1e-05,
+   "spread": 6,
+   "spread_float": true,
+   "trade_contract_size": 100000.0,
+   "swap_long": -5.6,
+   "swap_short": 0.0,
+   "swap_mode": 1,
+   "trade_stops_level": 0,
+   "trade_freeze_level": 0,
+   "trade_calc_mode": 0,
+   "trade_exemode": 2,
+   "volume_min": 0.01,
+   "volume_max": 200.0,
+   "volume_step": 0.01,
+   "currency_profit": "USD",
+   "path": "Zero\\Forex\\EURUSDz"
+  },
+  "account": {
+   "trade_mode": 0,
+   "leverage": 2000,
+   "currency": "USD",
+   "company": "Exness Technologies Ltd",
+   "margin_mode": 2,
+   "trade_allowed": true,
+   "commission_blocked": 0.0
+  }
+ },
+ "n_ticks": 30877,
+ "first_tick_in_samples": "2026-01-07 00:41:01.225000+00:00",
+ "days_sampled": 40,
+ "overall": {
+  "n_ticks": 30877.0,
+  "mean": 0.017333290151245195,
+  "median": 0.0,
+  "p90": 0.0,
+  "p99": 0.0,
+  "max": 3.20000000000098,
+  "frac_gt_0": 0.00952165041940603
+ },
+ "by_hour": [
+  {
+   "hour": 0,
+   "n_ticks": 825,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 1,
+   "n_ticks": 1148,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 2,
+   "n_ticks": 938,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 3,
+   "n_ticks": 629,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 4,
+   "n_ticks": 590,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 5,
+   "n_ticks": 672,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 6,
+   "n_ticks": 1308,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 7,
+   "n_ticks": 1795,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 8,
+   "n_ticks": 1557,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 9,
+   "n_ticks": 1223,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 10,
+   "n_ticks": 1285,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 11,
+   "n_ticks": 1312,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 12,
+   "n_ticks": 2043,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 13,
+   "n_ticks": 2452,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 14,
+   "n_ticks": 2993,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 15,
+   "n_ticks": 2408,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 16,
+   "n_ticks": 1787,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 17,
+   "n_ticks": 1340,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 18,
+   "n_ticks": 1581,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 19,
+   "n_ticks": 1419,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 20,
+   "n_ticks": 624,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  {
+   "hour": 21,
+   "n_ticks": 337,
+   "mean": 1.1059347181008876,
+   "median": 1.1999999999989797,
+   "p90": 2.100000000000435,
+   "p99": 2.2999999999995246,
+   "max": 2.300000000001745,
+   "frac_gt_0": 0.6320474777448071
+  },
+  {
+   "hour": 22,
+   "n_ticks": 288,
+   "mean": 0.5624999999999997,
+   "median": 0.0,
+   "p90": 2.6999999999999247,
+   "p99": 3.1000000000003247,
+   "max": 3.20000000000098,
+   "frac_gt_0": 0.2777777777777778
+  },
+  {
+   "hour": 23,
+   "n_ticks": 323,
+   "mean": 0.0015479876160954635,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.4999999999988347,
+   "frac_gt_0": 0.0030959752321981426
+  }
+ ],
+ "by_weekday": [
+  {
+   "weekday": 0,
+   "n_ticks": 5872,
+   "mean": 0.013147138964574544,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 2.100000000000435,
+   "frac_gt_0": 0.008174386920980926
+  },
+  {
+   "weekday": 1,
+   "n_ticks": 3609,
+   "mean": 0.056580770296491154,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 2.100000000000435,
+   "max": 2.300000000001745,
+   "frac_gt_0": 0.02798559157661402
+  },
+  {
+   "weekday": 2,
+   "n_ticks": 8818,
+   "mean": 0.017498298933996688,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.4999999999988347,
+   "max": 2.9999999999996696,
+   "frac_gt_0": 0.010206396008165117
+  },
+  {
+   "weekday": 3,
+   "n_ticks": 8702,
+   "mean": 0.011434153068259805,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 3.20000000000098,
+   "frac_gt_0": 0.006320386118133762
+  },
+  {
+   "weekday": 4,
+   "n_ticks": 3876,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  }
+ ],
+ "by_session": {
+  "asia": {
+   "n_ticks": 6110,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  "londres": {
+   "n_ticks": 7172,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  "solape_ny": {
+   "n_ticks": 9896,
+   "mean": 0.0,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "frac_gt_0": 0.0
+  },
+  "tarde": {
+   "n_ticks": 7699,
+   "mean": 0.06951552149629794,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 2.100000000000435,
+   "max": 3.20000000000098,
+   "frac_gt_0": 0.03818677750357189
+  }
+ },
+ "by_vol_tercile": [
+  {
+   "tercile": 0,
+   "n_ticks": 30255,
+   "median": 0.0,
+   "p99": 0.0,
+   "mean": 0.01768963807635095
+  },
+  {
+   "tercile": 1,
+   "n_ticks": 622,
+   "median": 0.0,
+   "p99": 0.0,
+   "mean": 0.0
+  },
+  {
+   "tercile": 2,
+   "n_ticks": 0,
+   "median": NaN,
+   "p99": NaN,
+   "mean": NaN
+  }
+ ],
+ "note": "spread por tick (pips) en ventanas aleatorias de 3 min por hora; la cuenta demo no garantiza representatividad de una cuenta real"
+}

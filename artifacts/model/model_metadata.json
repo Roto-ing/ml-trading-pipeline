@@ -1,0 +1,6 @@
+{
+  "model_version": "rf_v001",
+  "threshold": 0.3320706266656761,
+  "timeframe": "M15",
+  "model_type": "PrefitSplineCalibratorWrapper"
+}

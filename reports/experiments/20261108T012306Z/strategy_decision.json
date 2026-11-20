@@ -1,0 +1,14 @@
+{
+  "dev_state": "RESEARCH_ONLY",
+  "experiment": "M15_h8_tp1_sl1_base",
+  "holdout_failures": [
+    "holdout_expectancy_net<=0",
+    "holdout_expectancy_lcb<=0",
+    "holdout_profit_factor<=1",
+    "holdout_expectancy_cost_x1.5<=0"
+  ],
+  "holdout_passed": false,
+  "reason": "evidencia OOS insuficiente: oos_trades=26.0 (exigido >= 100); expectancy_net_r=-0.2695 (exigido > 0); expectancy_lcb_r=-0.568 (exigido > 0 (IC 90%, límite inferior)); profit_factor=0.5568 (exigido >= 1.15); folds_with_trades=1.0 (exigido >= 3); positive_fold_fraction=0.0 (exigido >= 60% de los folds con trades); leave_one_fold_out_min_expectancy_r=None (exigido > 0 (no depende de un solo fold)); expectancy_r_cost_x1.5=-0.4431 (exigido > 0 con costes ×1.5); psr_vs_0=0.0893 (exigido >= 0.9) | holdout (solo informativo): holdout_expectancy_net<=0; holdout_expectancy_lcb<=0; holdout_profit_factor<=1; holdout_expectancy_cost_x1.5<=0",
+  "run_id": "20261108T012306Z",
+  "state": "RESEARCH_ONLY"
+}

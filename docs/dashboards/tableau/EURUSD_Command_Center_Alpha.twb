@@ -1,0 +1,489 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<workbook locale='es_ES' source-build='0.0.0 (0000.0.0.0)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption="Experimentos pre-registrados" inline='true' name='exp' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection name='expleaf'>
+            <connection class='textscan' directory="C:\Users\USUARIO\OneDrive\Desktop\ml_trading_pipeline\data\processed\bi" filename="fact_alpha_experiments.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='expleaf' name="fact_alpha_experiments.csv" table='[fact_alpha_experiments#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="run_id" ordinal='0' />
+            <column datatype='string' name="experiment_id" ordinal='1' />
+            <column datatype='string' name="config_hash" ordinal='2' />
+            <column datatype='integer' name="horizon" ordinal='3' />
+            <column datatype='real' name="tp_atr" ordinal='4' />
+            <column datatype='real' name="sl_atr" ordinal='5' />
+            <column datatype='string' name="target" ordinal='6' />
+            <column datatype='string' name="model" ordinal='7' />
+            <column datatype='string' name="feature_set" ordinal='8' />
+            <column datatype='integer' name="n_features" ordinal='9' />
+            <column datatype='string' name="feature_families" ordinal='10' />
+            <column datatype='string' name="data_sha256" ordinal='11' />
+            <column datatype='string' name="dev_range" ordinal='12' />
+            <column datatype='string' name="oos_range" ordinal='13' />
+            <column datatype='integer' name="n_candidates" ordinal='14' />
+            <column datatype='integer' name="val_folds_accepted" ordinal='15' />
+            <column datatype='real' name="val_rank_lcb_r" ordinal='16' />
+            <column datatype='string' name="last_fold_threshold" ordinal='17' />
+            <column datatype='boolean' name="last_fold_accepted" ordinal='18' />
+            <column datatype='real' name="oos_trades" ordinal='19' />
+            <column datatype='real' name="oos_expectancy_r" ordinal='20' />
+            <column datatype='real' name="oos_ci_lo" ordinal='21' />
+            <column datatype='real' name="oos_ci_hi" ordinal='22' />
+            <column datatype='real' name="oos_profit_factor" ordinal='23' />
+            <column datatype='real' name="oos_max_drawdown" ordinal='24' />
+            <column datatype='real' name="oos_win_rate" ordinal='25' />
+            <column datatype='integer' name="positive_folds" ordinal='26' />
+            <column datatype='integer' name="folds_with_trades" ordinal='27' />
+            <column datatype='real' name="cost_x1_5_expectancy_r" ordinal='28' />
+            <column datatype='real' name="cost_x2_expectancy_r" ordinal='29' />
+            <column datatype='real' name="psr" ordinal='30' />
+            <column datatype='real' name="dsr" ordinal='31' />
+            <column datatype='string' name="decision" ordinal='32' />
+            <column datatype='string' name="decision_reason" ordinal='33' />
+            <column datatype='string' name="holdout_status" ordinal='34' />
+            <column datatype='real' name="seconds" ordinal='35' />
+            <column datatype='integer' name="validation_rank" ordinal='36' />
+            <column datatype='string' name="state" ordinal='37' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='integer' name='[Number of Records]' role='measure' type='quantitative' user:auto-column='numrec'>
+        <calculation class='tableau' formula='1' />
+      </column>
+      <column datatype='integer' name="[horizon]" role='dimension' type='ordinal' />
+      <column datatype='real' name="[tp_atr]" role='dimension' type='ordinal' />
+      <column datatype='real' name="[sl_atr]" role='dimension' type='ordinal' />
+      <column datatype='integer' name="[val_folds_accepted]" role='dimension' type='ordinal' />
+      <column datatype='integer' name="[validation_rank]" role='dimension' type='ordinal' />
+      <drill-paths>
+        <drill-path name="Horizonte &gt; TP &gt; SL"><field>[horizon]</field><field>[tp_atr]</field><field>[sl_atr]</field></drill-path>
+        <drill-path name="Target &gt; Modelo &gt; Variables"><field>[target]</field><field>[model]</field><field>[feature_set]</field></drill-path>
+      </drill-paths>
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.5' show-structure='true' />
+    </datasource>
+    <datasource caption="Operaciones OOS (top 30 por validation)" inline='true' name='trd' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection name='trdleaf'>
+            <connection class='textscan' directory="C:\Users\USUARIO\OneDrive\Desktop\ml_trading_pipeline\data\processed\bi" filename="fact_alpha_oos_trades_top.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='trdleaf' name="fact_alpha_oos_trades_top.csv" table='[fact_alpha_oos_trades_top#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="experiment_id" ordinal='0' />
+            <column datatype='integer' name="fold" ordinal='1' />
+            <column datatype='datetime' name="signal_time" ordinal='2' />
+            <column datatype='integer' name="direction" ordinal='3' />
+            <column datatype='real' name="r_net" ordinal='4' />
+            <column datatype='real' name="r_x1_5" ordinal='5' />
+            <column datatype='real' name="r_x2" ordinal='6' />
+            <column datatype='integer' name="bars_held" ordinal='7' />
+            <column datatype='real' name="cum_r" ordinal='8' />
+            <column datatype='real' name="cum_r_x2" ordinal='9' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='integer' name='[Number of Records]' role='measure' type='quantitative' user:auto-column='numrec'>
+        <calculation class='tableau' formula='1' />
+      </column>
+      <column datatype='datetime' name="[signal_time]" role='dimension' type='ordinal' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.5' show-structure='true' />
+    </datasource>
+    <datasource caption="Coste de operar sin edge" inline='true' name='drag' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection name='dragleaf'>
+            <connection class='textscan' directory="C:\Users\USUARIO\OneDrive\Desktop\ml_trading_pipeline\data\processed\bi" filename="fact_alpha_cost_drag.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='dragleaf' name="fact_alpha_cost_drag.csv" table='[fact_alpha_cost_drag#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="barrier" ordinal='0' />
+            <column datatype='integer' name="horizon" ordinal='1' />
+            <column datatype='real' name="tp_atr" ordinal='2' />
+            <column datatype='real' name="sl_atr" ordinal='3' />
+            <column datatype='real' name="random_entry_mean_r" ordinal='4' />
+            <column datatype='real' name="median_cost_r" ordinal='5' />
+            <column datatype='real' name="stop_pips_median" ordinal='6' />
+            <column datatype='integer' name="n_bars" ordinal='7' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='integer' name='[Number of Records]' role='measure' type='quantitative' user:auto-column='numrec'>
+        <calculation class='tableau' formula='1' />
+      </column>
+      <column datatype='integer' name="[horizon]" role='dimension' type='ordinal' />
+      <column datatype='real' name="[tp_atr]" role='dimension' type='ordinal' />
+      <column datatype='real' name="[sl_atr]" role='dimension' type='ordinal' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.5' show-structure='true' />
+    </datasource>
+    <datasource caption="KPIs" inline='true' name='kpi' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection name='kpileaf'>
+            <connection class='textscan' directory="C:\Users\USUARIO\OneDrive\Desktop\ml_trading_pipeline\data\processed\bi" filename="fact_alpha_kpi.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='kpileaf' name="fact_alpha_kpi.csv" table='[fact_alpha_kpi#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="kpi" ordinal='0' />
+            <column datatype='string' name="value" ordinal='1' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='integer' name='[Number of Records]' role='measure' type='quantitative' user:auto-column='numrec'>
+        <calculation class='tableau' formula='1' />
+      </column>
+
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.5' show-structure='true' />
+    </datasource>
+  </datasources>
+  <actions>
+    <action caption='Resaltar target' name='[Action1]'>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard='Command Center' type='sheet' />
+      <command command='tsc:brush'>
+        <param name='field-captions' value='target' />
+        <param name='target' value='Command Center' />
+      </command>
+    </action>
+    <action caption='Resaltar experimento' name='[Action2]'>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard='Command Center' type='sheet' />
+      <command command='tsc:brush'>
+        <param name='field-captions' value='experiment_id' />
+        <param name='target' value='Command Center' />
+      </command>
+    </action>
+  </actions>
+  <worksheets>
+    <worksheet name="KPIs">
+      <layout-options>
+        <title><formatted-text><run fontsize='12'>KPIs de la búsqueda (estado, experimentos, Reality Check, holdout)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="KPIs" name='kpi' /></datasources>
+          <datasource-dependencies datasource='kpi'>
+            <column datatype='string' name='[kpi]' role='dimension' type='nominal' />
+            <column datatype='string' name='[value]' role='dimension' type='nominal' />
+            <column-instance column='[kpi]' derivation='None' name='[none:kpi:nk]' pivot='key' type='nominal' />
+            <column-instance column='[value]' derivation='Attribute' name='[attr:value:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Text' />
+            <encodings><text column='[kpi].[attr:value:nk]' /></encodings>
+            
+          </pane>
+        </panes>
+        <rows>[kpi].[none:kpi:nk]</rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="Decisiones">
+      <layout-options>
+        <title><formatted-text><run fontsize='12'>Decisión por experimento (sin verde: nada está validado)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="Experimentos pre-registrados" name='exp' /></datasources>
+          <datasource-dependencies datasource='exp'>
+            <column datatype='integer' name='[Number of Records]' role='measure' type='quantitative' user:auto-column='numrec'><calculation class='tableau' formula='1' /></column>
+            <column datatype='string' name='[decision]' role='dimension' type='nominal' />
+            <column datatype='string' name='[feature_set]' role='dimension' type='nominal' />
+            <column datatype='string' name='[model]' role='dimension' type='nominal' />
+            <column datatype='string' name='[target]' role='dimension' type='nominal' />
+            <column-instance column='[decision]' derivation='None' name='[none:decision:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Number of Records]' derivation='Sum' name='[sum:Number of Records:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[target]' derivation='None' name='[none:target:nk]' pivot='key' type='nominal' />
+            <column-instance column='[model]' derivation='None' name='[none:model:nk]' pivot='key' type='nominal' />
+            <column-instance column='[feature_set]' derivation='None' name='[none:feature_set:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[exp].[none:target:nk]'>
+            <groupfilter function='level-members' level='[none:target:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[exp].[none:model:nk]'>
+            <groupfilter function='level-members' level='[none:model:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[exp].[none:feature_set:nk]'>
+            <groupfilter function='level-members' level='[none:feature_set:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Bar' />
+            <encodings><color column='[exp].[none:decision:nk]' /></encodings>
+            <style><style-rule element='mark'><encoding attr='color' field='[exp].[none:decision:nk]' type='palette'><map to='#c0392b'><bucket>&quot;REJECTED&quot;</bucket></map><map to='#7f8c8d'><bucket>&quot;ABSTAIN&quot;</bucket></map><map to='#e67e22'><bucket>&quot;VALIDATED_DEV&quot;</bucket></map></encoding></style-rule></style>
+          </pane>
+        </panes>
+        <rows>[exp].[none:decision:nk]</rows>
+        <cols>[exp].[sum:Number of Records:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Validacion vs OOS">
+      <layout-options>
+        <title><formatted-text><run fontsize='12'>Evidencia de validation vs expectativa OOS neta (R)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="Experimentos pre-registrados" name='exp' /></datasources>
+          <datasource-dependencies datasource='exp'>
+            <column datatype='string' name='[experiment_id]' role='dimension' type='nominal' />
+            <column datatype='string' name='[feature_set]' role='dimension' type='nominal' />
+            <column datatype='string' name='[model]' role='dimension' type='nominal' />
+            <column datatype='real' name='[oos_expectancy_r]' role='measure' type='quantitative' />
+            <column datatype='string' name='[target]' role='dimension' type='nominal' />
+            <column datatype='real' name='[val_rank_lcb_r]' role='measure' type='quantitative' />
+            <column-instance column='[oos_expectancy_r]' derivation='Avg' name='[avg:oos_expectancy_r:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[val_rank_lcb_r]' derivation='Avg' name='[avg:val_rank_lcb_r:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[target]' derivation='None' name='[none:target:nk]' pivot='key' type='nominal' />
+            <column-instance column='[experiment_id]' derivation='None' name='[none:experiment_id:nk]' pivot='key' type='nominal' />
+            <column-instance column='[model]' derivation='None' name='[none:model:nk]' pivot='key' type='nominal' />
+            <column-instance column='[feature_set]' derivation='None' name='[none:feature_set:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[exp].[none:target:nk]'>
+            <groupfilter function='level-members' level='[none:target:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[exp].[none:model:nk]'>
+            <groupfilter function='level-members' level='[none:model:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[exp].[none:feature_set:nk]'>
+            <groupfilter function='level-members' level='[none:feature_set:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Circle' />
+            <encodings><color column='[exp].[none:target:nk]' /><lod column='[exp].[none:experiment_id:nk]' /></encodings>
+            
+          </pane>
+        </panes>
+        <rows>[exp].[avg:oos_expectancy_r:qk]</rows>
+        <cols>[exp].[avg:val_rank_lcb_r:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Expectativa por target">
+      <layout-options>
+        <title><formatted-text><run fontsize='12'>Expectativa OOS neta media por target y modelo (R/operación)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="Experimentos pre-registrados" name='exp' /></datasources>
+          <datasource-dependencies datasource='exp'>
+            <column datatype='string' name='[feature_set]' role='dimension' type='nominal' />
+            <column datatype='string' name='[model]' role='dimension' type='nominal' />
+            <column datatype='real' name='[oos_expectancy_r]' role='measure' type='quantitative' />
+            <column datatype='string' name='[target]' role='dimension' type='nominal' />
+            <column-instance column='[oos_expectancy_r]' derivation='Avg' name='[avg:oos_expectancy_r:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[target]' derivation='None' name='[none:target:nk]' pivot='key' type='nominal' />
+            <column-instance column='[model]' derivation='None' name='[none:model:nk]' pivot='key' type='nominal' />
+            <column-instance column='[feature_set]' derivation='None' name='[none:feature_set:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[exp].[none:target:nk]'>
+            <groupfilter function='level-members' level='[none:target:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[exp].[none:model:nk]'>
+            <groupfilter function='level-members' level='[none:model:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[exp].[none:feature_set:nk]'>
+            <groupfilter function='level-members' level='[none:feature_set:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Bar' />
+            <encodings><color column='[exp].[none:model:nk]' /></encodings>
+            
+          </pane>
+        </panes>
+        <rows>[exp].[avg:oos_expectancy_r:qk]</rows>
+        <cols>[exp].[none:target:nk] / [exp].[none:model:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Mapa horizonte x TP">
+      <layout-options>
+        <title><formatted-text><run fontsize='12'>Expectativa OOS media por horizonte × TP (ATR)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="Experimentos pre-registrados" name='exp' /></datasources>
+          <datasource-dependencies datasource='exp'>
+            <column datatype='string' name='[feature_set]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[horizon]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[model]' role='dimension' type='nominal' />
+            <column datatype='real' name='[oos_expectancy_r]' role='measure' type='quantitative' />
+            <column datatype='string' name='[target]' role='dimension' type='nominal' />
+            <column datatype='real' name='[tp_atr]' role='dimension' type='ordinal' />
+            <column-instance column='[horizon]' derivation='None' name='[none:horizon:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[tp_atr]' derivation='None' name='[none:tp_atr:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[oos_expectancy_r]' derivation='Avg' name='[avg:oos_expectancy_r:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[target]' derivation='None' name='[none:target:nk]' pivot='key' type='nominal' />
+            <column-instance column='[model]' derivation='None' name='[none:model:nk]' pivot='key' type='nominal' />
+            <column-instance column='[feature_set]' derivation='None' name='[none:feature_set:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[exp].[none:target:nk]'>
+            <groupfilter function='level-members' level='[none:target:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[exp].[none:model:nk]'>
+            <groupfilter function='level-members' level='[none:model:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[exp].[none:feature_set:nk]'>
+            <groupfilter function='level-members' level='[none:feature_set:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Square' />
+            <encodings><color column='[exp].[avg:oos_expectancy_r:qk]' /><text column='[exp].[avg:oos_expectancy_r:qk]' /></encodings>
+            
+          </pane>
+        </panes>
+        <rows>[exp].[none:horizon:ok]</rows>
+        <cols>[exp].[none:tp_atr:ok]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Coste sin edge">
+      <layout-options>
+        <title><formatted-text><run fontsize='12'>R medio de una entrada aleatoria por barrera (rojo = SL 1 ATR)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="Coste de operar sin edge" name='drag' /></datasources>
+          <datasource-dependencies datasource='drag'>
+            <column datatype='integer' name='[horizon]' role='dimension' type='ordinal' />
+            <column datatype='real' name='[random_entry_mean_r]' role='measure' type='quantitative' />
+            <column datatype='real' name='[sl_atr]' role='dimension' type='ordinal' />
+            <column datatype='real' name='[tp_atr]' role='dimension' type='ordinal' />
+            <column-instance column='[random_entry_mean_r]' derivation='Avg' name='[avg:random_entry_mean_r:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[sl_atr]' derivation='None' name='[none:sl_atr:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[horizon]' derivation='None' name='[none:horizon:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[tp_atr]' derivation='None' name='[none:tp_atr:ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Bar' />
+            <encodings><color column='[drag].[none:sl_atr:ok]' /></encodings>
+            
+          </pane>
+        </panes>
+        <rows>[drag].[avg:random_entry_mean_r:qk]</rows>
+        <cols>[drag].[none:sl_atr:ok] / [drag].[none:horizon:ok] / [drag].[none:tp_atr:ok]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Curva OOS">
+      <layout-options>
+        <title><formatted-text><run fontsize='12'>R neto acumulado OOS (costes 1×) de los 30 mejores por validation</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="Operaciones OOS (top 30 por validation)" name='trd' /></datasources>
+          <datasource-dependencies datasource='trd'>
+            <column datatype='real' name='[cum_r]' role='measure' type='quantitative' />
+            <column datatype='string' name='[experiment_id]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[signal_time]' role='dimension' type='ordinal' />
+            <column-instance column='[cum_r]' derivation='Max' name='[max:cum_r:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[signal_time]' derivation='None' name='[none:signal_time:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[experiment_id]' derivation='None' name='[none:experiment_id:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Line' />
+            <encodings><lod column='[trd].[none:experiment_id:nk]' /></encodings>
+            
+          </pane>
+        </panes>
+        <rows>[trd].[max:cum_r:qk]</rows>
+        <cols>[trd].[none:signal_time:qk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Command Center'>
+      <layout-options>
+        <title><formatted-text><run fontsize='14'>EUR/USD · búsqueda de señal · Sin edge neto validado: el sistema continúa investigando y no abre operaciones</run></formatted-text></title>
+      </layout-options>
+      <size maxheight='900' maxwidth='1500' minheight='900' minwidth='1500' />
+      <datasources>
+        <datasource caption="Experimentos pre-registrados" name='exp' />
+      </datasources>
+      <datasource-dependencies datasource='exp'>
+        <column datatype='string' name='[target]' role='dimension' type='nominal' />
+        <column-instance column='[target]' derivation='None' name='[none:target:nk]' pivot='key' type='nominal' />
+      </datasource-dependencies>
+      <datasource-dependencies datasource='exp'>
+        <column datatype='string' name='[model]' role='dimension' type='nominal' />
+        <column-instance column='[model]' derivation='None' name='[none:model:nk]' pivot='key' type='nominal' />
+      </datasource-dependencies>
+      <datasource-dependencies datasource='exp'>
+        <column datatype='string' name='[feature_set]' role='dimension' type='nominal' />
+        <column-instance column='[feature_set]' derivation='None' name='[none:feature_set:nk]' pivot='key' type='nominal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='3' type='layout-basic' w='100000' x='0' y='0'>
+          <zone h='6000' id='11' type='title' w='100000' x='0' y='0' />
+          <zone h='7000' id='12' mode='checkdropdown' name='Experimentos pre-registrados' param='[exp].[none:target:nk]' type-v2='filter' w='22000' x='0' y='6000' />
+          <zone h='7000' id='13' mode='checkdropdown' name='Experimentos pre-registrados' param='[exp].[none:model:nk]' type-v2='filter' w='22000' x='22000' y='6000' />
+          <zone h='7000' id='14' mode='checkdropdown' name='Experimentos pre-registrados' param='[exp].[none:feature_set:nk]' type-v2='filter' w='22000' x='44000' y='6000' />
+          <zone h='22000' id='15' name="KPIs" show-title='true' w='34000' x='0' y='13000' />
+          <zone h='22000' id='16' name="Decisiones" show-title='true' w='33000' x='34000' y='13000' />
+          <zone h='22000' id='17' name="Coste sin edge" show-title='true' w='33000' x='67000' y='13000' />
+          <zone h='32000' id='18' name="Validacion vs OOS" show-title='true' w='50000' x='0' y='35000' />
+          <zone h='32000' id='19' name="Mapa horizonte x TP" show-title='true' w='50000' x='50000' y='35000' />
+          <zone h='33000' id='20' name="Expectativa por target" show-title='true' w='50000' x='0' y='67000' />
+          <zone h='33000' id='21' name="Curva OOS" show-title='true' w='50000' x='50000' y='67000' />
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='dashboard' maximized='true' name='Command Center'>
+      <viewpoints><viewpoint name="KPIs" /><viewpoint name="Decisiones" /><viewpoint name="Validacion vs OOS" /><viewpoint name="Expectativa por target" /><viewpoint name="Mapa horizonte x TP" /><viewpoint name="Coste sin edge" /><viewpoint name="Curva OOS" /></viewpoints>
+      <active id='-1' />
+    </window>
+    <window class='worksheet' name="KPIs"><cards><edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge><edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge></cards></window>
+    <window class='worksheet' name="Decisiones"><cards><edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge><edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge></cards></window>
+    <window class='worksheet' name="Validacion vs OOS"><cards><edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge><edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge></cards></window>
+    <window class='worksheet' name="Expectativa por target"><cards><edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge><edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge></cards></window>
+    <window class='worksheet' name="Mapa horizonte x TP"><cards><edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge><edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge></cards></window>
+    <window class='worksheet' name="Coste sin edge"><cards><edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge><edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge></cards></window>
+    <window class='worksheet' name="Curva OOS"><cards><edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge><edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge></cards></window>
+  </windows>
+</workbook>

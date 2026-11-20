@@ -1,0 +1,7 @@
+family,kept_fold1,kept_fold2,kept_fold3,kept_fold4,kept_in_folds,of_folds,timing_keep_folds,direction_keep_folds,mean_delta_auc_if_removed,sd_delta_auc_if_removed
+cross,False,True,False,False,1,4,1,1,-0.0026109503879026413,0.005365016424298666
+levels,False,False,False,False,0,4,0,0,-0.0026377438101784223,0.003755794755059281
+ret,False,True,False,True,2,4,1,1,0.000994908532673422,0.0012086457214623655
+session,False,True,True,True,3,4,3,3,0.005203942846727483,0.004271585306288425
+trend,True,False,False,False,1,4,1,0,0.00013859694819576274,0.0028281966266789174
+vol,False,False,False,False,0,4,0,0,-0.004200850436059417,0.0022188469728368983

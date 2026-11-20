@@ -1,0 +1,4 @@
+run,experiments,validation_candidates,candidates_with_trades,candidates_eligible_n_ge_min,candidates_accepted,experiments_with_accepted_fold,experiments_with_oos_trades,experiments_ge_100_oos_trades,validated_dev,best_oos_expectancy_r_ge100
+etapa3_familias_fijas,930,200880,106097,70292,780,318,187,18,0,-0.0235396106709861
+seleccion_anidada,240,51840,22733,15135,136,68,33,3,0,-0.0235396106709861
+TOTAL,1170,252720,128830,85427,916,386,220,21,0,-0.0235396106709861

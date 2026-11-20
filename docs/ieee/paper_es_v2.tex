@@ -1,0 +1,478 @@
+\documentclass[conference]{IEEEtran}
+
+\IEEEoverridecommandlockouts
+
+\usepackage[utf8]{inputenc}
+
+\usepackage[T1]{fontenc}
+
+\usepackage[spanish,es-noshorthands]{babel}
+
+\usepackage{amsmath,amssymb}
+
+\usepackage{graphicx}
+
+\usepackage{booktabs}
+
+\usepackage{xcolor}
+
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{cite}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Analítica auditable de exposición cambiaria para pymes: procesamiento paralelo y distribuido con datos reales, red segmentada y una decisión de abstención con holdout sellado}
+
+\author{\IEEEauthorblockN{Diego Alejandro Soler Soler}
+\IEEEauthorblockA{Ingeniería de Datos e Inteligencia Artificial\\Universidad Santo Tomás, Colombia\\Proyecto Integrador – IV semestre, 2026-2}}
+
+\maketitle
+
+\begin{abstract}Las pymes importadoras y exportadoras deciden cuándo cubrir su exposición EUR/USD con poca evidencia cuantitativa y sin trazabilidad. Presentamos una plataforma de analítica que verifica, con datos reales y con hash, si existe una ventaja estadística neta de costes antes de recomendar acción alguna, y se abstiene con el motivo visible cuando no existe. Integra (i) una red empresarial segmentada (VLSM sobre 172.16.0.0/23, OSPF área 0, ACL, NAT, SSH y DMZ de borde) ligada a cada etapa del pipeline, (ii) procesamiento con multiprocessing y Apache Spark sobre un panel real de 335,711 registros (22.39 MB, sin filas sintéticas) con un speedup de 4.41x en el walk-forward, y (iii) dashboards en Streamlit y BI. Un único contrato de ejecución (entrada en la apertura siguiente, spread, comisión, slippage, SL antes de TP, salida por tiempo) rige etiquetas, backtest y paper trading. Una rejilla pre-registrada de 24 experimentos (15,744 umbrales candidatos) se elige solo con evidencia de validation y se evalúa una vez en un holdout sellado de 2,216 eventos: la estrategia desplegada se abstiene (0 operaciones, 0 R, igual que no operar) mientras que la señal primaria sin ML que filtraría pierde 0.29 R por operación en 606 operaciones (profit factor 0.61), así que la decisión es abstenerse. Una segunda etapa auditó la señal y amplió la búsqueda a 930 experimentos pre-registrados (200,880 candidatos): ninguna variable predice la dirección más allá de un nulo por permutación, ningún experimento pasa las puertas del desarrollo y el Reality Check de White da p = 0.98, por lo que el estado sigue siendo ABSTAIN. Sostenemos que ese resultado, reportado con su evidencia, es el correcto como control de riesgo.\end{abstract}
+
+\begin{IEEEkeywords}divisas, analítica de riesgo, pymes, abstención, validación walk-forward, Apache Spark, multiprocessing, segmentación de red, reproducibilidad\end{IEEEkeywords}
+
+\section{Introducción}
+
+El mercado de divisas es el mayor mercado financiero, con unos 9,6 billones de USD diarios en abril de 2025 \cite{r1}. Las pymes que importan o exportan en USD o EUR enfrentan esa exposición de forma directa, pero rara vez cuentan con herramientas para cuantificarla o auditar la asesoría que reciben. Pronosticar divisas fuera de muestra es notoriamente difícil: los modelos estructurales no superan a un paseo aleatorio desde los años ochenta \cite{r2} y los backtests se sobreajustan con facilidad \cite{r3,r4}. Los reguladores intervinieron en los productos apalancados minoristas justamente porque la mayoría de los clientes pierde dinero \cite{r5}.
+
+
+Por eso reformulamos el problema. El sistema no es un bot de trading: es una plataforma de analítica de riesgo de exposición cambiaria para tesoreros y analistas de pymes que responde con evidencia auditable a una pregunta: «¿existe una ventaja estadísticamente defendible, neta de costes, que justifique actuar?», y que se abstiene, mostrando el motivo, cuando la respuesta es no. Los usuarios son el personal de tesorería y los analistas (consumidores del dashboard) y los ingenieros que operan el pipeline. La siguiente sección plantea el problema de forma formal y lo vincula con los Objetivos de Desarrollo Sostenible (ODS).
+
+
+Contribuciones: (1) una capa de datos reales trazable (manifiesto SHA-256, auditoría UTC, uniones cross-asset sin fuga); (2) un contrato de ejecución único para etiquetas, backtest y paper; (3) un registro de experimentos pre-registrados con holdout sellado y decisión de tres estados (VALIDATED, RESEARCH\_ONLY, ABSTAIN); (4) una red segmentada donde cada segmento se liga a un componente real del pipeline; (5) rendimiento medido serial, multiprocessing y Spark sobre datos reales con inyección de fallos; (6) dashboards que nunca presentan una abstención como un éxito.
+
+
+El artículo se organiza así: planteamiento del problema y ODS; datos reales y trazabilidad; arquitectura del sistema y red; metodología; procesamiento paralelo y distribuido (foco de este avance, con su análisis de speedup y eficiencia); analítica y dashboards; resultados y auditoría de señal; y ética, limitaciones y reproducibilidad.
+
+
+\section{Planteamiento del problema y ODS}
+
+Problema. Las pymes que importan o exportan en USD o EUR tienen una exposición cambiaria y suelen carecer de dos cosas: una forma cuantitativa de saber si una recomendación de cobertura u operación conserva una ventaja estadística una vez pagados spread, comisión y slippage, y un registro auditable de cómo se llegó a esa conclusión. La evidencia minorista muestra que la mayoría de los clientes apalancados pierde dinero \cite{r5}, y una decisión errada puede afectar los márgenes y la liquidez de una empresa pequeña. Por eso planteamos el problema así: dadas series reales de EUR/USD con hash y un único contrato de ejecución neto de costes, decidir, con validación pre-registrada y sin fuga de información, si existe una ventaja estadística que justifique recomendar alguna acción, y en caso contrario abstenerse mostrando el motivo.
+
+
+Problema computacional. Responder esa pregunta con honestidad exige mucho cómputo: hay que etiquetar cada vela con un resultado de triple barrera neto de costes, entrenar y calibrar modelos dentro de folds walk-forward con embargo y repetir el proceso para cada experimento y umbral pre-registrados (15,744 candidatos en la primera rejilla y 200,880 en la segunda etapa) sobre un panel real de 335,711 registros. En serie, esto frena cada iteración; en paralelo sin cuidado, puede alterar los resultados sin avisar. El módulo que aquí se reporta paraleliza por ello las etapas de transformación (ingeniería de variables, etiquetado con descomposición de dominio), la validación de modelos (walk-forward) y un ETL en Apache Spark con controles de calidad por serie, y verifica por digest que las salidas son idénticas para cualquier número de workers.
+
+
+Objetivos. El objetivo general es construir un pipeline de analítica reproducible y auditable sobre datos reales de EUR/USD que decida si actuar o abstenerse, y cuantificar cuánto lo acelera el procesamiento paralelo y distribuido. Los objetivos específicos son:
+
+
+\begin{itemize}\item ingerir y validar datos reales con un manifiesto SHA-256 y una auditoría UTC;
+\item implementar trabajos multiprocessing y Apache Spark tolerantes a fallos para ingeniería de variables, etiquetado y validación, y reportar speedup, eficiencia, métrica de Karp–Flatt y fracción serial de Amdahl de 1 a 16 workers;
+\item integrar una red segmentada (VLSM, OSPF, ACL, NAT, DMZ) y dashboards (Streamlit, BI) ligados a cada etapa del pipeline;
+\item reportar con honestidad los resultados negativos, de modo que el sistema pueda abstenerse.
+\end{itemize}
+
+Alineación con los ODS. La alineación principal es con el ODS 8 (meta 8.3: apoyar las actividades productivas y el crecimiento de las micro, pequeñas y medianas empresas, incluso mediante el acceso a servicios financieros) y con el ODS 9 (meta 9.3: aumentar el acceso de las pequeñas empresas a los servicios financieros y su integración en las cadenas de valor y los mercados) \cite{r6,r7}. El trabajo contribuye al abaratar un análisis de exposición cambiaria auditable y basado en evidencia para empresas sin equipo cuantitativo. Las metas 8.10 (capacidad de las instituciones financieras para ampliar el acceso a servicios financieros) y 9.c (acceso a las tecnologías de la información y las comunicaciones) son secundarias e indirectas: el pipeline y la red segmentada corren en hardware convencional y su coste computacional se reporta de forma explícita, según la recomendación de Green AI \cite{r8}.
+
+
+\section{Datos reales y trazabilidad}
+
+Todas las series se exportaron de un terminal demo de MetaTrader 5 (datos del broker, uso académico) con llamadas trimestrales a copy\_rates\_range y se registraron en un manifiesto con SHA-256, filas, rango, fuente, nota de licencia, semántica del timestamp y rezago de disponibilidad por archivo (Tabla I). En total hay 536,747 registros (34.6 MB). La auditoría revisa duplicados, huecos, velas OHLC inválidas y la zona horaria: la hora de apertura semanal cambia con el horario de verano de Nueva York, lo que confirma UTC. El campo spread exportado es siempre cero, por lo que no sirve como serie de costes y se mantiene el contrato fijo (0,8 pip de spread, comisión por lote, slippage).
+
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Datasets reales del manifiesto (prefijo del hash)}
+\label{tab:data}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{File} & \textbf{TF} & \textbf{Rows} & \textbf{From} & \textbf{To} & \textbf{Dup.} & \textbf{Inv.} & \textbf{SHA-256} \\
+\midrule
+eurusd\_m15 & M15 & 99,999 & 2022-11-02 & 2026-11-06 & 0 & 0 & c806009f \\
+eurusd\_m5 & M5 & 99,999 & 2025-07-07 & 2026-11-06 & 0 & 0 & 567ccdff \\
+gbpusd\_m15 & M15 & 100,583 & 2022-10-25 & 2026-11-06 & 0 & 0 & 9cb1e643 \\
+usdjpy\_m15 & M15 & 100,393 & 2022-10-27 & 2026-11-06 & 0 & 0 & b915c62f \\
+dxy\_m15 & M15 & 100,643 & 2022-10-21 & 2026-11-06 & 0 & 0 & 5d872db5 \\
+eurusd & H1 & 35,130 & 2021-01-03 & 2026-08-21 & 0 & 0 & 3590da35 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Las series DXY, GBP/USD y USD/JPY se unen a EUR/USD solo hacia atrás: alineación exacta por timestamp con relleno hacia adelante limitado a dos velas y nunca hacia atrás. Pruebas unitarias alteran el futuro de cualquiera de las series y verifican que ninguna feature pasada cambia. El panel de los benchmarks de procesamiento tiene 335,711 filas y 22.39 MB, todas reales (0 filas sintéticas).
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{real_01_price_volatility_es.png}
+\caption{Precio EUR/USD M15 y volatilidad realizada.}
+\label{fig:price}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{real_03_range_hour_dow_es.png}
+\caption{Rango M15 medio por hora UTC y día: la liquidez concentra la oportunidad y reduce el coste relativo.}
+\label{fig:range}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{real_06_cost_in_R_by_hour_es.png}
+\caption{Coste ida y vuelta en R por hora: un coste fijo pesa más cuando el stop es estrecho.}
+\label{fig:cost}
+\end{figure}
+
+\section{Arquitectura del sistema y red}
+
+El flujo de datos es mercado $\rightarrow$ ingesta $\rightarrow$ procesamiento $\rightarrow$ modelo $\rightarrow$ almacenamiento $\rightarrow$ dashboard (Fig. 4). La red empresarial (Fig. 5) usa un /23 privado \cite{r9} dividido por VLSM en 11 subredes, cuatro routers con OSPF área 0 y autenticación MD5 \cite{r10} con ruta serial de respaldo, tres switches de acceso con VLAN 802.1Q, DHCP para analistas, SSH v2 \cite{r11} y NAT overload en el router de borde \cite{r12}. Una DMZ cuelga del router de borde: expone solo un proxy inverso HTTPS mediante NAT estático y puede alcanzar la API interna de solo lectura por un puerto. Cada segmento se liga a un componente real (Tabla III) tras el plan VLSM (Tabla II); las pruebas de conectividad esperadas están en la Tabla IV.
+
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{sys_architecture_es.png}
+\caption{Arquitectura: del mercado al dashboard, con la compuerta de decisión de holdout sellado.}
+\label{fig:arch}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{net_topology_es.png}
+\caption{Topología de red (generada con el mismo código que emite las configuraciones IOS).}
+\label{fig:net}
+\end{figure*}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Plan VLSM sobre 172.16.0.0/23}
+\label{tab:vlsm}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Segment} & \textbf{VLAN} & \textbf{Hosts} & \textbf{Network} & \textbf{Router/If} \\
+\midrule
+ANALISTAS & 40 & 100 & 172.16.0.0/25 & R3 G0/0.40 \\
+PROCESAMIENTO & 20 & 50 & 172.16.0.128/26 & R2 G0/0.20 \\
+INGESTA & 10 & 20 & 172.16.0.192/27 & R1 G0/0 \\
+ALMACENAMIENTO & 30 & 12 & 172.16.0.224/28 & R3 G0/0.30 \\
+VISUALIZACION & 31 & 10 & 172.16.0.240/28 & R3 G0/0.31 \\
+GESTION & 99 & 6 & 172.16.1.0/29 & R2 G0/0.99 \\
+DMZ & – & 6 & 172.16.1.8/29 & R4 G0/1 \\
+WAN R1-R2 & – & 2 & 172.16.1.16/30 & R1 G0/1 \\
+WAN R2-R3 & – & 2 & 172.16.1.20/30 & R2 G0/2 \\
+WAN R1-R3 & – & 2 & 172.16.1.24/30 & R1 S0/0/0 \\
+WAN R1-R4 & – & 2 & 172.16.1.28/30 & R1 S0/0/1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Segmento $\rightarrow$ componente del pipeline y control}
+\label{tab:map}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Segment} & \textbf{Pipeline component} & \textbf{Control} \\
+\midrule
+INGESTA & Ingesta de velas OHLCV & Solo salida a broker por NAT overload \\
+PROCESAMIENTO & Features, etiquetado neto, walk-forward, Spark y multiprocessing & Inaccesible desde analistas (deny en ACL\_ANALISTAS) \\
+ALMACENAMIENTO & Registro de experimentos, tablas BI, data lake & Inaccesible desde analistas y DMZ \\
+VISUALIZACION & Streamlit Command Center, gateway Power BI/Tableau, API de solo lectura & Analistas: solo 80/443/8501/8000 \\
+ANALISTAS & Consumidores del dashboard & DHCP acotado \\
+GESTION & Monitoreo: syslog, SNMP, administración SSH & SSH v2 only, login local, VLAN 99 aislada \\
+DMZ & Publicación controlada de reportes & ACL\_DMZ\_IN: deny DMZ$\rightarrow$red interna salvo tcp/8000 a visualización \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Pruebas de conectividad esperadas (Packet Tracer)}
+\label{tab:conn}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{From} & \textbf{To} & \textbf{Proto} & \textbf{Expected} \\
+\midrule
+ING-MT5-01 & BROKER-MT5-SRV 198.51.100.2 & ping / tcp & OK (NAT overload en R4) \\
+ING-MT5-01 & SPARK-MASTER 172.16.0.130 & ping & OK (OSPF R1-R2) \\
+SPARK-MASTER & DB-PG-01 172.16.0.226 & ping / tcp 5432 & OK (OSPF R2-R3) \\
+PC-ANALISTA-xx & WEB-STREAMLIT-01 172.16.0.242 & tcp 8501 & OK (permit en ACL\_ANALISTAS) \\
+PC-ANALISTA-xx & DB-PG-01 172.16.0.226 & ping / tcp 5432 & BLOQUEADO (deny hacia LAN-ALMACENAMIENTO) \\
+PC-ANALISTA-xx & SPARK-MASTER 172.16.0.130 & ping & BLOQUEADO (deny hacia LAN-PROCESAMIENTO) \\
+BROKER-MT5-SRV & DMZ-PROXY-01 (198.51.100.3) & tcp 443 & OK (NAT estático + permit en ACL\_BORDE\_IN) \\
+BROKER-MT5-SRV & ING-MT5-01 172.16.0.194 & ping / tcp & BLOQUEADO (sin NAT ni permit entrante) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El control de acceso sigue el mínimo privilegio: los analistas solo llegan a los dashboards (80/443/8501/8000) y se les deniegan las VLAN de almacenamiento y procesamiento; la DMZ no puede iniciar conexiones hacia la red interna salvo a la API de solo lectura; el tráfico entrante del lado del broker se limita a TCP established y al puerto 443 del proxy. Las configuraciones, tablas de direccionamiento y pruebas se generan desde un solo archivo fuente, de modo que la documentación no se desvía de la configuración.
+
+
+\section{Metodología}
+
+Contrato de ejecución. Una señal al cierre de la barra t entra en la apertura de t+1 con la mitad del spread y el slippage en contra; el stop se evalúa antes que el objetivo dentro de la misma barra; las posiciones salen por tiempo tras un número fijo de barras; la comisión se cobra ida y vuelta. La etiqueta es positiva si y solo si el resultado neto es positivo:
+
+
+\begin{equation}
+y_t=\mathbb{1}\left[\,\text{pips}^{gross}_t-(s+2\,\text{slip}+\text{comm})>0\,\right],\quad R_t=\frac{\text{PnL}^{net}_t}{\text{risk}_t}
+\end{equation}
+
+Etiquetas, backtest y el motor de paper trading comparten este código; pruebas de equivalencia con varias semillas verifican entradas, salidas, PnL y barras idénticas. Hipótesis pre-registradas: H0, no existe ventaja neta y el sistema debe abstenerse; H1, importa el horizonte (3, 5, 8, 12 barras M15); H2, importa la relación recompensa/riesgo (1:1, 1,5:1, 2:1 del ATR); H3, el contexto USD (DXY, GBP/USD, USD/JPY) mejora la discriminación. La rejilla tiene 24 experimentos. Los modelos son la tasa base, una regresión logística regularizada y un random forest \cite{r13,r14}.
+
+
+Particiones. El primer 80 \% de las barras forma el desarrollo y el último 20 \% un holdout sellado, separados por un embargo igual al horizonte \cite{r15}. Dentro del desarrollo, un walk-forward expansivo de cuatro folds con embargo elige modelo, calibración, umbral y sesión solo con validation; las ventanas de test son informativas. Los experimentos se ordenan con evidencia de validation (folds con umbral aceptado y mejor límite inferior bootstrap \cite{r16}); el modelo elegido se reconstruye de forma determinista y se evalúa una vez en el holdout con umbral congelado. Una estrategia es VALIDATED solo si se cumplen los criterios agregados del desarrollo ($\geq$ 100 operaciones, expectativa > 0 con límite inferior al 90 \% > 0, profit factor $\geq$ 1,15, drawdown $\leq$ 15 \%, $\geq$ 3 folds con operaciones, $\geq$ 60 \% de folds positivos, leave-one-fold-out > 0, expectativa > 0 con costes $\times$1,5, PSR $\geq$ 0,9) y el holdout lo confirma; un holdout favorable nunca rescata un desarrollo fallido. Se reporta el Sharpe deflactado \cite{r17} con el número de pruebas.
+
+
+\section{Procesamiento paralelo y distribuido}
+
+Las cargas corren sobre datos reales: ingeniería de variables de seis series, etiquetado neto de triple barrera por descomposición de dominio con halo del horizonte y las tareas de entrenamiento del walk-forward; el job de Spark realiza el ETL, las features y las etiquetas sobre el panel de 335,711 filas en modo local \cite{r18}. El speedup es S\_n = T\_1/T\_n con T\_1 medido en un proceso nuevo, la eficiencia E\_n = S\_n/n, y la fracción serial se estima con la ley de Amdahl y la métrica de Karp–Flatt \cite{r19,r20}. Hardware: AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD, 8 CPU físicas / 16 lógicas, 15.3 GB de RAM, Windows. La memoria pico es el RSS del proceso y sus hijos.
+
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\caption{Serial vs paralelo vs Spark sobre el panel real (mejor speedup por carga)}
+\label{tab:perf}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Workload} & \textbf{Tasks} & \textbf{T1 (s)} & \textbf{Tn (s)} & \textbf{S} & \textbf{E} & \textbf{Throughput} & \textbf{Peak MB} \\
+\midrule
+real feature engineering & 6 & 12.6 & 6.7 (n=6) & 1.87 & 0.31 & 0.89 tasks/s & 2046 \\
+real triple barrier decomp & 16 & 7.6 & 4.9 (n=4) & 1.56 & 0.39 & 3.27 tasks/s & 3267 \\
+real walkforward m15 & 12 & 111.6 & 25.3 (n=8) & 4.41 & 0.55 & 0.47 tasks/s & 3579 \\
+spark etl features labels & 335711 & 22.6 & 10.6 (n=12) & 2.13 & 0.18 & 31,592 rows/s & 2965 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Cada par (carga, n) se midió 3 veces; las tablas reportan la mediana del tiempo de pared (y su desviación estándar cuando hay repeticiones) y el speedup se calcula con las medianas, con T\_1 tomado en un proceso de un solo worker nuevo en cada repetición. La Fig. 6 grafica S\_n y E\_n frente a la línea ideal y la Tabla VI lista cada medición, incluida la fracción serial de Karp–Flatt. Ajustes de Amdahl y tendencia de Karp–Flatt por carga — walk-forward: f = 0.14 (límite 1/f = 6.9x), Karp–Flatt aproximadamente plano, es decir, una fracción serial genuina; el ETL de Spark: f = 0.48 (límite 1/f = 2.1x), Karp–Flatt aproximadamente plano, es decir, una fracción serial genuina; ingeniería de variables: f = 0.46 (límite 1/f = 2.2x), Karp–Flatt aproximadamente plano, es decir, una fracción serial genuina; la descomposición de la triple barrera: f = 0.76 (límite 1/f = 1.3x), Karp–Flatt creciente con n, es decir, domina el overhead.
+
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{perf_speedup_efficiency_es.png}
+\caption{Speedup y eficiencia paralela medidos sobre el panel real (multiprocessing y Apache Spark local[n]).}
+\label{fig:perf}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\caption{Detalle de escalamiento: mediana de 3 corridas por punto (SD = desviación estándar del tiempo de pared; S = T1/Tn, E = S/n)}
+\label{tab:scaling}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{Workload} & \textbf{n} & \textbf{Tn (s)} & \textbf{SD (s)} & \textbf{S} & \textbf{E} & \textbf{Karp–Flatt} & \textbf{Imbalance} & \textbf{Peak MB} \\
+\midrule
+real feature engineering & 1 & 12.57 & 0.54 & 1.00 & 1.00 & – & 1.00 & 590 \\
+real feature engineering & 2 & 8.97 & 0.45 & 1.40 & 0.70 & 0.43 & 1.08 & 884 \\
+real feature engineering & 4 & 7.82 & 0.39 & 1.61 & 0.40 & 0.50 & 1.40 & 1386 \\
+real feature engineering & 6 & 6.73 & 0.10 & 1.87 & 0.31 & 0.44 & 1.15 & 2046 \\
+real triple barrier decomp & 1 & 7.64 & 0.73 & 1.00 & 1.00 & – & 1.00 & 464 \\
+real triple barrier decomp & 2 & 6.23 & 1.68 & 1.23 & 0.61 & 0.63 & 1.00 & 658 \\
+real triple barrier decomp & 4 & 4.89 & 0.73 & 1.56 & 0.39 & 0.52 & 1.03 & 1030 \\
+real triple barrier decomp & 8 & 5.75 & 0.18 & 1.33 & 0.17 & 0.72 & 1.22 & 1788 \\
+real triple barrier decomp & 12 & 6.28 & 0.27 & 1.22 & 0.10 & 0.81 & 1.86 & 2538 \\
+real triple barrier decomp & 16 & 7.66 & 0.51 & 1.00 & 0.06 & 1.00 & 1.52 & 3267 \\
+real walkforward m15 & 1 & 111.57 & 2.89 & 1.00 & 1.00 & – & 1.00 & 640 \\
+real walkforward m15 & 2 & 62.64 & 4.49 & 1.78 & 0.89 & 0.12 & 1.01 & 918 \\
+real walkforward m15 & 4 & 36.46 & 2.71 & 3.06 & 0.77 & 0.10 & 1.02 & 1463 \\
+real walkforward m15 & 8 & 25.29 & 0.08 & 4.41 & 0.55 & 0.12 & 1.13 & 2537 \\
+real walkforward m15 & 12 & 26.22 & 0.15 & 4.26 & 0.35 & 0.17 & 1.66 & 3579 \\
+spark etl features labels & 1 & 22.65 & 2.74 & 1.00 & 1.00 & – & – & 2965 \\
+spark etl features labels & 2 & 18.50 & 1.52 & 1.22 & 0.61 & 0.63 & – & 2965 \\
+spark etl features labels & 4 & 12.40 & 1.68 & 1.83 & 0.46 & 0.40 & – & 2965 \\
+spark etl features labels & 8 & 11.83 & 0.89 & 1.92 & 0.24 & 0.45 & – & 2965 \\
+spark etl features labels & 12 & 10.63 & 0.35 & 2.13 & 0.18 & 0.42 & – & 2965 \\
+spark etl features labels & 16 & 14.01 & 1.87 & 1.62 & 0.10 & 0.59 & – & 2965 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Los resultados son modestos y honestos: el walk-forward alcanza S = 4.41 con E = 0.55 en n = 8 porque solo tiene 12 tareas heterogéneas, y las cargas ligeras están dominadas por el arranque de procesos y la transferencia de datos, de modo que agregar workers más allá de los núcleos físicos reduce la eficiencia. Las salidas son idénticas por digest para todo número de workers (feature\_engineering, triple\_barrier\_decomposition, walkforward, spark\_vs\_numpy\_labels). Con una excepción inyectada por tarea, las 8 tareas se recuperaron con reintentos y salida idéntica (sí); si muere un proceso worker el pool se rompe y el ejecutor completa en serie con salida idéntica (sí). La descomposición de dominio del etiquetado neto no escala (mejor S = 1.56): su kernel es tan barato que el serializado y el arranque de procesos dominan, un resultado negativo honesto. Las etiquetas de Spark coinciden con el kernel NumPy en 99,939 eventos reales (100.000 \% de acuerdo, diferencia máxima de pips netos 0.00e+00).
+
+
+\section{Análisis exploratorio y dashboards}
+
+Se produjeron ocho figuras con Matplotlib y Seaborn (precio y volatilidad, colas de retornos, rango por hora y día, correlación móvil cross-asset, calidad de datos, coste en R por hora, malla de tasa positiva neta y evidencia de validation); aquí se muestran las más informativas. Los retornos tienen colas pesadas, las correlaciones con DXY, GBP/USD y USD/JPY cambian de signo en el tiempo y el coste ida y vuelta es una fracción grande del riesgo cuando el stop es estrecho, lo que explica que la señal primaria pierda dinero incluso antes de cualquier modelo.
+
+
+El Command Center de Streamlit muestra el estado de la estrategia y su motivo exacto, la comparación del holdout (estrategia, señal primaria, no operar y el mejor candidato rechazado), la expectativa con intervalos de confianza, los costes, los motivos de filtrado de cada umbral, la calidad de datos del manifiesto y los benchmarks de procesamiento. No usa verde ni la palabra «rentable» salvo que el estado sea VALIDATED. Un esquema estrella para Power BI/Tableau (nueve tablas validadas, medidas DAX, un tema y una guía por página) expone los mismos KPI con filtros cruzados y drill-down de horizonte a experimento; el binario .pbix debe construirse en Power BI Desktop a partir de esos artefactos.
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{real_04_cross_asset_correlation_es.png}
+\caption{Correlación móvil de 60 días de EUR/USD con DXY, GBP/USD y USD/JPY.}
+\label{fig:corr}
+\end{figure}
+
+\section{Resultados}
+
+En 24 experimentos se evaluaron 15,744 umbrales en validation. 11 experimentos tuvieron al menos uno de cuatro folds con umbral aceptado y ninguno más de uno; el mejor límite inferior medio en validation es -0.106 R (M15\_h12\_tp1\_sl1\_base), nunca por encima de cero. La señal primaria sin ML es negativa en todos los experimentos. La Tabla VII lista los mejores experimentos por evidencia de validation.
+
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Mejores experimentos por evidencia de validation}
+\label{tab:exp}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Experiment} & \textbf{Folds acc.} & \textbf{Val. LCB (R)} & \textbf{Dev. state} & \textbf{Primary R (dev)} \\
+\midrule
+h12\_tp1\_sl1\_base & 1 & -0.106 & ABSTAIN & -0.264 \\
+h8\_tp1\_sl1\_cross & 1 & -0.109 & RESEARCH\_ONLY & -0.271 \\
+h12\_tp1\_sl1\_cross & 1 & -0.115 & ABSTAIN & -0.268 \\
+h5\_tp2\_sl1\_base & 1 & -0.127 & RESEARCH\_ONLY & -0.237 \\
+h3\_tp1\_sl1\_cross & 0 & -0.135 & ABSTAIN & -0.272 \\
+h3\_tp2\_sl1\_cross & 1 & -0.140 & RESEARCH\_ONLY & -0.240 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{real_08_validation_evidence_es.png}
+\caption{Evidencia de validation por experimento: ninguno supera cero.}
+\label{fig:evid}
+\end{figure}
+
+El experimento elegido (M15\_h12\_tp1\_sl1\_base) tiene estado de desarrollo ABSTAIN y se evaluó una vez en el holdout sellado (2026-01-20 a 2026-11-06, 2,216 eventos). La Tabla VIII reporta cada población neta de costes. La PR-AUC es 0.434 frente a una prevalencia de 0.434 y el Brier skill es +0.000, es decir, no mejora la tasa base. Todas las compuertas del holdout fallan (holdout\_trades=0<30, holdout\_expectancy\_net<=0, holdout\_expectancy\_lcb<=0, holdout\_profit\_factor<=1, holdout\_expectancy\_cost\_x1.5<=0). El estado es ABSTAIN: no se abre ninguna posición, porque solo VALIDATED puede abrir posiciones en paper.
+
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Holdout sellado, neto de spread, comisión y slippage}
+\label{tab:holdout}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Population} & \textbf{Trades} & \textbf{E[R]} & \textbf{CI 90\%} & \textbf{PF} & \textbf{Net PnL (USD)} \\
+\midrule
+No operar & 0 & 0 & – & – & 0 \\
+Estrategia desplegada (congelada) & 0 & 0 (se abstiene) & – & – & 0 \\
+Señal primaria sin ML (referencia) & 606 & -0.289 & [-0.36, -0.22] & 0.61 & -8,322 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Interpretación. (i) No se rechaza H0: ni el horizonte, ni la relación recompensa/riesgo, ni el contexto USD crean una ventaja neta que sobreviva a validation, a un holdout sellado y al estrés de costes. (ii) La pérdida viene de la señal de entrada, no del filtro: los costes por sí solos consumen buena parte del riesgo. (iii) Con 24 hipótesis y miles de umbrales, cualquier positivo aislado se esperaría por azar. (iv) La misma conclusión se mantuvo con datos horarios en la primera etapa del estudio (unos 5,4 mil eventos, estado ABSTAIN) y con datos M15 (10,304 eventos) aquí, por lo que es estable. La salida correcta para un usuario de tesorería es abstenerse y saber por qué: evitar una pérdida sistemática es un resultado de control de riesgo, no un fallo.
+
+
+\section{Auditoría de señal y búsqueda pre-registrada ampliada}
+
+Como una abstención debe seguir a una búsqueda sistemática y no a una sola formulación, una segunda etapa auditó la señal y amplió la búsqueda sin tocar el holdout sellado. La auditoría usa solo la primera ventana de entrenamiento (23,941 velas, 2022-11-02 a 2023-10-17; 140 variables causales en seis familias). Para cada variable calcula la correlación de rango (IC), la información mutua por bins, la media mensual del IC, su desviación, el estadístico t y la estabilidad de signo, el IC condicional por sesión, volatilidad, tendencia, día y dirección, el drift por índice de estabilidad poblacional y una ablación por familias. La significancia se juzga contra un nulo por permutación de bloques del máximo |IC| sobre todas las variables, para no confundir la mejor de 127 con un hallazgo. Para el objetivo que importa (resultado neto largo menos corto, es decir, la dirección) el mayor |IC| observado es 0.039 frente a un percentil 95 nulo de 0.052 (p = 0.46): ninguna variable predice la dirección. Las correlaciones aparentemente fuertes con el R neto de un solo lado (|IC| máx. 0.39) son mecánicas: un ATR alto reduce el coste fijo expresado en R, lo que predice cuándo operar es barato, no hacia dónde va el precio. Solo la familia de sesión sobrevive a la ablación (session).
+
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{alpha_audit_ic_drift_es.png}
+\caption{Auditoría de señal solo con train: ninguna variable supera el nulo por permutación (izquierda) y muchas tienen drift fuerte (derecha).}
+\label{fig:audit}
+\end{figure*}
+
+Después se amplió la búsqueda, totalmente pre-registrada (el hash de la rejilla se guarda antes de ejecutar): seis horizontes (3 a 24 velas), relaciones take-profit/stop de 1, 1,25, 1,5 y 2, seis barreras de stop ancho (stop = 2 ATR) y siete formulaciones del objetivo (reglas base incluida una de sesgo por hora UTC, clasificadores por dirección, un clasificador con margen, un regresor del retorno neto, un modelo de tres clases LONG/SHORT/NO OPERAR, meta-etiquetado y un ensamble) con regresión logística regularizada, boosting de gradiente y extra-trees bajo tres conjuntos de variables, para 930 experimentos y 200,880 candidatos umbral-sesión-compuerta de coste. Los folds se purgan con un embargo igual al horizonte; la calibración y los umbrales se ajustan solo con validation. Una entrada aleatoria pierde 0.249 R por operación con stop de un ATR y 0.125 R con stop de dos ATR, así que toda estrategia debe antes ganar esa ventaja bruta. La multiplicidad se controla con el Reality Check de White \cite{r21} y el SPA de Hansen \cite{r22} sobre la serie diaria de R fuera de muestra de las 187 estrategias que operaron (506 días, bootstrap estacionario \cite{r23}), además del Sharpe deflactado con 930 pruebas.
+
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\caption{Mejores experimentos por evidencia de validation (criterio de selección; el OOS es solo informativo)}
+\label{tab:alpha_top}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Experiment} & \textbf{Val. folds} & \textbf{Val. LCB (R)} & \textbf{OOS trades} & \textbf{OOS E[R]} & \textbf{State} \\
+\midrule
+h8\_tp1.5\_sl1 · meta-logreg · cross & 1 & 0.376 & 28 & -0.208 & REJECTED \\
+h12\_tp2\_sl1 · meta-logreg · audit & 1 & 0.296 & 0 & – & REJECTED \\
+h24\_tp2\_sl1 · meta-logreg · audit & 1 & 0.294 & 0 & – & REJECTED \\
+h24\_tp1.5\_sl1 · rule-hour\_bias · none & 1 & 0.261 & 0 & – & REJECTED \\
+h12\_tp1\_sl1 · meta-logreg · cross & 1 & 0.255 & 55 & -0.238 & REJECTED \\
+h16\_tp1.25\_sl1 · rule-hour\_bias · none & 1 & 0.248 & 0 & – & REJECTED \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Resultado. 318 de 930 experimentos tuvieron al menos un fold de validation aceptado y 187 operaron fuera de muestra, pero solo 18 produjeron 100 o más operaciones y ninguna de ellas tiene expectativa positiva (la mejor es -0.024 R con IC 95 \% [-0.26, 0.22]). 3 experimentos tienen límite inferior 95 \% positivo, todos con un puñado de operaciones. 0 experimentos pasan todas las puertas del desarrollo. Reality Check p = 0.981 y SPA p = 0.923: la mejor media diaria (0.0118 R, t = 1.73) es lo que mostraría el máximo de 187 series de ruido. El estado final es ABSTAIN; el holdout sellado no se abrió en esta etapa porque ningún candidato lo mereció, de modo que la única mirada al holdout sigue siendo la de la primera etapa.
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{alpha_validation_vs_oos_es.png}
+\caption{Evidencia de validation frente a expectativa neta fuera de muestra de los experimentos que operaron: no hay relación que anticipe ganancia.}
+\label{fig:alphaval}
+\end{figure}
+
+\section{Ética, sesgo, limitaciones y reproducibilidad}
+
+\begin{itemize}\item Transparencia: cada decisión, hash de configuración, hash de datos y motivo de rechazo se guarda en un registro append-only y se muestra en el dashboard.
+\item Sesgo de selección: las pruebas múltiples son el riesgo principal; se controlan con holdout sellado, límites inferiores bootstrap y Sharpe deflactado, y se reporta el número de pruebas.
+\item Datos: un feed demo de un broker, un instrumento operado y unos cuatro años de M15; spread fijo; no se añadieron datos macro, de calendario, de tasas ni de flujo de órdenes porque requieren descargas con licencia que no se aprobaron.
+\item Potencia: la estrategia desplegada abre 0 operaciones en el holdout (se abstiene), por lo que su resultado es exactamente cero y la conclusión se apoya en la referencia de la señal primaria (606 operaciones) y en la evidencia de validation.
+\item Alcance: el resultado vale para esta formulación y estos datos; no prueba que no exista una ventaja en otro lugar. Nada de esto es asesoría de inversión y el modo de órdenes reales está deshabilitado.
+\item Red: la topología está diseñada y sus configuraciones se generan y se prueban unitariamente, pero la simulación .pkt se arma siguiendo la guía; las credenciales de los archivos generados son marcadores que deben cambiarse.
+\item Reproducibilidad: semillas fijas, tareas deterministas, datos con hash y un comando por etapa (data\_sources, experiments, benchmark\_real, bi\_validation y este script).
+\end{itemize}
+
+\section{Conclusiones}
+
+La plataforma cumple su propósito: con datos reales y trazables, una red reforzada, procesamiento paralelo y Spark medido y dashboards auditables, mostró que ninguna ventaja neta de costes sobrevive a un protocolo pre-registrado con holdout sellado, y se abstuvo con evidencia; una segunda búsqueda más amplia y auditada (930 experimentos, Reality Check p = 0.98) tampoco halló señal. Como trabajo futuro: más instrumentos, un histórico intradía más largo, calendario macro y spreads con licencia (el módulo de unión as-of está listo y probado, pero no se añadió ningún dataset) y, solo si una hipótesis se valida, un periodo más largo de paper trading antes de cualquier paso adicional.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{r1} Bank for International Settlements, “Triennial Central Bank Survey of foreign exchange and OTC derivatives markets in 2025,” BIS, Basel, Switzerland, Sep. 2025. [Online]. Available: https://www.bis.org
+
+\bibitem{r2} R. A. Meese and K. Rogoff, “Empirical exchange rate models of the seventies: Do they fit out of sample?” J. Int. Econ., vol. 14, no. 1–2, pp. 3–24, 1983.
+
+\bibitem{r3} D. H. Bailey, J. M. Borwein, M. López de Prado, and Q. J. Zhu, “Pseudo-mathematics and financial charlatanism: The effects of backtest overfitting on out-of-sample performance,” Notices Amer. Math. Soc., vol. 61, no. 5, pp. 458–471, 2014.
+
+\bibitem{r4} C. R. Harvey and Y. Liu, “Backtesting,” J. Portfolio Manage., vol. 42, no. 1, pp. 13–28, 2015.
+
+\bibitem{r5} European Securities and Markets Authority, “ESMA agrees to prohibit binary options and restrict CFDs to protect retail investors,” Press release ESMA71-98-128, 2018.
+
+\bibitem{r6} United Nations General Assembly, “Transforming our world: The 2030 Agenda for Sustainable Development,” A/RES/70/1, 2015.
+
+\bibitem{r7} United Nations Statistics Division, “SDG indicator metadata, Indicator 9.3.2: Proportion of small-scale industries with a loan or line of credit,” UN Stats, New York, NY, USA. Accessed: Nov. 2026. [Online]. Available: https://unstats.un.org/sdgs/metadata/
+
+\bibitem{r8} R. Schwartz, J. Dodge, N. A. Smith, and O. Etzioni, “Green AI,” Commun. ACM, vol. 63, no. 12, pp. 54–63, 2020.
+
+\bibitem{r9} Y. Rekhter et al., “Address allocation for private internets,” IETF RFC 1918, 1996.
+
+\bibitem{r10} J. Moy, “OSPF version 2,” IETF RFC 2328, 1998.
+
+\bibitem{r11} T. Ylonen and C. Lonvick, “The Secure Shell (SSH) protocol architecture,” IETF RFC 4251, 2006.
+
+\bibitem{r12} P. Srisuresh and K. Egevang, “Traditional IP network address translator (Traditional NAT),” IETF RFC 3022, 2001.
+
+\bibitem{r13} L. Breiman, “Random forests,” Mach. Learn., vol. 45, no. 1, pp. 5–32, 2001.
+
+\bibitem{r14} F. Pedregosa et al., “Scikit-learn: Machine learning in Python,” J. Mach. Learn. Res., vol. 12, pp. 2825–2830, 2011.
+
+\bibitem{r15} M. López de Prado, Advances in Financial Machine Learning. Hoboken, NJ, USA: Wiley, 2018.
+
+\bibitem{r16} B. Efron, “Bootstrap methods: Another look at the jackknife,” Ann. Statist., vol. 7, no. 1, pp. 1–26, 1979.
+
+\bibitem{r17} D. H. Bailey and M. López de Prado, “The deflated Sharpe ratio: Correcting for selection bias, backtest overfitting, and non-normality,” J. Portfolio Manage., vol. 40, no. 5, pp. 94–107, 2014.
+
+\bibitem{r18} M. Zaharia et al., “Apache Spark: A unified engine for big data processing,” Commun. ACM, vol. 59, no. 11, pp. 56–65, 2016.
+
+\bibitem{r19} G. M. Amdahl, “Validity of the single processor approach to achieving large scale computing capabilities,” in Proc. AFIPS Spring Joint Comput. Conf., 1967, pp. 483–485.
+
+\bibitem{r20} A. H. Karp and H. P. Flatt, “Measuring parallel processor performance,” Commun. ACM, vol. 33, no. 5, pp. 539–543, 1990.
+
+\bibitem{r21} H. White, “A reality check for data snooping,” Econometrica, vol. 68, no. 5, pp. 1097–1126, 2000.
+
+\bibitem{r22} P. R. Hansen, “A test for superior predictive ability,” J. Bus. Econ. Statist., vol. 23, no. 4, pp. 365–380, 2005.
+
+\bibitem{r23} D. N. Politis and J. P. Romano, “The stationary bootstrap,” J. Amer. Statist. Assoc., vol. 89, no. 428, pp. 1303–1313, 1994.
+
+\end{thebibliography}
+
+\end{document}

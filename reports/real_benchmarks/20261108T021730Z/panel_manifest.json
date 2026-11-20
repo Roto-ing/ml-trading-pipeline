@@ -1,0 +1,47 @@
+{
+  "csv": "data\\processed\\real_panel\\market_panel.csv",
+  "rows": 335711,
+  "megabytes": 22.39,
+  "sha256": "216571a4dab1db1561786b98eda5dc756195d82f358ecceb8c0f814ccf44d2d9",
+  "series": [
+    {
+      "path_id": 0,
+      "alias": "EURUSD_M15",
+      "file": "eurusd_m15_mt5.csv",
+      "rows": 99999,
+      "source_sha256": "c806009ff7948d907c76da801449a1dc625d5429e0e79244c2a2d24525e4ffcb",
+      "first": "2022-11-02 02:45:00+00:00",
+      "last": "2026-11-06 21:30:00+00:00"
+    },
+    {
+      "path_id": 1,
+      "alias": "GBPUSD_M15",
+      "file": "gbpusd_m15_mt5.csv",
+      "rows": 100583,
+      "source_sha256": "9cb1e643497e44baca4f550e0ec6e890714c17143b2af745d1a43a369c3948f5",
+      "first": "2022-10-25 00:00:00+00:00",
+      "last": "2026-11-06 21:30:00+00:00"
+    },
+    {
+      "path_id": 2,
+      "alias": "EURUSD_M5",
+      "file": "eurusd_m5_mt5.csv",
+      "rows": 99999,
+      "source_sha256": "567ccdffdf9584f22f675b7acbe526a856aa556c19368885f5fabd650459123b",
+      "first": "2025-07-07 05:00:00+00:00",
+      "last": "2026-11-06 21:50:00+00:00"
+    },
+    {
+      "path_id": 3,
+      "alias": "EURUSD_H1",
+      "file": "eurusd.csv",
+      "rows": 35130,
+      "source_sha256": "3590da3558aca4544dd6e3a226fb08029bc34817bbb8e1cda3bd049e414b742d",
+      "first": "2021-01-03 22:00:00+00:00",
+      "last": "2026-08-21 20:00:00+00:00"
+    }
+  ],
+  "synthetic_rows": 0,
+  "note": "Panel 100 % real (broker MT5 demo). Sin remuestreo ni datos simulados.",
+  "created_utc": "2026-11-08T02:17:38+00:00"
+}

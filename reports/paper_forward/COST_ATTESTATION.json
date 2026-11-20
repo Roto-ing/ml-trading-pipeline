@@ -1,0 +1,11 @@
+{
+  "registry_sha256": "7e1fe85da15f3085c0ea5267765b899c093df386899482d3b233247ae6e68a70",
+  "account_type": "zero_spread_commission_only",
+  "period_start": "2026-11-09",
+  "period_end": "2026-12-31",
+  "avg_spread_pips": 0.0,
+  "round_trip_commission_usd_per_lot": 10.0,
+  "total_cost_pips_equivalent": 1.0,
+  "source": "Exness Zero Spread account specification (EURUSDz), verified by account holder",
+  "attested_by": "Account holder"
+}

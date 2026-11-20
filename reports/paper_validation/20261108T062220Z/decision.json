@@ -1,0 +1,14 @@
+{
+ "run_id": "20261108T062220Z",
+ "state": "ABSTAIN",
+ "variants_evaluated": 1220,
+ "variants_passing_all_gates": 0,
+ "best_gates_passed": 5,
+ "rc_p": 1.0,
+ "spa_p": 0.953023488255872,
+ "n_effective_trials": 36.18682792830979,
+ "parity_passed": true,
+ "reason": "ninguna variante supera todas las puertas OOS del desarrollo; el holdout sigue sellado",
+ "holdout": "sealed_not_opened",
+ "runtime_seconds": 0.5
+}

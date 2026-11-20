@@ -1,0 +1,56 @@
+! ===== R1 - configuracion generada por ml_trading_pipeline.network =====
+enable
+configure terminal
+hostname R1
+no ip domain-lookup
+ip domain-name ust-trading.local
+service password-encryption
+enable secret CambiarEstaClave!
+username admin privilege 15 secret CambiarEstaClave!
+banner motd #Acceso restringido - Sistema de Analitica EUR/USD (UST)#
+!
+interface Loopback0
+ ip address 10.255.0.1 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description GW LAN-INGESTA - Servidores de polling MT5, buffer y NTP
+ ip address 172.16.0.193 255.255.255.224
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description Enlace GigE principal R1-R2
+ ip address 172.16.1.17 255.255.255.252
+ no shutdown
+!
+interface Serial0/0/0
+ description Enlace serial de respaldo R1-R3
+ ip address 172.16.1.25 255.255.255.252
+ clock rate 128000
+ no shutdown
+!
+interface Serial0/0/1
+ description Enlace serial R1-R4 (borde/Internet)
+ ip address 172.16.1.29 255.255.255.252
+ no shutdown
+!
+router eigrp 100
+ eigrp router-id 10.255.0.1
+ no auto-summary
+ passive-interface GigabitEthernet0/0
+ network 172.16.0.192 0.0.0.31
+ network 172.16.1.16 0.0.0.3
+ network 172.16.1.24 0.0.0.3
+ network 172.16.1.28 0.0.0.3
+ network 10.255.0.1 0.0.0.0
+!
+line con 0
+ logging synchronous
+ exec-timeout 15 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+end
+write memory

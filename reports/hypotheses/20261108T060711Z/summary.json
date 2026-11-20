@@ -1,0 +1,20 @@
+{
+ "run_id": "20261108T060711Z",
+ "grid_hash": "0b2c0a26091f665a",
+ "n_variants": 25,
+ "n_experiments": 50,
+ "candidates_by_discovery": 0,
+ "confirmed_positive_x1": 0,
+ "runtime_seconds": 23.1,
+ "windows": {
+  "disc": [
+   "2022-11-02 02:45:00+00:00",
+   "2024-06-10 12:00:00+00:00"
+  ],
+  "conf": [
+   "2024-06-10 16:45:00+00:00",
+   "2026-01-20 06:45:00+00:00"
+  ]
+ },
+ "holdout_rows_read": 0
+}

@@ -1,0 +1,70 @@
+{
+ "run_id": "20261108T061726Z",
+ "runs": {
+  "etapa3_familias_fijas": "C:\\Users\\USUARIO\\OneDrive\\Desktop\\ml_trading_pipeline\\reports\\alpha\\20261108T040409Z",
+  "seleccion_anidada": "C:\\Users\\USUARIO\\OneDrive\\Desktop\\ml_trading_pipeline\\reports\\alpha\\20261108T055947Z"
+ },
+ "oos_days": 506,
+ "variants_total": 1220,
+ "reality_check": {
+  "n_strategies": 270,
+  "T": 506,
+  "rc_p": 1.0,
+  "spa_p": 0.953023488255872,
+  "best_mean": 0.011824071690979892,
+  "best_t": 1.7347123478895132,
+  "n_boot": 2000,
+  "mean_block": 10.0
+ },
+ "reality_check_by_block": {
+  "5": {
+   "n_strategies": 270,
+   "T": 506,
+   "rc_p": 1.0,
+   "spa_p": 0.978021978021978,
+   "best_mean": 0.011824071690979892,
+   "best_t": 1.6727483129439675,
+   "n_boot": 1000,
+   "mean_block": 5.0
+  },
+  "20": {
+   "n_strategies": 270,
+   "T": 506,
+   "rc_p": 1.0,
+   "spa_p": 0.9530469530469531,
+   "best_mean": 0.011824071690979892,
+   "best_t": 1.602197157379581,
+   "n_boot": 1000,
+   "mean_block": 20.0
+  },
+  "40": {
+   "n_strategies": 270,
+   "T": 506,
+   "rc_p": 1.0,
+   "spa_p": 0.974025974025974,
+   "best_mean": 0.012123091844791599,
+   "best_t": 1.4257151897679987,
+   "n_boot": 1000,
+   "mean_block": 40.0
+  }
+ },
+ "reality_check_cost_x1_5": {
+  "n_strategies": 220,
+  "T": 506,
+  "rc_p": 0.999000999000999,
+  "spa_p": 0.991008991008991,
+  "best_mean": 0.01096692318789637,
+  "best_t": 1.4339422068502303,
+  "n_boot": 1000,
+  "mean_block": 10.0
+ },
+ "effective_trials": {
+  "n_total": 1220,
+  "n_with_trades": 270,
+  "n_eff_participation": 36.18682792830979,
+  "n_eff_clusters": 104.0,
+  "mean_abs_corr": 0.06514428506405202
+ },
+ "extra_variants": 50,
+ "runtime_seconds": 2.6
+}

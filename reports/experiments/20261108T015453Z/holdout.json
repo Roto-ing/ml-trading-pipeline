@@ -1,0 +1,140 @@
+{
+  "brier": 0.24566889749920595,
+  "brier_reference_train_rate": 0.24566889749920595,
+  "brier_skill": 0.0,
+  "deployed": {
+    "fold": 4,
+    "reproduced_exactly": true,
+    "session": null,
+    "threshold": null,
+    "variant": "base_rate"
+  },
+  "events": 2216,
+  "no_trade": {
+    "expectancy_r": 0.0,
+    "n_trades": 0,
+    "net_pnl": 0.0
+  },
+  "period": {
+    "end": "2026-11-06 17:45:00+00:00",
+    "start": "2026-01-20 16:00:00+00:00"
+  },
+  "pr_auc": 0.434115523465704,
+  "prevalence": 0.434115523465704,
+  "primary_no_ml": {
+    "avg_bars_held": 1.7821782178217822,
+    "avg_loss": 64.21050287188999,
+    "avg_win": 47.02311190104918,
+    "breakeven_win_rate": 0.5772580797896634,
+    "ci": {
+      "expectancy_cash": [
+        -17.753985106555213,
+        -9.385655405257483
+      ],
+      "expectancy_r": [
+        -0.3589400771214421,
+        -0.22021953173071648
+      ],
+      "profit_factor": [
+        0.5241976773975673,
+        0.7107218866202522
+      ],
+      "return": [
+        -1.075891497457246,
+        -0.5687707175586034
+      ],
+      "win_rate": [
+        0.41914191419141916,
+        0.4884488448844885
+      ]
+    },
+    "commission": 4044.871812308976,
+    "expectancy_cash": -13.73320243862552,
+    "expectancy_lcb_r": -0.3589400771214421,
+    "expectancy_r": -0.28916683125415243,
+    "gross_pnl": 345.2617771407404,
+    "max_drawdown": -0.8505197276484118,
+    "n_trades": 606.0,
+    "net_pnl": -8322.320677807065,
+    "payoff_ratio": 0.7323274199373216,
+    "profit_factor": 0.6084291253255694,
+    "return": -0.8322320677807066,
+    "total_cost": 8667.582454947806,
+    "win_rate": 0.4537953795379538
+  },
+  "shadow_rejected_candidate": {
+    "diagnostic_only": true,
+    "holdout": {
+      "avg_bars_held": 0.0,
+      "avg_loss": 0.0,
+      "avg_win": 0.0,
+      "breakeven_win_rate": null,
+      "ci": {},
+      "commission": 0.0,
+      "expectancy_cash": 0.0,
+      "expectancy_lcb_r": null,
+      "expectancy_r": 0.0,
+      "gross_pnl": 0.0,
+      "max_drawdown": 0.0,
+      "n_trades": 0.0,
+      "net_pnl": 0.0,
+      "payoff_ratio": null,
+      "profit_factor": 0.0,
+      "return": 0.0,
+      "total_cost": 0.0,
+      "win_rate": 0.0
+    },
+    "validation": {
+      "discard_reasons": "",
+      "expectancy_lcb_r": 0.051757272196466204,
+      "expectancy_r": 0.24823042542132526,
+      "fold": 1,
+      "n_trades": 33,
+      "profit_factor": 1.7681103771999958,
+      "session_end": 16,
+      "session_start": 7,
+      "threshold": 0.522329,
+      "variant": "baseline"
+    }
+  },
+  "strategy": {
+    "avg_bars_held": 0.0,
+    "avg_loss": 0.0,
+    "avg_win": 0.0,
+    "breakeven_win_rate": null,
+    "ci": {},
+    "commission": 0.0,
+    "expectancy_cash": 0.0,
+    "expectancy_lcb_r": null,
+    "expectancy_r": 0.0,
+    "gross_pnl": 0.0,
+    "max_drawdown": 0.0,
+    "n_trades": 0.0,
+    "net_pnl": 0.0,
+    "payoff_ratio": null,
+    "profit_factor": 0.0,
+    "return": 0.0,
+    "total_cost": 0.0,
+    "win_rate": 0.0
+  },
+  "strategy_cost_x": {
+    "avg_bars_held": 0.0,
+    "avg_loss": 0.0,
+    "avg_win": 0.0,
+    "breakeven_win_rate": null,
+    "commission": 0.0,
+    "expectancy_cash": 0.0,
+    "expectancy_lcb_r": null,
+    "expectancy_r": 0.0,
+    "gross_pnl": 0.0,
+    "max_drawdown": 0.0,
+    "multiplier": 1.5,
+    "n_trades": 0.0,
+    "net_pnl": 0.0,
+    "payoff_ratio": null,
+    "profit_factor": 0.0,
+    "return": 0.0,
+    "total_cost": 0.0,
+    "win_rate": 0.0
+  }
+}

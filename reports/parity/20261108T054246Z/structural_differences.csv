@@ -1,0 +1,15 @@
+aspecto,alpha,backtest,paper,live,estado
+Precio de entrada,Open[t+1],Open[t+1],Open[t+1] simulado o primer quote,Primer mid válido de t+1 (capa pendiente; antes: quote posterior al cierre de t),"CORREGIDO en live: orden pendiente con ventana, tolerancias y cancelación"
+Relleno,mid ± (spread/2 + slip),idem,idem con spread de la posición,idem con spread OBSERVADO del quote,"Idéntico; el spread live es observado, el histórico es fijo 0.8"
+Spread,fijo 0.8 pip (o ×1.5/×2),fijo 0.8 pip,el de la posición,observado (Quote.ask−bid),Diferente por diseño: se mide como coste observado vs asumido
+Comisión,7 USD/lote RT,7 USD/lote RT,7 USD/lote RT,7 USD/lote RT,Idéntico (no verificable en la cuenta demo: ver auditoría de costes)
+Salida SL/TP/TIME,kernel del contrato,check_exit,check_exit,check_exit (paper),Idéntico bit a bit (esta auditoría)
+Empate TP/SL en la barra,SL primero,SL primero,SL primero,SL primero,Idéntico; ambigüedad intrabar cuantificada en AUDITORIA_COSTES_Y_DATOS
+Dimensionado / tope de lote,no modela lotes (R = net_pips/stop),"RiskManager: min(riesgo/stop, 5 lotes)",idem,idem,"DIFERENTE: con tope de lote activo, riesgo efectivo < 1R y PnL ≠ R × riesgo planeado (ahora se expone)"
+Filtro de volatilidad relativa,exec_ok (ratio ≥ 0.90),vol_ratio ≥ 0.90,—,filtro en run_once,Idéntico
+Sesión,ventana horaria del candidato,SessionConfig,—,SessionConfig / sesión del artefacto,Idéntico si se congela la misma ventana
+Filtro de spread máximo,no,no (max_spread=inf),no,"sí (--max-spread-pips, defecto 0.8)",DIFERENTE: live puede rechazar entradas que backtest ejecutaría; ahora se registra como NOT_EXECUTABLE
+Evaluación de la vela de entrada,toda la vela t+1,toda la vela t+1,toda la vela t+1,toda la vela t+1 aunque el fill ocurra segundos después de su apertura,Diferencia residual ≤ ventana de retardo (30 s de 900 s); sin ticks no se puede eliminar
+Posiciones abiertas,"1 (non_overlap, reentrada en la barra de salida)",1,max_open_trades=1,1,Idéntico (verificado en datos reales)
+Predictor / features,alpha_research.Predictor + alpha_features,probabilidades externas,—,ModelArtifact + FeatureEngineer (legacy),"DIFERENTE: no hay adaptador alpha→live; no se mezclan resultados (ver snapshot, rutas)"
+Lado primario,m.primary (legacy causal) solo en target meta,sides externos,—,generate_primary_sides (legacy),Misma función; el motor alpha no la usa salvo en meta

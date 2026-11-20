@@ -1,0 +1,259 @@
+{
+ "variants": [
+  {
+   "id": "H1_london_L2_cont",
+   "hypothesis": "H1_apertura_sesion",
+   "params": {
+    "session": "london",
+    "bars_after_open": 2,
+    "mode": "cont"
+   }
+  },
+  {
+   "id": "H1_london_L2_fade",
+   "hypothesis": "H1_apertura_sesion",
+   "params": {
+    "session": "london",
+    "bars_after_open": 2,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "H1_london_L4_cont",
+   "hypothesis": "H1_apertura_sesion",
+   "params": {
+    "session": "london",
+    "bars_after_open": 4,
+    "mode": "cont"
+   }
+  },
+  {
+   "id": "H1_london_L4_fade",
+   "hypothesis": "H1_apertura_sesion",
+   "params": {
+    "session": "london",
+    "bars_after_open": 4,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "H1_ny_L2_cont",
+   "hypothesis": "H1_apertura_sesion",
+   "params": {
+    "session": "ny",
+    "bars_after_open": 2,
+    "mode": "cont"
+   }
+  },
+  {
+   "id": "H1_ny_L2_fade",
+   "hypothesis": "H1_apertura_sesion",
+   "params": {
+    "session": "ny",
+    "bars_after_open": 2,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "H1_ny_L4_cont",
+   "hypothesis": "H1_apertura_sesion",
+   "params": {
+    "session": "ny",
+    "bars_after_open": 4,
+    "mode": "cont"
+   }
+  },
+  {
+   "id": "H1_ny_L4_fade",
+   "hypothesis": "H1_apertura_sesion",
+   "params": {
+    "session": "ny",
+    "bars_after_open": 4,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "H2_z2.5_fade",
+   "hypothesis": "H2_expansion_rango",
+   "params": {
+    "z": 2.5,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "H2_z2.5_cont",
+   "hypothesis": "H2_expansion_rango",
+   "params": {
+    "z": 2.5,
+    "mode": "cont"
+   }
+  },
+  {
+   "id": "H2_z3.5_fade",
+   "hypothesis": "H2_expansion_rango",
+   "params": {
+    "z": 3.5,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "H2_z3.5_cont",
+   "hypothesis": "H2_expansion_rango",
+   "params": {
+    "z": 3.5,
+    "mode": "cont"
+   }
+  },
+  {
+   "id": "H3_min0_cont",
+   "hypothesis": "H3_ruptura_rango_asiatico",
+   "params": {
+    "min_range_pips": 0.0,
+    "mode": "cont"
+   }
+  },
+  {
+   "id": "H3_min0_fade",
+   "hypothesis": "H3_ruptura_rango_asiatico",
+   "params": {
+    "min_range_pips": 0.0,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "H3_min12_cont",
+   "hypothesis": "H3_ruptura_rango_asiatico",
+   "params": {
+    "min_range_pips": 12.0,
+    "mode": "cont"
+   }
+  },
+  {
+   "id": "H3_min12_fade",
+   "hypothesis": "H3_ruptura_rango_asiatico",
+   "params": {
+    "min_range_pips": 12.0,
+    "mode": "fade"
+   }
+  },
+  {
+   "id": "H4_k4_q0.95_conv",
+   "hypothesis": "H4_EURUSD_vs_DXY",
+   "params": {
+    "k": 4,
+    "q": 0.95,
+    "mode": "conv"
+   }
+  },
+  {
+   "id": "H4_k4_q0.95_cont",
+   "hypothesis": "H4_EURUSD_vs_DXY",
+   "params": {
+    "k": 4,
+    "q": 0.95,
+    "mode": "cont"
+   }
+  },
+  {
+   "id": "H4_k4_q0.99_conv",
+   "hypothesis": "H4_EURUSD_vs_DXY",
+   "params": {
+    "k": 4,
+    "q": 0.99,
+    "mode": "conv"
+   }
+  },
+  {
+   "id": "H4_k4_q0.99_cont",
+   "hypothesis": "H4_EURUSD_vs_DXY",
+   "params": {
+    "k": 4,
+    "q": 0.99,
+    "mode": "cont"
+   }
+  },
+  {
+   "id": "H4_k16_q0.95_conv",
+   "hypothesis": "H4_EURUSD_vs_DXY",
+   "params": {
+    "k": 16,
+    "q": 0.95,
+    "mode": "conv"
+   }
+  },
+  {
+   "id": "H4_k16_q0.95_cont",
+   "hypothesis": "H4_EURUSD_vs_DXY",
+   "params": {
+    "k": 16,
+    "q": 0.95,
+    "mode": "cont"
+   }
+  },
+  {
+   "id": "H4_k16_q0.99_conv",
+   "hypothesis": "H4_EURUSD_vs_DXY",
+   "params": {
+    "k": 16,
+    "q": 0.99,
+    "mode": "conv"
+   }
+  },
+  {
+   "id": "H4_k16_q0.99_cont",
+   "hypothesis": "H4_EURUSD_vs_DXY",
+   "params": {
+    "k": 16,
+    "q": 0.99,
+    "mode": "cont"
+   }
+  },
+  {
+   "id": "C1_random_stop10_overlap",
+   "hypothesis": "C1_control_filtro_costes",
+   "params": {
+    "min_stop_pips": 10.0,
+    "hours": [
+     12,
+     16
+    ],
+    "prob": 0.05,
+    "seed": 5
+   }
+  }
+ ],
+ "barriers": [
+  "h8_tp1.5_sl1",
+  "h16_tp2_sl2"
+ ],
+ "min_candidate_trades": 100,
+ "blocked": [
+  "H6_diferencial_tipos_Fed_BCE",
+  "H7_eventos_macro",
+  "H8_spread_liquidez_filtro_real"
+ ],
+ "rationale": {
+  "H1_apertura_sesion": "Liquidez e información nueva al abrir Londres/Nueva York: la dirección de la primera hora puede continuar (flujo institucional) o revertir (barrido de stops).",
+  "H2_expansion_rango": "Una expansión anómala del rango de una vela suele ser un exceso de liquidez de corto plazo: reversión (o continuación si es información).",
+  "H3_ruptura_rango_asiatico": "El rango asiático acumula órdenes: su ruptura en Londres puede continuar (breakout) o fallar (falsa ruptura).",
+  "H4_EURUSD_vs_DXY": "EUR/USD y DXY son casi la misma apuesta: una desviación del retorno de EUR respecto al implícito por DXY debería converger (o el líder arrastra).",
+  "C1_control_filtro_costes": "CONTROL: entradas aleatorias con el mejor filtro de coste (stop ≥ 10 pips, solape NY). Si fuese rentable, el filtro y no una señal crearía el 'edge'."
+ },
+ "grid_hash": "0b2c0a26091f665a",
+ "fingerprint": {
+  "rows": 99999,
+  "n_dev": 79973,
+  "hold_start": 79999,
+  "cut_time": "2026-01-20 13:30:00+00:00",
+  "hashes": {
+   "dxy_m15_mt5.csv": "5d872db5035370b5141a7cafc3ba3617caa6d09d7120216e35b1a6ebb9c6dca0",
+   "eurusd_m15_mt5.csv": "c806009ff7948d907c76da801449a1dc625d5429e0e79244c2a2d24525e4ffcb",
+   "gbpusd_m15_mt5.csv": "9cb1e643497e44baca4f550e0ec6e890714c17143b2af745d1a43a369c3948f5",
+   "usdjpy_m15_mt5.csv": "b915c62f45434f8f0a0b026ea50df7b58d4134cda194dbd990ad19e6f1933a68"
+  },
+  "feature_version": "alpha-features-v2"
+ },
+ "created_utc": "2026-11-08T06:07:11.727808+00:00",
+ "holdout": "sealed_not_read",
+ "protocol": "Hipótesis económicas pre-registradas para EUR/USD M15 (Fase 4) con descubrimiento → confirmación y contabilidad de multiplicidad.\n\nDiseño (fijado ANTES de calcular ningún resultado; ``PREREGISTRATION.json`` guarda variantes, parámetros y hash):\n\n* Cada hipótesis tiene una justificación económica, un número pequeño de variantes y reglas **sin entrenamiento** (señal al cierre de ``t``).\n* Mismo contrato de ejecución que todo el proyecto (``compute_outcomes``: entrada en el Open siguiente, spread 0.8 + 7 USD/lote, SL antes que TP, un solo\n  trade abierto) y calendario EXACTO bajo costes ×1.5/×2.\n* **Descubrimiento** = desarrollo antes del inicio de los tramos OOS (≈ primera mitad: train + validation de todos los folds). **Confirmación** = ventana OOS\n  del desarrollo (misma que usan los experimentos de ML, de modo que Reality Check/SPA comparan todo en la misma ventana). **El holdout sellado no se lee.**\n* Regla de candidata (solo con descubrimiento): ≥ 100 operaciones, expectativa > 0 con costes ×1 y ×1.5 y límite inferior bootstrap > 0. Las que no la cumplen\n  se confirman igual, pero **se reportan todas** (sin elegir la mejor de la confirmación).\n* Honestidad sobre el uso previo de los datos: la ventana de confirmación ya fue vista de forma agregada por las 1 170 búsquedas anteriores; por eso todas las\n  variantes de este módulo se añaden al Reality Check conjunto y al DSR con el nº total de pruebas.\n\nHipótesis NO ejecutables sin datos externos (diferenciales de tipos Fed–BCE, calendario macro con ``release_time``/consenso/primera publicación): ver ``BLOCKED``.\n"
+}

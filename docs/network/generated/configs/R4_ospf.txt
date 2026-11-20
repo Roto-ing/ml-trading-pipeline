@@ -1,0 +1,78 @@
+! ===== R4 - configuracion generada por ml_trading_pipeline.network =====
+enable
+configure terminal
+hostname R4
+no ip domain-lookup
+ip domain-name ust-trading.local
+service password-encryption
+enable secret CambiarEstaClave!
+username admin privilege 15 secret CambiarEstaClave!
+banner motd #Acceso restringido - Sistema de Analitica EUR/USD (UST)#
+!
+interface Loopback0
+ ip address 10.255.0.4 255.255.255.255
+!
+interface GigabitEthernet0/1
+ description GW LAN-DMZ - Proxy inverso HTTPS y SFTP de solo lectura para usuarios externos (pymes); sin acceso a datos internos
+ ip address 172.16.1.9 255.255.255.248
+ ip nat inside
+ ip access-group ACL_DMZ_IN in
+ no shutdown
+!
+interface Serial0/0/0
+ description Enlace serial R1-R4 (borde/Internet)
+ ip address 172.16.1.30 255.255.255.252
+ clock rate 128000
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 UST-OSPF-2026
+ ip nat inside
+ no shutdown
+!
+interface GigabitEthernet0/0
+ description Borde hacia broker MT5 / Internet (simulado)
+ ip address 198.51.100.1 255.255.255.248
+ ip nat outside
+ ip access-group ACL_BORDE_IN in
+ no shutdown
+!
+ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/0
+access-list 1 permit 172.16.0.0 0.0.1.255
+ip nat inside source list 1 interface GigabitEthernet0/0 overload
+ip nat inside source static tcp 172.16.1.10 443 198.51.100.3 443
+!
+ip access-list extended ACL_BORDE_IN
+ remark Respuestas a sesiones iniciadas desde dentro (polling MT5 sobre TCP)
+ permit tcp any any established
+ remark Unico servicio publicado: HTTPS del proxy inverso de la DMZ
+ permit tcp any host 198.51.100.3 eq 443
+ permit icmp any any echo-reply
+ deny ip any any log
+!
+ip access-list extended ACL_DMZ_IN
+ remark La DMZ solo habla con la zona de visualizacion (API de solo lectura) y con Internet
+ permit tcp 172.16.1.8 0.0.0.7 172.16.0.240 0.0.0.15 eq 8000
+ deny ip 172.16.1.8 0.0.0.7 172.16.0.0 0.0.1.255
+ permit ip any any
+!
+router ospf 10
+ router-id 10.255.0.4
+ auto-cost reference-bandwidth 10000
+ log-adjacency-changes
+ passive-interface Loopback0
+ passive-interface GigabitEthernet0/1
+ network 172.16.1.8 0.0.0.7 area 0
+ network 172.16.1.28 0.0.0.3 area 0
+ network 10.255.0.4 0.0.0.0 area 0
+ default-information originate
+!
+line con 0
+ logging synchronous
+ exec-timeout 15 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+end
+write memory

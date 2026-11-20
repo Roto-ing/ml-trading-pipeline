@@ -1,0 +1,15 @@
+{
+  "dev_state": "ABSTAIN",
+  "experiment": "M15_h12_tp1_sl1_base",
+  "holdout_failures": [
+    "holdout_trades=0<30",
+    "holdout_expectancy_net<=0",
+    "holdout_expectancy_lcb<=0",
+    "holdout_profit_factor<=1",
+    "holdout_expectancy_cost_x1.5<=0"
+  ],
+  "holdout_passed": false,
+  "reason": "threshold=+inf: la validación del último fold no encontró un umbral con expectativa neta positiva y límite inferior de confianza > 0; el sistema se abstiene | criterios OOS agregados no cumplidos: oos_trades, expectancy_net_r, expectancy_lcb_r, profit_factor, folds_with_trades, positive_fold_fraction, leave_one_fold_out_min_expectancy_r, expectancy_r_cost_x1.5, psr_vs_0 | holdout (solo informativo): holdout_trades=0<30; holdout_expectancy_net<=0; holdout_expectancy_lcb<=0; holdout_profit_factor<=1; holdout_expectancy_cost_x1.5<=0",
+  "run_id": "20261108T015453Z",
+  "state": "ABSTAIN"
+}

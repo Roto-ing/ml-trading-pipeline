@@ -1,0 +1,2 @@
+tf,bar_open,bar_close,open,high,low,close,n_sub,complete,warm,atr,atr_volatility_ratio,ret_1,ret_4,ret_16,ret_32,dist_sma50,tr_ratio,body_sign,registry_sha256,data_sha256
+H1,2026-11-08T22:00:00+00:00,2026-11-08T23:00:00+00:00,1.11414,1.11459,1.11372,1.11459,4,1.0,False,,,,,,,,,1.0,7e1fe85da15f3085c0ea5267765b899c093df386899482d3b233247ae6e68a70,1c541d97450836097ea4570ca0f9a06bc2bca95819fed9ff0fdfa9f826c7b52b

@@ -1,0 +1,108 @@
+{
+ "run_id": "20261108T055209Z",
+ "mt5": {
+  "available": true,
+  "n_ticks": 30877,
+  "reason": null,
+  "first_tick_in_samples": "2026-01-07 00:41:01.225000+00:00",
+  "overall": {
+   "n_ticks": 30877.0,
+   "mean": 0.017333290151245195,
+   "median": 0.0,
+   "p90": 0.0,
+   "p99": 0.0,
+   "max": 3.20000000000098,
+   "frac_gt_0": 0.00952165041940603
+  },
+  "note": "spread por tick (pips) en ventanas aleatorias de 3 min por hora; la cuenta demo no garantiza representatividad de una cuenta real"
+ },
+ "meta": {
+  "symbol": "EURUSDz",
+  "symbol_info": {
+   "digits": 5,
+   "point": 1e-05,
+   "spread": 6,
+   "spread_float": true,
+   "trade_contract_size": 100000.0,
+   "swap_long": -5.6,
+   "swap_short": 0.0,
+   "swap_mode": 1,
+   "trade_stops_level": 0,
+   "trade_freeze_level": 0,
+   "trade_calc_mode": 0,
+   "trade_exemode": 2,
+   "volume_min": 0.01,
+   "volume_max": 200.0,
+   "volume_step": 0.01,
+   "currency_profit": "USD",
+   "path": "Zero\\Forex\\EURUSDz"
+  },
+  "account": {
+   "trade_mode": 0,
+   "leverage": 2000,
+   "currency": "USD",
+   "company": "Exness Technologies Ltd",
+   "margin_mode": 2,
+   "trade_allowed": true,
+   "commission_blocked": 0.0
+  }
+ },
+ "models": [
+  {
+   "name": "fixed",
+   "by_session": {
+    "asia": 0.8,
+    "londres": 0.8,
+    "solape_ny": 0.8,
+    "tarde": 0.8
+   },
+   "by_vol_tercile": null,
+   "rollover_spread": null,
+   "evidence": "contract",
+   "note": "0.8 pip fijo (contrato primario)"
+  },
+  {
+   "name": "empirical_by_session",
+   "by_session": {
+    "asia": 0.0,
+    "londres": 0.0,
+    "solape_ny": 0.0,
+    "tarde": 0.06951552149629794
+   },
+   "by_vol_tercile": null,
+   "rollover_spread": 0.8555199999999984,
+   "evidence": "measured",
+   "note": "media de spread por tick MT5 (demo Zero) por sesión + media medida en 21–22 UTC; es una SENSIBILIDAD, no sustituye al contrato"
+  },
+  {
+   "name": "empirical_by_volatility",
+   "by_session": {},
+   "by_vol_tercile": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "rollover_spread": null,
+   "evidence": "none",
+   "note": "sin ticks suficientes por tercil de volatilidad: degrada al contrato (0.8 pip)"
+  },
+  {
+   "name": "worst_case",
+   "by_session": {
+    "asia": 1.6,
+    "londres": 1.6,
+    "solape_ny": 1.6,
+    "tarde": 2.100000000000435
+   },
+   "by_vol_tercile": null,
+   "rollover_spread": 3.2,
+   "evidence": "assumption",
+   "note": "estrés SUPUESTO: max(2×0.8, p99 medido) por sesión y max(4×0.8, p99 medido) en 21–22 UTC; no es una medición del coste esperado"
+  }
+ ],
+ "vector_vs_kernel": {
+  "max_abs_diff_side1": 0.0,
+  "max_abs_diff_side-1": 0.0
+ },
+ "runtime_seconds": 82.0
+}

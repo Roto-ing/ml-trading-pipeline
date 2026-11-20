@@ -1,0 +1,43 @@
+// Medidas DAX para el modelo de bi_validation (pegar en una tabla de medidas vacía de Power BI)
+
+Estado = SELECTEDVALUE ( fact_strategy_state[state], "n/d" )
+Motivo = SELECTEDVALUE ( fact_strategy_state[reason], "" )
+
+Estado Color =
+SWITCH ( [Estado], "VALIDATED", "#2E7D32", "RESEARCH_ONLY", "#B26A00", "ABSTAIN", "#B3261E", "#6B7280" )
+
+-- Holdout: valores por población (filtrar fact_holdout_summary[population])
+Expectativa R   = AVERAGE ( fact_holdout_summary[expectancy_r] )
+IC bajo R       = AVERAGE ( fact_holdout_summary[expectancy_ci_lo] )
+IC alto R       = AVERAGE ( fact_holdout_summary[expectancy_ci_hi] )
+Profit Factor   = AVERAGE ( fact_holdout_summary[profit_factor] )
+Max DD          = AVERAGE ( fact_holdout_summary[max_drawdown] )
+Costes          = SUM ( fact_holdout_summary[total_cost] )
+
+Cobertura =
+VAR ejec = CALCULATE ( SUM ( fact_holdout_summary[n_trades] ), fact_holdout_summary[population] = "estrategia_desplegada" )
+VAR prim = CALCULATE ( SUM ( fact_holdout_summary[n_trades] ), fact_holdout_summary[population] = "senal_primaria_sin_ml" )
+RETURN DIVIDE ( ejec, prim, 0 )
+
+Umbrales probados  = COUNTROWS ( fact_threshold_candidates )
+Umbrales aceptados = CALCULATE ( COUNTROWS ( fact_threshold_candidates ), fact_threshold_candidates[accepted] = TRUE () )
+
+Mejor LCB validation = MAX ( fact_experiments[val_rank_lcb_r] )
+Experimentos con evidencia = CALCULATE ( COUNTROWS ( fact_experiments ), fact_experiments[val_folds_accepted] > 0 )
+
+-- Referencia de la señal primaria sin ML (no operada)
+R Acumulada =
+VAR t = MAX ( fact_trades_reference[entry_time] )
+RETURN CALCULATE ( SUM ( fact_trades_reference[r_multiple] ),
+                   fact_trades_reference[entry_time] <= t, ALLSELECTED ( fact_trades_reference[entry_time] ) )
+
+Coste medio pips = AVERAGE ( fact_trades_reference[cost_pips] )
+
+-- Rendimiento de procesamiento
+Speedup    = MAX ( fact_performance_real[speedup] )
+Eficiencia = AVERAGE ( fact_performance_real[efficiency] )
+Throughput = MAX ( fact_performance_real[throughput_tasks_per_s] )
+
+-- Calidad de datos
+Registros reales = SUM ( fact_data_quality[rows] )
+Duplicados y OHLC invalidas = SUM ( fact_data_quality[duplicates] ) + SUM ( fact_data_quality[invalid_ohlc_bars] )

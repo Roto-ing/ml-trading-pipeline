@@ -1,0 +1,62 @@
+! ===== R2 - configuracion generada por ml_trading_pipeline.network =====
+enable
+configure terminal
+hostname R2
+no ip domain-lookup
+ip domain-name ust-trading.local
+service password-encryption
+enable secret CambiarEstaClave!
+username admin privilege 15 secret CambiarEstaClave!
+banner motd #Acceso restringido - Sistema de Analitica EUR/USD (UST)#
+!
+interface Loopback0
+ ip address 10.255.0.2 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description TRUNK hacia switch de acceso
+ no shutdown
+!
+interface GigabitEthernet0/0.20
+ description GW LAN-PROCESAMIENTO - Cluster Spark + nodos multiprocessing
+ encapsulation dot1Q 20
+ ip address 172.16.0.129 255.255.255.192
+ no shutdown
+!
+interface GigabitEthernet0/0.99
+ description GW LAN-GESTION - Administracion, syslog, SNMP
+ encapsulation dot1Q 99
+ ip address 172.16.1.1 255.255.255.248
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description Enlace GigE principal R1-R2
+ ip address 172.16.1.18 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description Enlace GigE principal R2-R3
+ ip address 172.16.1.21 255.255.255.252
+ no shutdown
+!
+router eigrp 100
+ eigrp router-id 10.255.0.2
+ no auto-summary
+ passive-interface GigabitEthernet0/0.20
+ network 172.16.0.128 0.0.0.63
+ passive-interface GigabitEthernet0/0.99
+ network 172.16.1.0 0.0.0.7
+ network 172.16.1.16 0.0.0.3
+ network 172.16.1.20 0.0.0.3
+ network 10.255.0.2 0.0.0.0
+!
+line con 0
+ logging synchronous
+ exec-timeout 15 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+end
+write memory

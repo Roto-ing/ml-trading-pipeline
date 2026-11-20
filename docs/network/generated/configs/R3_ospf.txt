@@ -1,0 +1,97 @@
+! ===== R3 - configuracion generada por ml_trading_pipeline.network =====
+enable
+configure terminal
+hostname R3
+no ip domain-lookup
+ip domain-name ust-trading.local
+service password-encryption
+enable secret CambiarEstaClave!
+username admin privilege 15 secret CambiarEstaClave!
+banner motd #Acceso restringido - Sistema de Analitica EUR/USD (UST)#
+!
+interface Loopback0
+ ip address 10.255.0.3 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description TRUNK hacia switch de acceso
+ no shutdown
+!
+interface GigabitEthernet0/0.30
+ description GW LAN-ALMACENAMIENTO - PostgreSQL primario/replica, data lake, backup
+ encapsulation dot1Q 30
+ ip address 172.16.0.225 255.255.255.240
+ no shutdown
+!
+interface GigabitEthernet0/0.31
+ description GW LAN-VISUALIZACION - Streamlit, gateway Power BI, Tableau Server, API
+ encapsulation dot1Q 31
+ ip address 172.16.0.241 255.255.255.240
+ no shutdown
+!
+interface GigabitEthernet0/0.40
+ description GW LAN-ANALISTAS - Usuarios/analistas que consumen dashboards (DHCP)
+ encapsulation dot1Q 40
+ ip address 172.16.0.1 255.255.255.128
+ ip access-group ACL_ANALISTAS in
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description Enlace GigE principal R2-R3
+ ip address 172.16.1.22 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 UST-OSPF-2026
+ no shutdown
+!
+interface Serial0/0/0
+ description Enlace serial de respaldo R1-R3
+ ip address 172.16.1.26 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 UST-OSPF-2026
+ no shutdown
+!
+ip dhcp excluded-address 172.16.0.1 172.16.0.9
+ip dhcp excluded-address 172.16.0.126
+ip dhcp pool ANALISTAS
+ network 172.16.0.0 255.255.255.128
+ default-router 172.16.0.1
+ domain-name ust-trading.local
+!
+ip access-list extended ACL_ANALISTAS
+ remark DHCP de clientes
+ permit udp any any eq bootps
+ remark Dashboards: HTTP/HTTPS/Streamlit/API hacia la zona de visualizacion
+ permit tcp 172.16.0.0 0.0.0.127 172.16.0.240 0.0.0.15 eq www
+ permit tcp 172.16.0.0 0.0.0.127 172.16.0.240 0.0.0.15 eq 443
+ permit tcp 172.16.0.0 0.0.0.127 172.16.0.240 0.0.0.15 eq 8501
+ permit tcp 172.16.0.0 0.0.0.127 172.16.0.240 0.0.0.15 eq 8000
+ remark Los analistas NO acceden directo a bases de datos ni al cluster (incluye ICMP)
+ deny ip 172.16.0.0 0.0.0.127 172.16.0.224 0.0.0.15
+ deny ip 172.16.0.0 0.0.0.127 172.16.0.128 0.0.0.63
+ permit ip any any
+!
+router ospf 10
+ router-id 10.255.0.3
+ auto-cost reference-bandwidth 10000
+ log-adjacency-changes
+ passive-interface Loopback0
+ passive-interface GigabitEthernet0/0.40
+ network 172.16.0.0 0.0.0.127 area 0
+ passive-interface GigabitEthernet0/0.30
+ network 172.16.0.224 0.0.0.15 area 0
+ passive-interface GigabitEthernet0/0.31
+ network 172.16.0.240 0.0.0.15 area 0
+ network 172.16.1.20 0.0.0.3 area 0
+ network 172.16.1.24 0.0.0.3 area 0
+ network 10.255.0.3 0.0.0.0 area 0
+!
+line con 0
+ logging synchronous
+ exec-timeout 15 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+end
+write memory

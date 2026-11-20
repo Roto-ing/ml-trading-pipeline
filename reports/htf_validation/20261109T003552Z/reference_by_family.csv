@@ -1,0 +1,6 @@
+familia,temporalidad,variantes_ge100,mediana_R_neto,media>0,LCB95>0,x1.5>0,mejor_R_neto
+"etapa 3 (ML, familias fijas)",M15,18,-0.1490834423932467,0,0,0,-0.0235396106709861
+selección anidada (ML),M15,3,-0.0501566892869012,0,0,0,-0.0235396106709861
+hipótesis económicas (reglas),M15,48,-0.20431589151752225,1,0,0,0.0050833223578669
+H1 pre-registrado (reglas),H1,56,-0.09157602982361354,2,0,1,0.0218578656211383
+H4 pre-registrado (reglas),H4,38,-0.052085365236011,9,1,7,0.1458066807938268

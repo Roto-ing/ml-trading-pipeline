@@ -1,0 +1,25 @@
+{
+  "variant": "optimized",
+  "threshold": null,
+  "trading_enabled": false,
+  "features": [
+    "h4_rsi_14",
+    "volume_zscore",
+    "d1_rsi_14",
+    "hour_sin",
+    "volume_ratio"
+  ],
+  "calibration": {
+    "method": "platt",
+    "n_knots": null,
+    "C": 1.0,
+    "cv_brier": 0.20523291459140153,
+    "base_rate": 0.2927038626609442,
+    "val_brier_raw": 0.3196815440852146,
+    "val_brier_calibrated": 0.20386142749348726,
+    "val_logloss_calibrated": 0.5967586876634717
+  },
+  "train_events": 4653,
+  "val_events": 1165,
+  "val_end": "2026-08-21 08:00:00+00:00"
+}

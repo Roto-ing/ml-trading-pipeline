@@ -1,0 +1,6 @@
+{
+  "model_version": "optimized_v2",
+  "threshold": Infinity,
+  "timeframe": "H1",
+  "model_type": "PrefitSplineCalibratorWrapper"
+}

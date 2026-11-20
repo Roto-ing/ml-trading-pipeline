@@ -1,0 +1,149 @@
+{
+ "best_gates_passed_of_11": 8,
+ "controls": {
+  "n": 16,
+  "passing_g1_to_g8": 0
+ },
+ "effective_trials_cumulative": {
+  "mean_abs_corr": 0.0662970286771537,
+  "n_eff_clusters": 150.0,
+  "n_eff_participation": 52.01663172332281,
+  "n_total": 1384,
+  "n_with_trades": 402
+ },
+ "effective_trials_new": {
+  "mean_abs_corr": 0.14885925177085768,
+  "n_eff_clusters": 46.0,
+  "n_eff_participation": 21.340562050349057,
+  "n_total": 164,
+  "n_with_trades": 132
+ },
+ "gated_rows": 166,
+ "grid_hash": "482eae2ccd8dd02f",
+ "holdout": "sealed_not_read",
+ "holdout_rows_read": 0,
+ "htf_run": "C:\\Users\\USUARIO\\OneDrive\\Desktop\\ml_trading_pipeline\\reports\\htf\\20261109T001437Z",
+ "macro_run": "C:\\Users\\USUARIO\\OneDrive\\Desktop\\ml_trading_pipeline\\reports\\macro_events\\20261109T002638Z",
+ "n_new_primary_tests": 168,
+ "n_new_series": 164,
+ "n_old_variants": 1220,
+ "n_raw_cumulative": 1388,
+ "old_family": {
+  "anidada": "C:\\Users\\USUARIO\\OneDrive\\Desktop\\ml_trading_pipeline\\reports\\alpha\\20261108T055947Z",
+  "etapa3": "C:\\Users\\USUARIO\\OneDrive\\Desktop\\ml_trading_pipeline\\reports\\alpha\\20261108T040409Z",
+  "hipotesis": "C:\\Users\\USUARIO\\OneDrive\\Desktop\\ml_trading_pipeline\\reports\\hypotheses\\20261108T060711Z"
+ },
+ "oos_days": 506,
+ "parity_scope": "contrato de ejecución en M15 (11.98 M comparaciones); H1/H4 usan el mismo kernel y se cubren con pruebas unitarias, no con la auditoría de 11.98 M",
+ "parity_v2_passed": true,
+ "reality_check_cumulative": {
+  "T": 506,
+  "best_mean": 0.041837650804994145,
+  "best_t": 1.947261463105597,
+  "mean_block": 10.0,
+  "n_boot": 2000,
+  "n_strategies": 402,
+  "rc_p": 1.0,
+  "spa_p": 0.9565217391304348
+ },
+ "reality_check_cumulative_by_block": {
+  "20": {
+   "T": 506,
+   "best_mean": 0.041837650804994145,
+   "best_t": 2.1312656043555362,
+   "mean_block": 20.0,
+   "n_boot": 1000,
+   "n_strategies": 402,
+   "rc_p": 1.0,
+   "spa_p": 0.8301698301698301
+  },
+  "40": {
+   "T": 506,
+   "best_mean": 0.041837650804994145,
+   "best_t": 2.3559075511919505,
+   "mean_block": 40.0,
+   "n_boot": 1000,
+   "n_strategies": 402,
+   "rc_p": 0.998001998001998,
+   "spa_p": 0.6033966033966034
+  },
+  "5": {
+   "T": 506,
+   "best_mean": 0.041837650804994145,
+   "best_t": 1.788920249780557,
+   "mean_block": 5.0,
+   "n_boot": 1000,
+   "n_strategies": 402,
+   "rc_p": 1.0,
+   "spa_p": 0.9920079920079921
+  }
+ },
+ "reality_check_new": {
+  "T": 506,
+  "best_mean": 0.041837650804994145,
+  "best_t": 1.947261463105597,
+  "mean_block": 10.0,
+  "n_boot": 2000,
+  "n_strategies": 132,
+  "rc_p": 0.9985007496251874,
+  "spa_p": 0.7776111944027986
+ },
+ "reality_check_new_by_block": {
+  "20": {
+   "T": 506,
+   "best_mean": 0.041837650804994145,
+   "best_t": 2.1312656043555362,
+   "mean_block": 20.0,
+   "n_boot": 1000,
+   "n_strategies": 132,
+   "rc_p": 0.996003996003996,
+   "spa_p": 0.6153846153846154
+  },
+  "40": {
+   "T": 506,
+   "best_mean": 0.041837650804994145,
+   "best_t": 2.3559075511919505,
+   "mean_block": 40.0,
+   "n_boot": 1000,
+   "n_strategies": 132,
+   "rc_p": 0.994005994005994,
+   "spa_p": 0.3886113886113886
+  },
+  "5": {
+   "T": 506,
+   "best_mean": 0.041837650804994145,
+   "best_t": 1.788920249780557,
+   "mean_block": 5.0,
+   "n_boot": 1000,
+   "n_strategies": 132,
+   "rc_p": 0.998001998001998,
+   "spa_p": 0.8951048951048951
+  }
+ },
+ "reality_check_x1_5_cumulative": {
+  "T": 506,
+  "best_mean": 0.04066060413884688,
+  "best_t": 1.8918959522180148,
+  "mean_block": 10.0,
+  "n_boot": 1000,
+  "n_strategies": 350,
+  "rc_p": 1.0,
+  "spa_p": 0.945054945054945
+ },
+ "reality_check_x1_5_new": {
+  "T": 506,
+  "best_mean": 0.04066060413884688,
+  "best_t": 1.8918959522180148,
+  "mean_block": 10.0,
+  "n_boot": 1000,
+  "n_strategies": 130,
+  "rc_p": 1.0,
+  "spa_p": 0.7892107892107892
+ },
+ "reason": "ninguna variante nueva supera las 11 puertas; todas las hipótesis autorizadas se ejecutaron y se reportan",
+ "run_id": "20261109T011730Z",
+ "runtime_seconds": 6.4,
+ "state": "ABSTAIN",
+ "variants_passing_all_gates": 0,
+ "variants_passing_g1_to_g9": 0
+}

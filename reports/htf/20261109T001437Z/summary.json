@@ -1,0 +1,42 @@
+{
+ "doc_changed_since_lock": true,
+ "grid_hash": "482eae2ccd8dd02f",
+ "holdout_rows_read": 0,
+ "n_controls": 16,
+ "n_h2": 4,
+ "n_variants": 160,
+ "quick": false,
+ "reality_check_new_family": {
+  "T": 506,
+  "best_mean": 0.041837650804994145,
+  "best_t": 1.9451278447611198,
+  "mean_block": 10.0,
+  "n_boot": 1000,
+  "n_strategies": 128,
+  "rc_p": 1.0,
+  "spa_p": 0.7772227772227772
+ },
+ "run_id": "20261109T001437Z",
+ "runtime_seconds": 21.7,
+ "selected_by_discovery": {
+  "H1": {
+   "conf_ci_lo": -0.07419756273711853,
+   "conf_mean_r": 0.17400211732161164,
+   "conf_mean_r_x1_5": 0.151941521839655,
+   "conf_n": 45,
+   "disc_mean_r": 0.14131333299183096,
+   "disc_n": 39,
+   "variant": "H1|ASIAN_cont|h16_tp99_sl2|F1.1"
+  },
+  "H4": {
+   "conf_ci_lo": -0.1291867114608247,
+   "conf_mean_r": 0.15924305264163754,
+   "conf_mean_r_x1_5": 0.14853114765740627,
+   "conf_n": 39,
+   "disc_mean_r": 0.2873568902316015,
+   "disc_n": 32,
+   "variant": "H4|ASIAN_cont|h32_tp99_sl2|F1.1"
+  }
+ },
+ "windows_note": "confirmaci\u00f3n = ventana OOS del desarrollo (vista de forma agregada por b\u00fasquedas previas: no independiente)"
+}

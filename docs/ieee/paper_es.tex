@@ -1,0 +1,325 @@
+\documentclass[conference]{IEEEtran}
+
+\IEEEoverridecommandlockouts
+
+\usepackage[utf8]{inputenc}
+
+\usepackage[T1]{fontenc}
+
+\usepackage[spanish,es-noshorthands]{babel}
+
+\usepackage{amsmath,amssymb}
+
+\usepackage{graphicx}
+
+\usepackage{booktabs}
+
+\usepackage{xcolor}
+
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{cite}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Meta-etiquetado calibrado para EUR/USD sobre una red empresarial segmentada: validación walk-forward paralela, ingeniería de variables distribuida y analítica interactiva}
+
+\author{\IEEEauthorblockN{Diego Alejandro Soler Soler}
+\IEEEauthorblockA{Ingeniería de Datos e Inteligencia Artificial\\Universidad Santo Tomás, Colombia\\Proyecto Integrador – IV semestre, 2026-2}}
+
+\maketitle
+
+\begin{abstract}Los operadores minoristas de divisas enfrentan precios ruidosos, costos de transacción y una gestión de riesgo débil. Se presenta un sistema de analítica de datos de extremo a extremo para EUR/USD que integra (i) una red empresarial segmentada diseñada en Cisco Packet Tracer con VLSM sobre 172.16.0.0/23 y OSPF área 0 entre cuatro routers, (ii) procesamiento paralelo (multiprocessing) y distribuido (Apache Spark) de 1,089,000 registros bootstrap (74.14 MB) y (iii) dashboards interactivos con KPIs estratégicos. Un meta-clasificador sobre un objetivo de triple barrera (1.5:1 ATR) se eleva a un ensamble con pesos fuera de pliegue y un calibrador B-spline cúbico monótono, y se evalúa con walk-forward de 6 folds con embargo y backtests contiguos con costos. La calibración reduce el Brier fuera de muestra de 0.310 a 0.201, pero la discriminación queda cerca de la tasa base (referencia 0.202); por ello la regla de abstención validada mantiene al sistema optimizado fuera del mercado en todas las ventanas de prueba (retorno 0.00\% frente a -26.99\% del baseline). El walk-forward paralelo alcanza un speedup de 4.43x con 12 workers. El sistema aporta al ODS 9 y al ODS 8.10.\end{abstract}
+
+\begin{IEEEkeywords}infraestructura de red, VLSM, OSPF, computación paralela, Apache Spark, calibración probabilística, meta-etiquetado, visualización de datos, desarrollo sostenible\end{IEEEkeywords}
+
+\section{Introducción}
+
+El mercado de divisas es el mayor mercado financiero del mundo, con un volumen diario promedio cercano a USD 7,5 billones en 2022, y EUR/USD es su par más negociado \cite{r19}. Las plataformas digitales redujeron la barrera de entrada para el inversionista minorista, pero no la dificultad: los reguladores europeos reportaron que entre el 74\% y el 89\% de las cuentas minoristas pierden dinero al operar contratos por diferencia apalancados \cite{r20}. Un estudio exploratorio previo del autor con operadores de Tunja (Colombia) encontró dependencia de señales aisladas y una gestión de riesgo informal.
+
+
+El proyecto se enmarca en el ODS 9 (infraestructura resiliente, innovación y uso eficiente de los recursos de cómputo) y el ODS 8.10 (acceso a servicios financieros con salvaguardas adecuadas) \cite{r22}. En lugar de prometer rentabilidad, el sistema convierte una hipótesis de trading en un pipeline auditable: los datos se adquieren sobre una red segmentada, se procesan con motores paralelos y distribuidos de eficiencia medida, y se comunican mediante dashboards que reportan evidencia fuera de muestra, incluida la decisión de abstenerse.
+
+
+\section{Planteamiento del problema}
+
+Dadas 35,130 velas horarias de EUR/USD (2021-01-03 – 2026-08-21) exportadas desde MetaTrader 5, se debe decidir en cada evento primario de seguimiento de tendencia si se toma la operación, de modo que la decisión (a) use solo información disponible al cierre de la vela, (b) produzca probabilidades calibradas, (c) sea rentable después de spread (0,8 pips) y comisión, y (d) pueda recalcularse con rapidez para reentrenamientos periódicos. Una versión previa del pipeline (rf\_v001) reportó un Sharpe de 3,32 sobre 920 eventos de prueba. La auditoría encontró dos defectos de simulación que inflan esa cifra: el backtest recorría solo las filas-evento, de modo que entradas y salidas saltaban entre velas no consecutivas, y el Sharpe se anualizaba con periodos M15 (96$\times$252) sobre datos H1, lo que lo sobreestima por un factor de dos. Medir el edge correctamente es, por tanto, parte del problema.
+
+
+\section{Trabajos relacionados}
+
+López de Prado \cite{r1} introdujo el etiquetado de triple barrera, el meta-etiquetado, los pesos por unicidad y la validación cruzada purgada con embargo para el aprendizaje automático financiero. Los ensambles de árboles, como random forests \cite{r2}, árboles extremadamente aleatorizados \cite{r3} y gradient boosting \cite{r4}, son aprendices no lineales estándar para datos tabulares, pero sus puntajes están mal calibrados \cite{r6}. El escalamiento de Platt y la regresión isotónica son los remedios habituales; los B-splines penalizados \cite{r7} ofrecen un punto medio suave. La calidad probabilística se mide con el puntaje de Brier \cite{r5}. En trading, pérdidas direccionales como MADL \cite{r8} y GMADL \cite{r9} ponderan el error por la magnitud del retorno realizado, y los Sharpe probabilístico y deflactado \cite{r10}, \cite{r11} corrigen la no normalidad y las pruebas múltiples. En sistemas, Spark \cite{r13} es el motor de referencia para procesamiento distribuido, y la ley de Amdahl \cite{r14} y la métrica de Karp–Flatt \cite{r15} sirven para interpretar el rendimiento paralelo. Los proyectos académicos suelen tratar estos frentes por separado; la brecha que se aborda aquí es su integración en un único sistema reproducible, cuyas capas de red, cómputo y analítica se diseñan y miden en conjunto.
+
+
+\section{Sistema propuesto}
+
+La Fig. 1 muestra el diagrama de bloques. La Zona 1 consulta MetaTrader 5 a través del router de borde con NAT y aplica una regla estricta de cierre de vela en UTC. La Zona 2 calcula variables causales, etiqueta eventos y ejecuta las cargas walk-forward, Monte Carlo y Spark. La Zona 3 almacena un modelo estrella que alimenta Streamlit, Power BI y Tableau, además de los artefactos congelados del modelo usados en paper trading. Cada corrida es atómica: las salidas se escriben en un directorio staging y se promueven con un renombrado atómico solo si las nueve etapas terminan.
+
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{sys_architecture_es.png}
+\caption{Arquitectura de extremo a extremo sobre las tres zonas de red.}
+\label{fig:arch}
+\end{figure*}
+
+\section{Infraestructura de red}
+
+La topología (Fig. 2) usa cuatro routers Cisco 2911 y tres switches 2960. R1, R2 y R3 forman un triángulo: dos enlaces GigE llevan la ruta principal (costo OSPF 10 con ancho de banda de referencia de 10 Gb/s) y un enlace serial R1–R3 (costo 6476) actúa como respaldo y entra en servicio automáticamente si falla un enlace GigE. R4 es el router de borde: aplica NAT overload hacia la red simulada del broker (198.51.100.0/29) e inyecta la ruta por defecto en OSPF. R2 y R3 usan router-on-a-stick 802.1Q para las VLAN de procesamiento, gestión, almacenamiento, visualización y analistas. Las adyacencias OSPF usan autenticación MD5, las interfaces LAN son pasivas, R3 entrega DHCP a los analistas y una ACL extendida solo les permite llegar a los servicios de dashboards (HTTP/HTTPS/8501/8000), nunca a la base de datos ni al clúster. Se incluye una configuración EIGRP (AS 100) para comparar \cite{r16}, \cite{r17}.
+
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{net_topology_es.png}
+\caption{Topología empresarial: triángulo OSPF con respaldo serial y borde NAT.}
+\label{fig:net}
+\end{figure*}
+
+La Tabla I presenta el plan VLSM sobre el bloque privado 172.16.0.0/23 \cite{r18}. Los segmentos se asignan de mayor a menor, cada uno con el prefijo mínimo tal que $2^{32-p}-2 \ge$ hosts. Se usan 280 de 512 direcciones (54,7\%) y el resto queda reservado para crecimiento. Un módulo de Python genera las tablas y las configuraciones IOS desde una única fuente, y pruebas unitarias verifican que no haya solapamientos, que cada prefijo sea mínimo y que toda red conectada quede anunciada en OSPF.
+
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\caption{Plan de direccionamiento VLSM (172.16.0.0/23)}
+\label{tab:vlsm}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Segmento} & \textbf{VLAN} & \textbf{Hosts} & \textbf{Red} & \textbf{Gateway} & \textbf{Router/Int.} \\
+\midrule
+ANALISTAS & 40 & 100 & 172.16.0.0/25 & 172.16.0.1 & R3 G0/0.40 \\
+PROCESAMIENTO & 20 & 50 & 172.16.0.128/26 & 172.16.0.129 & R2 G0/0.20 \\
+INGESTA & 10 & 20 & 172.16.0.192/27 & 172.16.0.193 & R1 G0/0 \\
+ALMACENAMIENTO & 30 & 12 & 172.16.0.224/28 & 172.16.0.225 & R3 G0/0.30 \\
+VISUALIZACION & 31 & 10 & 172.16.0.240/28 & 172.16.0.241 & R3 G0/0.31 \\
+GESTION & 99 & 6 & 172.16.1.0/29 & 172.16.1.1 & R2 G0/0.99 \\
+WAN R1-R2 & – & 2 & 172.16.1.8/30 & – & R1 G0/1 \\
+WAN R2-R3 & – & 2 & 172.16.1.12/30 & – & R2 G0/2 \\
+WAN R1-R3 & – & 2 & 172.16.1.16/30 & – & R1 S0/0/0 \\
+WAN R1-R4 & – & 2 & 172.16.1.20/30 & – & R1 S0/0/1 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Procesamiento paralelo y distribuido}
+
+\subsection{Multiprocesamiento}
+
+Un ejecutor tolerante a fallos sobre ProcessPoolExecutor (contexto spawn) ejecuta cuatro cargas intensivas en CPU: (1) el walk-forward de 6 folds para ambas variantes (12 tareas, con las tareas más largas primero); (2) la evaluación Monte Carlo del modelo congelado sobre 48 caminos bootstrap; (3) la ingeniería de variables sobre 31 caminos de escenarios; y (4) el etiquetado de triple barrera por descomposición de dominio, donde cada bloque lleva un halo de $H+1$ velas para que las etiquetas sean idénticas bit a bit a las del kernel serial. Los insumos compartidos grandes se cargan una vez por worker mediante un initializer, los workers fijan los hilos BLAS/OpenMP en uno para evitar sobre-suscripción, las tareas fallidas se reintentan y un pool roto pasa a ejecución serial. En cada corrida se comparan las salidas serial y paralela: walkforward=True, montecarlo=True, feature\_engineering=True, triple\_barrier\_halo=True.
+
+
+\subsection{Apache Spark}
+
+Un bootstrap estacionario por bloques que conserva la hora del día \cite{r12} expande la serie real a 31 caminos (1,089,000 filas, 74.14 MB). El job de Spark \cite{r13} lee el CSV con un esquema explícito y usa solo la API DataFrame nativa de la JVM: funciones de ventana particionadas por camino calculan log-retornos, true range, ATR, volatilidad realizada, medias móviles, z-scores, RSI y ancho de Bollinger, y $H$ columnas lead() evalúan la triple barrera sin bucles. Sobre el camino real, las etiquetas de Spark coinciden exactamente con las del kernel NumPy. El job etiquetó 1,087,140 eventos; la tasa de take-profit es 22.81\% en el camino real y 22.51\% $\pm$ 0.29\% entre caminos bootstrap.
+
+
+\subsection{Rendimiento}
+
+El escalamiento fuerte se reporta con el speedup $S_n=T_1/T_n$, la eficiencia $E_n=S_n/n$ y la fracción serial de Karp–Flatt $e_n=(1/S_n-1/n)/(1-1/n)$ \cite{r15}; un ajuste de Amdahl \cite{r14} da la cota asintótica. Para que la comparación sea justa, $T_1$ se mide en un pool nuevo de un solo worker, en las mismas condiciones que $T_n$ (Tabla II, Fig. 3). El walk-forward alcanza $S=4.43$ con 12 workers ($E=0.37$); su escalamiento lo limita la duración del fold más largo, el problema clásico de granularidad. Monte Carlo alcanza $S=3.51$. El etiquetado, una carga de grano fino ($T_1$=9.0 s), queda dominado por el arranque de procesos y la serialización: es el caso de libro en que el paralelismo no compensa. Spark alcanza $S=3.83$ de local\cite{r1} a local\cite{r8}.
+
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\caption{Resultados de escalamiento fuerte (mejor $n$)}
+\label{tab:perf}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Carga} & \textbf{Tareas} & \textbf{$T_1$ (s)} & \textbf{$T_n$ (s)} & \textbf{$S_n$} & \textbf{$E_n$} & \textbf{$e_{KF}$} & \textbf{$f_{Amdahl}$} \\
+\midrule
+feature engineering paths & 31 & 23.4 & 8.7 (n=8) & 2.68 & 0.33 & 0.443 & 0.356 \\
+montecarlo paths & 48 & 38.8 & 11.1 (n=8) & 3.51 & 0.44 & 0.304 & 0.242 \\
+spark etl features labels & 1089000 & 91.6 & 23.9 (n=8) & 3.83 & 0.48 & 0.156 & 0.154 \\
+triple barrier domain decomp & 124 & 9.0 & 6.1 (n=4) & 1.46 & 0.37 & 1.009 & 0.775 \\
+walkforward folds & 12 & 211.5 & 47.7 (n=12) & 4.43 & 0.37 & 0.155 & 0.142 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{res_03_speedup_efficiency.png}
+\caption{Speedup y eficiencia según el número de workers.}
+\label{fig:speedup}
+\end{figure}
+
+\section{Visualización de datos y dashboards}
+
+El EDA genera nueve figuras con Matplotlib/Seaborn: precio y volatilidad móvil, distribución de retornos con gráfico Q-Q, boxplots del rango horario por sesión, mapa de calor de correlación de Spearman con clustering, pairplot y gráficos de violín de las variables seleccionadas por etiqueta, ACF de retornos y de retornos absolutos, un mapa de calor día$\times$hora y la tasa base trimestral de la etiqueta. Muestran colas pesadas, ausencia de autocorrelación lineal en los retornos pero memoria larga en la volatilidad, y una estacionalidad intradía marcada que alcanza su máximo en el solape Londres–Nueva York (Fig. 4).
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{eda_03_hourly_range_boxplot.png}
+\caption{Rango por vela según hora UTC y sesión de mercado.}
+\label{fig:eda}
+\end{figure}
+
+El dashboard de Streamlit y sus equivalentes en Power BI/Tableau leen el mismo modelo estrella (nueve tablas). Muestran tres KPIs estratégicos (retorno acumulado, profit factor, drawdown máximo), además de operaciones, tasa de acierto, Sharpe global y Brier frente a su referencia de tasa base, en diez visualizaciones: curvas de capital y underwater, sunburst año$\rightarrow$mes$\rightarrow$sesión, mapa de calor de retornos mensuales, PnL por sesión y régimen de volatilidad, distribución de retornos por tipo de salida, diagrama de confiabilidad, métricas por fold, distribuciones Monte Carlo, speedup/eficiencia y la topología con su tabla VLSM. La interactividad incluye un selector de rango temporal, filtros cruzados por régimen, sesión y dirección, drill-down en el sunburst y filtrado por clic en el mapa de calor mensual. La narrativa responde tres preguntas: ¿funciona fuera de muestra?, ¿por qué? y ¿a qué costo computacional?
+
+
+\section{Metodología}
+
+El trabajo sigue CRISP-DM. Las variables provienen de cuatro familias (tendencia, volatilidad, momentum y flujo) más contexto H4/D1 calculado sobre velas macro cerradas. Una regla primaria propone un lado cuando la pendiente, el momentum, la fuerza de tendencia, el régimen de volatilidad y un filtro de actividad tipo CUSUM coinciden con la tendencia de 200 velas. Esto produjo 5,823 eventos con una tasa base de take-profit de 27.94\%. Cada evento se etiqueta 1 si el take-profit de 1,5 ATR se alcanza antes que el stop de 1,0 ATR dentro de cinco velas, con entrada en el open siguiente; los empates dentro de una vela cuentan como stop. En cada fold, la selección por correlación, información mutua y MDA \cite{r1}, la auditoría de varianza, la búsqueda de hiperparámetros y la ponderación del ensamble usan solo TRAIN. La calibración y el umbral financiero usan solo VAL, y TEST se usa una sola vez. Un gap de cinco eventos separa los tres bloques.
+
+
+El modelo optimizado combina RF, ExtraTrees, gradient boosting por histogramas y LightGBM. Sus pesos convexos minimizan la log-loss fuera de pliegue de un walk-forward interno expansivo. El calibrador transforma los puntajes logit con una base B-spline cúbica con nudos en cuantiles y un enlace logístico penalizado L2. El número de nudos y $C$ se eligen por Brier con validación cruzada por bloques, con Platt como candidato rival, y la curva se proyecta luego sobre funciones no decrecientes mediante PAV. Como la proyección es monótona, el ranking de señales no cambia; solo se corrige la escala. El umbral es el percentil de VAL (P70–P95) que maximiza una utilidad basada en profit factor con al menos 20 operaciones y PF $\geq$ 1,25 neto de costos. Si ningún candidato califica, el fold se abstiene.
+
+
+La calidad direccional y probabilística se mide con (en puntos básicos, con pronóstico $\hat{R}_i=s_i(p_i-p_{be})$, $p_{be}=0,4$):
+
+
+\begin{equation}
+\mathrm{MADL}=\frac{1}{N}\sum_i -\operatorname{sign}(R_i\hat{R}_i)\,|R_i|
+\end{equation}
+
+\begin{equation}
+\mathrm{GMADL}_b=\frac{1}{N}\sum_i -\Big(\sigma(aR_i\hat{R}_i)-\tfrac12\Big)|R_i|^{b}
+\end{equation}
+
+\begin{equation}
+\mathrm{WEI}=\frac{\sum_i |R_i|\,\mathbb{1}[\operatorname{sign}R_i\neq\operatorname{sign}\hat{R}_i]}{\sum_i|R_i|}
+\end{equation}
+
+con $b=2$ (GMADL$_2$) para enfatizar los movimientos de cola. WEI es la definición operativa de este proyecto para un error direccional ponderado por magnitud (0,5 equivale al azar). También se reportan el Brier, ECE, PSR/DSR \cite{r10}, \cite{r11}, Sortino, Calmar y el CVaR al 95\% por operación.
+
+
+\section{Resultados y discusión}
+
+La Tabla III resume la evidencia fuera de muestra encadenada sobre 6 ventanas de prueba. Comprar y mantener en las mismas ventanas rindió 7.20\%, y tomar todas las señales primarias sin meta-filtro rindió -52.85\%. El baseline (lógica rf\_v001 con simulación contigua y anualización correcta) obtuvo -26.99\%, con Sharpe de -1.54, drawdown de -30.23\% y profit factor de 0.60 en 128 operaciones. Por lo tanto, el Sharpe de 3,32 reportado antes no se reproduce bajo un protocolo riguroso. La variante optimizada se abstuvo en los 6 folds: VAL nunca validó un edge neto de costos, por lo que su capital permanece plano (0.00\%) y se evita la pérdida del baseline.
+
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Resultados walk-forward fuera de muestra encadenados}
+\label{tab:res}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Métrica} & \textbf{Baseline rf\_v001} & \textbf{Optimizado v2} \\
+\midrule
+Retorno acumulado & -26.99\% & 0.00\% \\
+Sharpe (anualizado, H1) & -1.54 & 0.00 \\
+Drawdown máximo & -30.23\% & 0.00\% \\
+Profit factor & 0.60 & 0.00 \\
+Operaciones & 128 & 0 \\
+Tasa de acierto & 32.8\% & 0.0\% \\
+Brier bruto $\rightarrow$ calibrado & 0.3853 $\rightarrow$ 0.1995 & 0.3105 $\rightarrow$ 0.2005 \\
+Brier referencia (tasa base) & 0.2021 & 0.2021 \\
+ECE bruto $\rightarrow$ calibrado & 0.431 $\rightarrow$ 0.023 & 0.303 $\rightarrow$ 0.019 \\
+MADL (bp) & -0.606 & -0.572 \\
+GMADL$_2$ & 11.473 & 11.196 \\
+WEI & 0.474 & 0.475 \\
+PSR (SR>0) & 0.005 & n/a \\
+Folds con retorno positivo & 2/6 & 0/6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{res_01_oos_equity_drawdown.png}
+\caption{Capital y drawdown fuera de muestra encadenados; las líneas punteadas marcan el inicio de cada ventana de prueba.}
+\label{fig:equity}
+\end{figure}
+
+La calibración cumple su función. Las probabilidades brutas del ensamble con pesos por clase están sesgadas al alza (Brier 0.310, ECE 0.303); tras calibrar, el Brier baja a 0.2005, apenas por encima del objetivo de 0,20 (el calibrador del baseline llega a 0.1995), con ECE 0.019 (Fig. 6). La validación cruzada eligió el spline cúbico monótono en 4 de 6 folds y Platt en el resto, lo que muestra que la selección depende de los datos y no es fija. Aun así, el Brier calibrado queda cerca de la referencia de tasa base (0.2021), con un skill score de 0.008, y tanto WEI (0.475) como MADL quedan cerca del azar. Las variables aportan poca información fuera de muestra sobre qué eventos de tendencia horaria alcanzarán primero 1,5 ATR. Las métricas direccionales revelan una asimetría de cola: MADL es levemente negativo (-0.57 pb) y WEI (0.475) queda apenas por debajo del azar, así que los movimientos pequeños se anticipan algo mejor que al azar; pero GMADL$_2$ es positivo (11.20): los movimientos más grandes, que dominan el PnL, se predicen mal en su mayoría. Ese es justamente el riesgo de cola que GMADL$_2$ busca exponer. La regla de abstención convierte esa realidad en menor exposición, no en pérdidas ocultas. En el Monte Carlo sobre 48 bootstraps del bloque de prueba, el modelo optimizado vuelve a abstenerse en todos los caminos; para el baseline la mediana del Sharpe es 0.82 (P5 -1.58, P95 2.55) y el 71\% de los caminos termina con ganancia.
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{res_02_reliability.png}
+\caption{Diagrama de confiabilidad (bruta frente a calibrada) y densidad de las probabilidades calibradas.}
+\label{fig:rel}
+\end{figure}
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\caption{Métricas fuera de muestra por fold}
+\label{tab:folds}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{Fold} & \textbf{Variante} & \textbf{Inicio test} & \textbf{Trades} & \textbf{Retorno} & \textbf{Sharpe} & \textbf{MDD} & \textbf{Brier} & \textbf{Ref.} \\
+\midrule
+1 & baseline & 2023-11-30 & 36 & -9.85\% & -2.31 & -11.75\% & 0.1889 & 0.1909 \\
+1 & optimized & 2023-11-30 & 0 & 0.00\% & 0.00 & 0.00\% & 0.1906 & 0.1909 \\
+2 & baseline & 2024-05-24 & 24 & -5.79\% & -1.72 & -9.12\% & 0.2147 & 0.2176 \\
+2 & optimized & 2024-05-24 & 0 & 0.00\% & 0.00 & 0.00\% & 0.2174 & 0.2176 \\
+3 & baseline & 2024-10-25 & 27 & -9.32\% & -2.62 & -9.61\% & 0.1951 & 0.1964 \\
+3 & optimized & 2024-10-25 & 0 & 0.00\% & 0.00 & 0.00\% & 0.1958 & 0.1964 \\
+4 & baseline & 2025-04-03 & 29 & -6.82\% & -1.88 & -9.43\% & 0.1954 & 0.2000 \\
+4 & optimized & 2025-04-03 & 0 & 0.00\% & 0.00 & 0.00\% & 0.1953 & 0.2000 \\
+5 & baseline & 2025-09-25 & 9 & 0.07\% & 0.05 & -3.29\% & 0.2045 & 0.2090 \\
+5 & optimized & 2025-09-25 & 0 & 0.00\% & 0.00 & 0.00\% & 0.2035 & 0.2090 \\
+6 & baseline & 2026-03-18 & 3 & 1.66\% & 1.12 & -1.10\% & 0.1985 & 0.1990 \\
+6 & optimized & 2026-03-18 & 0 & 0.00\% & 0.00 & 0.00\% & 0.2003 & 0.1990 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Conclusiones y trabajo futuro}
+
+Se integraron en un solo sistema reproducible el diseño de una red segmentada y enrutada, el procesamiento paralelo y distribuido con rendimiento medido, el aprendizaje automático calibrado y la analítica interactiva. Se destacan tres lecciones. Primera: los detalles de la evaluación (simulación contigua, anualización correcta, walk-forward con embargo) pueden llevar un Sharpe reportado de excelente a negativo; auditarlos es parte de la ingeniería. Segunda: la calibración B-spline monótona corrige de forma fiable la escala de las probabilidades (mejor Brier 0.1995), pero no puede crear la discriminación que les falta a las variables. Tercera: el speedup paralelo está acotado por la granularidad de las tareas y el costo de arranque, como predicen Amdahl y Karp–Flatt, de modo que el paralelismo rinde en tareas independientes de grano grueso (folds, caminos Monte Carlo).
+
+
+El modelo de producción se guarda con el trading desactivado, porque su ventana de validación no confirmó un edge; sigue disponible para paper trading. Trabajo futuro: obtener historia M15 real desde MetaTrader 5 (la configuración la espera), ampliar a varios pares de divisas para aumentar el tamaño muestral, estudiar reglas primarias alternativas con el mismo protocolo, desplegar el job de Spark en el clúster de cuatro workers de la Zona 2 y medir la energía por corrida para cuantificar la huella computacional \cite{r21}.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{r1} M. López de Prado, Advances in Financial Machine Learning. Hoboken, NJ, USA: Wiley, 2018.
+
+\bibitem{r2} L. Breiman, “Random forests,” Mach. Learn., vol. 45, no. 1, pp. 5–32, 2001.
+
+\bibitem{r3} P. Geurts, D. Ernst, and L. Wehenkel, “Extremely randomized trees,” Mach. Learn., vol. 63, no. 1, pp. 3–42, 2006.
+
+\bibitem{r4} G. Ke et al., “LightGBM: A highly efficient gradient boosting decision tree,” in Proc. NeurIPS, 2017, pp. 3146–3154.
+
+\bibitem{r5} G. W. Brier, “Verification of forecasts expressed in terms of probability,” Mon. Weather Rev., vol. 78, no. 1, pp. 1–3, 1950.
+
+\bibitem{r6} A. Niculescu-Mizil and R. Caruana, “Predicting good probabilities with supervised learning,” in Proc. ICML, 2005, pp. 625–632.
+
+\bibitem{r7} P. H. C. Eilers and B. D. Marx, “Flexible smoothing with B-splines and penalties,” Stat. Sci., vol. 11, no. 2, pp. 89–121, 1996.
+
+\bibitem{r8} J. Michańków, P. Sakowski, and R. Ślepaczuk, “Mean absolute directional loss as a new loss function for machine learning problems in algorithmic investment strategies,” arXiv:2309.10546, 2023.
+
+\bibitem{r9} J. Michańków, P. Sakowski, and R. Ślepaczuk, “Generalized mean absolute directional loss as a solution to overfitting and high transaction costs in machine learning models used in high-frequency algorithmic investment strategies,” arXiv:2412.18405, 2024.
+
+\bibitem{r10} D. H. Bailey and M. López de Prado, “The Sharpe ratio efficient frontier,” J. Risk, vol. 15, no. 2, pp. 3–44, 2012.
+
+\bibitem{r11} D. H. Bailey and M. López de Prado, “The deflated Sharpe ratio: Correcting for selection bias, backtest overfitting, and non-normality,” J. Portfolio Manage., vol. 40, no. 5, pp. 94–107, 2014.
+
+\bibitem{r12} D. N. Politis and J. P. Romano, “The stationary bootstrap,” J. Amer. Statist. Assoc., vol. 89, no. 428, pp. 1303–1313, 1994.
+
+\bibitem{r13} M. Zaharia et al., “Apache Spark: A unified engine for big data processing,” Commun. ACM, vol. 59, no. 11, pp. 56–65, 2016.
+
+\bibitem{r14} G. M. Amdahl, “Validity of the single processor approach to achieving large scale computing capabilities,” in Proc. AFIPS Spring Joint Comput. Conf., 1967, pp. 483–485.
+
+\bibitem{r15} A. H. Karp and H. P. Flatt, “Measuring parallel processor performance,” Commun. ACM, vol. 33, no. 5, pp. 539–543, 1990.
+
+\bibitem{r16} J. Moy, “OSPF version 2,” IETF RFC 2328, 1998.
+
+\bibitem{r17} D. Savage et al., “Cisco's Enhanced Interior Gateway Routing Protocol (EIGRP),” IETF RFC 7868, 2016.
+
+\bibitem{r18} Y. Rekhter et al., “Address allocation for private internets,” IETF RFC 1918, 1996.
+
+\bibitem{r19} Bank for International Settlements, “Triennial Central Bank Survey of foreign exchange and OTC derivatives markets in 2022,” BIS, Basel, 2022.
+
+\bibitem{r20} European Securities and Markets Authority, “ESMA agrees to prohibit binary options and restrict CFDs to protect retail investors,” Press release ESMA71-98-128, 2018.
+
+\bibitem{r21} R. Schwartz, J. Dodge, N. A. Smith, and O. Etzioni, “Green AI,” Commun. ACM, vol. 63, no. 12, pp. 54–63, 2020.
+
+\bibitem{r22} United Nations General Assembly, “Transforming our world: The 2030 Agenda for Sustainable Development,” A/RES/70/1, 2015.
+
+\bibitem{r23} F. Pedregosa et al., “Scikit-learn: Machine learning in Python,” J. Mach. Learn. Res., vol. 12, pp. 2825–2830, 2011.
+
+\end{thebibliography}
+
+\end{document}

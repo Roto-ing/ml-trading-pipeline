@@ -1,0 +1,478 @@
+\documentclass[conference]{IEEEtran}
+
+\IEEEoverridecommandlockouts
+
+\usepackage[utf8]{inputenc}
+
+\usepackage[T1]{fontenc}
+
+\usepackage[english]{babel}
+
+\usepackage{amsmath,amssymb}
+
+\usepackage{graphicx}
+
+\usepackage{booktabs}
+
+\usepackage{xcolor}
+
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{cite}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Auditable FX-Exposure Analytics for SMEs: Real-Data Parallel and Distributed Processing, a Segmented Network, and a Sealed-Holdout Decision to Abstain}
+
+\author{\IEEEauthorblockN{Diego Alejandro Soler Soler}
+\IEEEauthorblockA{Ingeniería de Datos e Inteligencia Artificial\\Universidad Santo Tomás, Colombia\\Proyecto Integrador – IV semestre, 2026-2}}
+
+\maketitle
+
+\begin{abstract}Small importers and exporters decide when to hedge EUR/USD exposure with little quantitative evidence and no audit trail. We present an end-to-end analytics platform that tests, with real and hashed market data, whether a net-of-cost statistical edge exists before recommending any action, and abstains with a visible reason when it does not. The platform integrates (i) a segmented enterprise network (VLSM over 172.16.0.0/23, OSPF area 0, ACLs, NAT, SSH and a border DMZ) mapped to each pipeline stage, (ii) multiprocessing and Apache Spark processing of a real panel of 335,711 records (22.39 MB, no synthetic rows) with 4.41x speedup on the walk-forward workload, and (iii) Streamlit and BI dashboards. A single execution contract (next-open entry, spread, commission, slippage, SL-before-TP, time exit) is shared by labels, backtest and paper trading. A pre-registered grid of 24 experiments (15,744 threshold candidates) is selected on validation evidence only and evaluated once on a sealed holdout of 2,216 events: the deployed strategy abstains (0 holdout trades, 0 R, like not trading) while the no-ML primary signal it would filter loses 0.29 R per trade over 606 trades (profit factor 0.61), so the decision is to abstain. A second stage audited the signal and widened the search to 930 pre-registered experiments (200,880 candidates): no feature predicts direction beyond a permutation null, none of the experiments passes the development gates, and White's Reality Check gives p = 0.98, so the state remains ABSTAIN. We argue that this outcome, reported with its evidence, is the correct risk-control result.\end{abstract}
+
+\begin{IEEEkeywords}foreign exchange, risk analytics, SMEs, abstention, walk-forward validation, Apache Spark, multiprocessing, network segmentation, reproducibility\end{IEEEkeywords}
+
+\section{Introduction}
+
+Foreign exchange is the largest financial market, with about USD 9.6 trillion traded per day in April 2025 \cite{r1}. Small and medium enterprises (SMEs) that import or export in USD or EUR face this exposure directly, yet they rarely have the tooling to quantify it or to audit the advice they receive. Out-of-sample FX forecasting is notoriously hard: structural models have struggled to beat a random walk since the 1980s \cite{r2}, and backtests are easily overfitted \cite{r3,r4}. Regulators have acted on retail leveraged products precisely because most clients lose money \cite{r5}.
+
+
+We therefore reframe the problem. The system is not a trading bot: it is an FX-exposure risk-analytics platform for SME treasurers and analysts that answers one question with auditable evidence, “is there a statistically defensible, net-of-cost edge that justifies acting?”, and that abstains, showing the reason, when the answer is no. The users are treasury staff and analysts (dashboard consumers) and the engineers who operate the pipeline. The next section states the problem formally and links it to the Sustainable Development Goals (SDGs).
+
+
+Contributions: (1) a traceable real-data layer (SHA-256 manifest, UTC audit, leakage-safe cross-asset joins); (2) one execution contract shared by labels, backtest and paper trading; (3) a pre-registered experiment registry with a sealed holdout and a three-state decision (VALIDATED, RESEARCH\_ONLY, ABSTAIN); (4) a segmented network where every segment is tied to a real pipeline component; (5) measured serial, multiprocessing and Spark performance on real data with fault injection; (6) dashboards that never present an abstention as a success.
+
+
+The paper is organised as follows: problem statement and SDG alignment; real data and traceability; system architecture and network; methodology; parallel and distributed processing (the focus of this progress report, with its speedup and efficiency analysis); analytics and dashboards; results and signal audit; and ethics, limitations and reproducibility.
+
+
+\section{Problem statement and SDG alignment}
+
+Problem. SMEs that import or export in USD or EUR carry an FX exposure, and they usually lack two things: a quantitative way to tell whether a hedging or trading recommendation keeps a statistical edge once spread, commission and slippage are paid, and an auditable record of how that conclusion was reached. Retail evidence shows that most leveraged clients lose money \cite{r5}, and a wrong decision can affect the margins and the liquidity of a small firm. We therefore state the problem as follows: given real, hashed EUR/USD market series and a single net-of-cost execution contract, decide, with pre-registered and leakage-free validation, whether a statistical edge exists that justifies recommending any action, and otherwise abstain with the reason visible.
+
+
+Computational problem. Answering that question honestly is compute-intensive: every bar must be labelled with a net-of-cost triple-barrier outcome, models must be trained and calibrated inside embargoed walk-forward folds, and the process must be repeated for every pre-registered experiment and threshold (15,744 candidates in the first grid and 200,880 in the second stage) over a real panel of 335,711 records. Run serially, this slows every iteration; run carelessly in parallel, it can silently change the results. The module reported here therefore parallelises the transformation stages (feature engineering, domain-decomposed labelling), the model validation (walk-forward) and an Apache Spark ETL with per-series quality checks, and it verifies by digest that the outputs are identical for every number of workers.
+
+
+Objectives. The general objective is to build a reproducible, auditable analytics pipeline over real EUR/USD data that decides whether to act or to abstain, and to quantify how much parallel and distributed processing accelerates it. The specific objectives are:
+
+
+\begin{itemize}\item ingest and validate real data with a SHA-256 manifest and a UTC audit;
+\item implement fault-tolerant multiprocessing and Apache Spark jobs for feature engineering, labelling and validation, and report speedup, efficiency, Karp–Flatt metric and Amdahl serial fraction for 1 to 16 workers;
+\item integrate a segmented network (VLSM, OSPF, ACL, NAT, DMZ) and dashboards (Streamlit, BI) mapped to every pipeline stage;
+\item report negative results honestly, so that the system is able to abstain.
+\end{itemize}
+
+SDG alignment. The primary alignment is with SDG 8 (target 8.3: support productive activities and the growth of micro, small and medium-sized enterprises, including through access to financial services) and SDG 9 (target 9.3: increase the access of small-scale enterprises to financial services and their integration into value chains and markets) \cite{r6,r7}. The work contributes by lowering the cost of an evidence-based, auditable FX-exposure analysis for firms without a quantitative team. Targets 8.10 (capacity of financial institutions to expand access to financial services) and 9.c (access to information and communication technology) are secondary and indirect: the pipeline and the segmented network run on commodity hardware and their computational cost is reported explicitly, following the Green AI recommendation \cite{r8}.
+
+
+\section{Real data and traceability}
+
+All series were exported from a MetaTrader 5 demo terminal (broker data, academic use) with quarterly copy\_rates\_range calls and registered in a manifest that stores SHA-256, row count, range, source, license note, timestamp semantics and availability lag per file (Table I). In total there are 536,747 records (34.6 MB). The audit checks duplicates, gaps, invalid OHLC bars and the timezone: the weekly-open hour shifts with New York daylight saving, which confirms UTC. The exported spread field is always zero, so it is not usable as a cost series and the fixed cost contract (0.8 pip spread, commission per lot, slippage) is kept.
+
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Real datasets in the manifest (hash prefix shown)}
+\label{tab:data}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{File} & \textbf{TF} & \textbf{Rows} & \textbf{From} & \textbf{To} & \textbf{Dup.} & \textbf{Inv.} & \textbf{SHA-256} \\
+\midrule
+eurusd\_m15 & M15 & 99,999 & 2022-11-02 & 2026-11-06 & 0 & 0 & c806009f \\
+eurusd\_m5 & M5 & 99,999 & 2025-07-07 & 2026-11-06 & 0 & 0 & 567ccdff \\
+gbpusd\_m15 & M15 & 100,583 & 2022-10-25 & 2026-11-06 & 0 & 0 & 9cb1e643 \\
+usdjpy\_m15 & M15 & 100,393 & 2022-10-27 & 2026-11-06 & 0 & 0 & b915c62f \\
+dxy\_m15 & M15 & 100,643 & 2022-10-21 & 2026-11-06 & 0 & 0 & 5d872db5 \\
+eurusd & H1 & 35,130 & 2021-01-03 & 2026-08-21 & 0 & 0 & 3590da35 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The DXY, GBP/USD and USD/JPY series are joined to EUR/USD only backwards: an exact timestamp alignment with a forward fill limited to two bars and never a backward fill. Unit tests alter the future of either series and verify that every past feature is unchanged. The panel used for the processing benchmarks has 335,711 rows and 22.39 MB, all real (0 synthetic rows).
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{real_01_price_volatility_en.png}
+\caption{EUR/USD M15 price and realised volatility.}
+\label{fig:price}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{real_03_range_hour_dow_en.png}
+\caption{Mean M15 range by UTC hour and weekday: liquidity concentrates opportunity and lowers relative cost.}
+\label{fig:range}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{real_06_cost_in_R_by_hour_en.png}
+\caption{Round-trip cost expressed in R by hour: a fixed cost weighs more when the stop is narrow.}
+\label{fig:cost}
+\end{figure}
+
+\section{System architecture and network}
+
+Data flow is market $\rightarrow$ ingestion $\rightarrow$ processing $\rightarrow$ model $\rightarrow$ storage $\rightarrow$ dashboard (Fig. 4). The enterprise network (Fig. 5) uses a private /23 \cite{r9} split by VLSM into 11 subnets, four routers running OSPF area 0 with MD5 authentication \cite{r10} and a serial backup path, three access switches with 802.1Q VLANs, DHCP for analysts, SSH v2 \cite{r11} and NAT overload at the border router \cite{r12}. A DMZ hangs from the border router: it exposes only an HTTPS reverse proxy through a static NAT entry and may reach the internal read-only API on one port. Each segment is tied to a real component (Table III) after the VLSM plan (Table II); the expected connectivity tests are listed in Table IV.
+
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{sys_architecture_en.png}
+\caption{System architecture: market to dashboard, with the sealed-holdout decision gate.}
+\label{fig:arch}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{net_topology_en.png}
+\caption{Network topology (generated from the same code that emits the IOS configurations).}
+\label{fig:net}
+\end{figure*}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{VLSM plan over 172.16.0.0/23}
+\label{tab:vlsm}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Segment} & \textbf{VLAN} & \textbf{Hosts} & \textbf{Network} & \textbf{Router/If} \\
+\midrule
+ANALISTAS & 40 & 100 & 172.16.0.0/25 & R3 G0/0.40 \\
+PROCESAMIENTO & 20 & 50 & 172.16.0.128/26 & R2 G0/0.20 \\
+INGESTA & 10 & 20 & 172.16.0.192/27 & R1 G0/0 \\
+ALMACENAMIENTO & 30 & 12 & 172.16.0.224/28 & R3 G0/0.30 \\
+VISUALIZACION & 31 & 10 & 172.16.0.240/28 & R3 G0/0.31 \\
+GESTION & 99 & 6 & 172.16.1.0/29 & R2 G0/0.99 \\
+DMZ & – & 6 & 172.16.1.8/29 & R4 G0/1 \\
+WAN R1-R2 & – & 2 & 172.16.1.16/30 & R1 G0/1 \\
+WAN R2-R3 & – & 2 & 172.16.1.20/30 & R2 G0/2 \\
+WAN R1-R3 & – & 2 & 172.16.1.24/30 & R1 S0/0/0 \\
+WAN R1-R4 & – & 2 & 172.16.1.28/30 & R1 S0/0/1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Segment to pipeline component and control}
+\label{tab:map}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Segment} & \textbf{Pipeline component} & \textbf{Control} \\
+\midrule
+INGESTA & Ingesta de velas OHLCV & Solo salida a broker por NAT overload \\
+PROCESAMIENTO & Features, etiquetado neto, walk-forward, Spark y multiprocessing & Inaccesible desde analistas (deny en ACL\_ANALISTAS) \\
+ALMACENAMIENTO & Registro de experimentos, tablas BI, data lake & Inaccesible desde analistas y DMZ \\
+VISUALIZACION & Streamlit Command Center, gateway Power BI/Tableau, API de solo lectura & Analistas: solo 80/443/8501/8000 \\
+ANALISTAS & Consumidores del dashboard & DHCP acotado \\
+GESTION & Monitoreo: syslog, SNMP, administración SSH & SSH v2 only, login local, VLAN 99 aislada \\
+DMZ & Publicación controlada de reportes & ACL\_DMZ\_IN: deny DMZ$\rightarrow$red interna salvo tcp/8000 a visualización \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Expected connectivity tests (Packet Tracer)}
+\label{tab:conn}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{From} & \textbf{To} & \textbf{Proto} & \textbf{Expected} \\
+\midrule
+ING-MT5-01 & BROKER-MT5-SRV 198.51.100.2 & ping / tcp & OK (NAT overload en R4) \\
+ING-MT5-01 & SPARK-MASTER 172.16.0.130 & ping & OK (OSPF R1-R2) \\
+SPARK-MASTER & DB-PG-01 172.16.0.226 & ping / tcp 5432 & OK (OSPF R2-R3) \\
+PC-ANALISTA-xx & WEB-STREAMLIT-01 172.16.0.242 & tcp 8501 & OK (permit en ACL\_ANALISTAS) \\
+PC-ANALISTA-xx & DB-PG-01 172.16.0.226 & ping / tcp 5432 & BLOQUEADO (deny hacia LAN-ALMACENAMIENTO) \\
+PC-ANALISTA-xx & SPARK-MASTER 172.16.0.130 & ping & BLOQUEADO (deny hacia LAN-PROCESAMIENTO) \\
+BROKER-MT5-SRV & DMZ-PROXY-01 (198.51.100.3) & tcp 443 & OK (NAT estático + permit en ACL\_BORDE\_IN) \\
+BROKER-MT5-SRV & ING-MT5-01 172.16.0.194 & ping / tcp & BLOQUEADO (sin NAT ni permit entrante) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Access control follows least privilege: analysts reach only dashboards (80/443/8501/8000) and are denied the storage and processing VLANs; the DMZ cannot initiate connections to the internal network except to the read-only API; inbound traffic from the broker side is limited to established TCP and to port 443 of the proxy. The configurations, addressing tables and tests are generated from one source file, so the documentation cannot drift from the configuration.
+
+
+\section{Methodology}
+
+Execution contract. A signal at the close of bar t enters at the open of t+1 with half the spread and slippage against the trader; the stop is evaluated before the target within the same bar; positions exit by time after a fixed number of bars; commission is charged round trip. The label is positive if and only if the net result is positive:
+
+
+\begin{equation}
+y_t=\mathbb{1}\left[\,\text{pips}^{gross}_t-(s+2\,\text{slip}+\text{comm})>0\,\right],\quad R_t=\frac{\text{PnL}^{net}_t}{\text{risk}_t}
+\end{equation}
+
+Labels, backtest and the paper-trading engine share this code; equivalence tests with several seeds verify identical entries, exits, PnL and bars held. Pre-registered hypotheses: H0, no net edge exists and the system must abstain; H1, the horizon (3, 5, 8, 12 M15 bars) matters; H2, the reward-to-risk ratio (1:1, 1.5:1, 2:1 of ATR) matters; H3, USD context (DXY, GBP/USD, USD/JPY) improves discrimination. The grid has 24 experiments. Models are the base rate, a regularised logistic regression and a random forest \cite{r13,r14}.
+
+
+Splits. The first 80\% of bars form the development set and the last 20\% a sealed holdout, separated by an embargo of the holding horizon \cite{r15}. Inside development, an expanding walk-forward with four embargoed folds selects model, calibration, threshold and session using validation only; test windows are informational. Experiments are ranked on validation evidence (folds with an accepted threshold and the best bootstrap lower bound \cite{r16}); the chosen model is rebuilt deterministically and evaluated once on the holdout with a frozen threshold. A strategy is VALIDATED only if the aggregated development criteria hold (at least 100 trades, expectancy > 0 with a 90\% lower bound > 0, profit factor $\geq$ 1.15, drawdown $\leq$ 15\%, at least three folds with trades, at least 60\% positive folds, leave-one-fold-out > 0, expectancy > 0 at 1.5x costs, PSR $\geq$ 0.9) and the holdout confirms it; a favourable holdout never rescues a failed development. The deflated Sharpe ratio \cite{r17} is reported with the number of trials.
+
+
+\section{Parallel and distributed processing}
+
+Workloads run on real data: feature engineering for six series, net triple-barrier labelling by domain decomposition with a halo of the holding horizon, and the walk-forward training tasks; the Spark job performs the ETL, features and labels over the 335,711-row panel in local mode \cite{r18}. Speedup is S\_n = T\_1/T\_n with T\_1 measured in a fresh process, efficiency E\_n = S\_n/n, and the serial fraction is estimated with Amdahl's law and the Karp–Flatt metric \cite{r19,r20}. Hardware: AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD, 8 physical / 16 logical CPUs, 15.3 GB RAM, Windows. Peak memory is the resident set of the process and its children.
+
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\caption{Serial vs parallel vs Spark on the real panel (best speedup per workload)}
+\label{tab:perf}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Workload} & \textbf{Tasks} & \textbf{T1 (s)} & \textbf{Tn (s)} & \textbf{S} & \textbf{E} & \textbf{Throughput} & \textbf{Peak MB} \\
+\midrule
+real feature engineering & 6 & 12.6 & 6.7 (n=6) & 1.87 & 0.31 & 0.89 tasks/s & 2046 \\
+real triple barrier decomp & 16 & 7.6 & 4.9 (n=4) & 1.56 & 0.39 & 3.27 tasks/s & 3267 \\
+real walkforward m15 & 12 & 111.6 & 25.3 (n=8) & 4.41 & 0.55 & 0.47 tasks/s & 3579 \\
+spark etl features labels & 335711 & 22.6 & 10.6 (n=12) & 2.13 & 0.18 & 31,592 rows/s & 2965 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Every (workload, n) pair was measured 3 times; the tables report the median wall time (and its standard deviation when there are repeats) and speedup is computed from the medians, with T\_1 taken in a fresh single-worker process for every repeat. Fig. 6 plots S\_n and E\_n against the ideal line and Table VI lists every measurement, including the Karp–Flatt serial fraction. Amdahl fits and Karp–Flatt trend per workload — walk-forward: f = 0.14 (limit 1/f = 6.9x), Karp–Flatt roughly flat, i.e. a genuine serial fraction; the Spark ETL: f = 0.48 (limit 1/f = 2.1x), Karp–Flatt roughly flat, i.e. a genuine serial fraction; feature engineering: f = 0.46 (limit 1/f = 2.2x), Karp–Flatt roughly flat, i.e. a genuine serial fraction; the triple-barrier decomposition: f = 0.76 (limit 1/f = 1.3x), Karp–Flatt rising with n, i.e. overhead dominates.
+
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{perf_speedup_efficiency_en.png}
+\caption{Measured speedup and parallel efficiency on the real panel (multiprocessing and Apache Spark local[n]).}
+\label{fig:perf}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\caption{Scaling detail: median of 3 runs per point (SD = standard deviation of wall time; S = T1/Tn, E = S/n)}
+\label{tab:scaling}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{Workload} & \textbf{n} & \textbf{Tn (s)} & \textbf{SD (s)} & \textbf{S} & \textbf{E} & \textbf{Karp–Flatt} & \textbf{Imbalance} & \textbf{Peak MB} \\
+\midrule
+real feature engineering & 1 & 12.57 & 0.54 & 1.00 & 1.00 & – & 1.00 & 590 \\
+real feature engineering & 2 & 8.97 & 0.45 & 1.40 & 0.70 & 0.43 & 1.08 & 884 \\
+real feature engineering & 4 & 7.82 & 0.39 & 1.61 & 0.40 & 0.50 & 1.40 & 1386 \\
+real feature engineering & 6 & 6.73 & 0.10 & 1.87 & 0.31 & 0.44 & 1.15 & 2046 \\
+real triple barrier decomp & 1 & 7.64 & 0.73 & 1.00 & 1.00 & – & 1.00 & 464 \\
+real triple barrier decomp & 2 & 6.23 & 1.68 & 1.23 & 0.61 & 0.63 & 1.00 & 658 \\
+real triple barrier decomp & 4 & 4.89 & 0.73 & 1.56 & 0.39 & 0.52 & 1.03 & 1030 \\
+real triple barrier decomp & 8 & 5.75 & 0.18 & 1.33 & 0.17 & 0.72 & 1.22 & 1788 \\
+real triple barrier decomp & 12 & 6.28 & 0.27 & 1.22 & 0.10 & 0.81 & 1.86 & 2538 \\
+real triple barrier decomp & 16 & 7.66 & 0.51 & 1.00 & 0.06 & 1.00 & 1.52 & 3267 \\
+real walkforward m15 & 1 & 111.57 & 2.89 & 1.00 & 1.00 & – & 1.00 & 640 \\
+real walkforward m15 & 2 & 62.64 & 4.49 & 1.78 & 0.89 & 0.12 & 1.01 & 918 \\
+real walkforward m15 & 4 & 36.46 & 2.71 & 3.06 & 0.77 & 0.10 & 1.02 & 1463 \\
+real walkforward m15 & 8 & 25.29 & 0.08 & 4.41 & 0.55 & 0.12 & 1.13 & 2537 \\
+real walkforward m15 & 12 & 26.22 & 0.15 & 4.26 & 0.35 & 0.17 & 1.66 & 3579 \\
+spark etl features labels & 1 & 22.65 & 2.74 & 1.00 & 1.00 & – & – & 2965 \\
+spark etl features labels & 2 & 18.50 & 1.52 & 1.22 & 0.61 & 0.63 & – & 2965 \\
+spark etl features labels & 4 & 12.40 & 1.68 & 1.83 & 0.46 & 0.40 & – & 2965 \\
+spark etl features labels & 8 & 11.83 & 0.89 & 1.92 & 0.24 & 0.45 & – & 2965 \\
+spark etl features labels & 12 & 10.63 & 0.35 & 2.13 & 0.18 & 0.42 & – & 2965 \\
+spark etl features labels & 16 & 14.01 & 1.87 & 1.62 & 0.10 & 0.59 & – & 2965 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Results are modest and honest: the walk-forward workload reaches S = 4.41 with E = 0.55 at n = 8 because it has only 12 heterogeneous tasks, and the lighter workloads are dominated by process start-up and data transfer, so adding workers beyond the physical cores lowers efficiency. Outputs are digest-identical for every worker count (feature\_engineering, triple\_barrier\_decomposition, walkforward, spark\_vs\_numpy\_labels). With one injected exception per task, all 8 tasks were recovered by retries with identical output (yes); when a worker process dies the pool breaks and the executor completes serially with identical output (yes). The net-label domain decomposition does not scale (best S = 1.56): its kernel is so cheap that pickling and process start-up dominate, an honest negative result. Spark labels agree with the NumPy kernel on 99,939 real events (100.000\% agreement, maximum net-pips difference 0.00e+00).
+
+
+\section{Exploratory data analysis and dashboards}
+
+Eight figures were produced with Matplotlib and Seaborn (price and volatility, return tails, range by hour and weekday, rolling cross-asset correlation, data quality, cost in R by hour, net positive-rate grid and validation evidence); the most informative are shown here. Returns are heavy-tailed, correlations with DXY, GBP/USD and USD/JPY change sign over time, and the round-trip cost is a large fraction of the risk when the stop is narrow, which explains why the primary signal loses money even before any model.
+
+
+The Streamlit Command Center shows the strategy state and exact reason, the holdout comparison (strategy, primary signal, no-trade and the best rejected candidate), expectancy with confidence intervals, costs, filtering reasons for every threshold, data quality from the manifest and the processing benchmarks. It uses no green and no “profitable” wording unless the state is VALIDATED. A Power BI/Tableau star schema (nine validated tables, DAX measures, a theme and a page-by-page guide) exposes the same KPIs with cross-filtering and drill-down from horizon to experiment; the binary .pbix must be built in Power BI Desktop from those artefacts.
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{real_04_cross_asset_correlation_en.png}
+\caption{Rolling 60-day correlation of EUR/USD with DXY, GBP/USD and USD/JPY.}
+\label{fig:corr}
+\end{figure}
+
+\section{Results}
+
+Across 24 experiments, 15,744 thresholds were evaluated on validation. 11 experiments had at least one of four folds with an accepted threshold and none had more than one; the best mean validation lower bound is -0.106 R (M15\_h12\_tp1\_sl1\_base), never above zero. The primary signal without ML is negative in every experiment. Table VII lists the top experiments by validation evidence.
+
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Top experiments by validation evidence}
+\label{tab:exp}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Experiment} & \textbf{Folds acc.} & \textbf{Val. LCB (R)} & \textbf{Dev. state} & \textbf{Primary R (dev)} \\
+\midrule
+h12\_tp1\_sl1\_base & 1 & -0.106 & ABSTAIN & -0.264 \\
+h8\_tp1\_sl1\_cross & 1 & -0.109 & RESEARCH\_ONLY & -0.271 \\
+h12\_tp1\_sl1\_cross & 1 & -0.115 & ABSTAIN & -0.268 \\
+h5\_tp2\_sl1\_base & 1 & -0.127 & RESEARCH\_ONLY & -0.237 \\
+h3\_tp1\_sl1\_cross & 0 & -0.135 & ABSTAIN & -0.272 \\
+h3\_tp2\_sl1\_cross & 1 & -0.140 & RESEARCH\_ONLY & -0.240 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{real_08_validation_evidence_en.png}
+\caption{Validation evidence per experiment: none exceeds zero.}
+\label{fig:evid}
+\end{figure}
+
+The chosen experiment (M15\_h12\_tp1\_sl1\_base) has development state ABSTAIN and was evaluated once on the sealed holdout (2026-01-20 to 2026-11-06, 2,216 events). Table VIII reports every population net of costs. PR-AUC is 0.434 against a prevalence of 0.434 and the Brier skill is +0.000, i.e. no better than the base rate. All holdout gates fail (holdout\_trades=0<30, holdout\_expectancy\_net<=0, holdout\_expectancy\_lcb<=0, holdout\_profit\_factor<=1, holdout\_expectancy\_cost\_x1.5<=0). The state is ABSTAIN: no position is opened, because only VALIDATED can open paper positions.
+
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Sealed holdout, net of spread, commission and slippage}
+\label{tab:holdout}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Population} & \textbf{Trades} & \textbf{E[R]} & \textbf{CI 90\%} & \textbf{PF} & \textbf{Net PnL (USD)} \\
+\midrule
+No trade & 0 & 0 & – & – & 0 \\
+Deployed strategy (frozen) & 0 & 0 (abstains) & – & – & 0 \\
+Primary signal, no ML (reference) & 606 & -0.289 & [-0.36, -0.22] & 0.61 & -8,322 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Interpretation. (i) H0 is not rejected: neither horizon, reward-to-risk nor USD context creates a net edge that survives validation, a sealed holdout and cost stress. (ii) The loss comes from the entry signal, not from the filter: costs alone consume a large share of the risk. (iii) With 24 hypotheses and thousands of thresholds, any isolated positive would be expected by chance. (iv) The same conclusion held on hourly data in the first study stage (about 5.4 thousand events, state ABSTAIN) and on M15 data (10,304 events) here, so it is stable. The correct output for a treasury user is therefore to abstain and to be told why: avoiding a systematic loss is a risk-control result, not a failure.
+
+
+\section{Signal audit and expanded pre-registered search}
+
+Because an abstention should follow a systematic search rather than a single formulation, a second stage audited the signal and widened the search without touching the sealed holdout. The audit uses only the first training window (23,941 bars, 2022-11-02 to 2023-10-17; 140 causal features in six families). For each feature it computes rank correlation (IC), binned mutual information, monthly IC mean, standard deviation, t-statistic and sign stability, conditional IC by session, volatility, trend, weekday and direction, population-stability drift and a family ablation. Significance is judged against a block-permutation null of the maximum |IC| over all features, so that the best of 127 features is not mistaken for a finding. For the target that matters (the long-minus-short net outcome, i.e. direction) the largest observed |IC| is 0.039 against a null 95th percentile of 0.052 (p = 0.46): no feature predicts direction. The apparently strong correlations with one-sided net R (max |IC| 0.39) are mechanical: a high ATR lowers the fixed cost expressed in R, which predicts when a trade is cheap, not which way price moves. Only the session family survives the ablation (session).
+
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{alpha_audit_ic_drift_en.png}
+\caption{Signal audit on the training window only: no feature exceeds the permutation null (left) and many drift strongly (right).}
+\label{fig:audit}
+\end{figure*}
+
+The search was then widened and fully pre-registered (the grid hash is stored before running): six horizons (3 to 24 bars), take-profit to stop ratios of 1, 1.25, 1.5 and 2, six wide-stop barriers (stop = 2 ATR), and seven target formulations (rule baselines including a UTC-hour bias, per-direction classifiers, a margin-aware classifier, a net-return regressor, a three-way LONG/SHORT/NO-TRADE model, meta-labelling and an ensemble) with regularised logistic regression, gradient boosting and extra-trees under three feature sets, for 930 experiments and 200,880 threshold-session-cost-gate candidates. Folds are purged with an embargo equal to the horizon; calibration and thresholds are fitted on validation only. A random entry loses 0.249 R per trade with a one-ATR stop and 0.125 R with a two-ATR stop, so any strategy must first earn that gross edge. Multiplicity is controlled with White's Reality Check \cite{r21} and Hansen's SPA \cite{r22} on the daily out-of-sample R series of the 187 strategies that traded (506 days, stationary bootstrap \cite{r23}), in addition to the deflated Sharpe ratio with 930 trials.
+
+
+\begin{table*}[!t]
+\centering
+\footnotesize
+\caption{Best experiments by validation evidence (selection criterion; OOS is informative only)}
+\label{tab:alpha_top}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Experiment} & \textbf{Val. folds} & \textbf{Val. LCB (R)} & \textbf{OOS trades} & \textbf{OOS E[R]} & \textbf{State} \\
+\midrule
+h8\_tp1.5\_sl1 · meta-logreg · cross & 1 & 0.376 & 28 & -0.208 & REJECTED \\
+h12\_tp2\_sl1 · meta-logreg · audit & 1 & 0.296 & 0 & – & REJECTED \\
+h24\_tp2\_sl1 · meta-logreg · audit & 1 & 0.294 & 0 & – & REJECTED \\
+h24\_tp1.5\_sl1 · rule-hour\_bias · none & 1 & 0.261 & 0 & – & REJECTED \\
+h12\_tp1\_sl1 · meta-logreg · cross & 1 & 0.255 & 55 & -0.238 & REJECTED \\
+h16\_tp1.25\_sl1 · rule-hour\_bias · none & 1 & 0.248 & 0 & – & REJECTED \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Outcome. 318 of 930 experiments had at least one validation fold accepted and 187 traded out of sample, but only 18 produced 100 or more trades and none of those has positive expectancy (the best is -0.024 R with 95\% CI [-0.26, 0.22]). 3 experiments have a positive 95\% lower bound, all with a handful of trades. 0 experiments pass every development gate. Reality Check p = 0.981 and SPA p = 0.923: the best daily mean (0.0118 R, t = 1.73) is what the maximum of 187 noise series would show. The final state is ABSTAIN; the sealed holdout was not opened in this stage because no candidate earned it, so the only holdout look remains the one of the first stage.
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{alpha_validation_vs_oos_en.png}
+\caption{Validation evidence versus out-of-sample net expectancy for experiments that traded: no relationship that anticipates profit.}
+\label{fig:alphaval}
+\end{figure}
+
+\section{Ethics, bias, limitations and reproducibility}
+
+\begin{itemize}\item Transparency: every decision, config hash, data hash and rejection reason is stored in an append-only registry and shown in the dashboard.
+\item Selection bias: multiple testing is the main risk; it is controlled with a sealed holdout, bootstrap lower bounds and the deflated Sharpe ratio, and the number of trials is reported.
+\item Data: one broker demo feed, one traded instrument and about four years of M15; fixed spread; no macro calendar, interest-rate or order-flow data were added because they require licensed downloads that were not approved.
+\item Power: the deployed strategy opens 0 holdout trades (it abstains), so its holdout result is exactly zero and the conclusion rests on the 606-trade primary-signal reference and on the validation evidence.
+\item Scope: the result is for this formulation and these data; it does not prove that no edge exists elsewhere. Nothing here is investment advice and real-order mode is disabled.
+\item Network: the topology is designed and its configurations are generated and unit-tested, but the .pkt simulation is built by following the guide; credentials in the generated files are placeholders that must be changed.
+\item Reproducibility: fixed seeds, deterministic tasks, hashed data, and a single command per stage (data\_sources, experiments, benchmark\_real, bi\_validation, this script).
+\end{itemize}
+
+\section{Conclusions}
+
+The platform meets its purpose: with real, traceable data, a hardened network, measured parallel and Spark processing and auditable dashboards, it showed that no net-of-cost edge survives a pre-registered, sealed-holdout protocol, and it abstained with evidence; a second, wider audited search (930 experiments, Reality Check p = 0.98) found no signal either. Future work includes additional instruments, a longer intraday history, licensed macro-calendar and spread data (the as-of join module is ready and tested but no dataset was added) and, only if a hypothesis is validated, a longer paper-trading period before any further step.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{r1} Bank for International Settlements, “Triennial Central Bank Survey of foreign exchange and OTC derivatives markets in 2025,” BIS, Basel, Switzerland, Sep. 2025. [Online]. Available: https://www.bis.org
+
+\bibitem{r2} R. A. Meese and K. Rogoff, “Empirical exchange rate models of the seventies: Do they fit out of sample?” J. Int. Econ., vol. 14, no. 1–2, pp. 3–24, 1983.
+
+\bibitem{r3} D. H. Bailey, J. M. Borwein, M. López de Prado, and Q. J. Zhu, “Pseudo-mathematics and financial charlatanism: The effects of backtest overfitting on out-of-sample performance,” Notices Amer. Math. Soc., vol. 61, no. 5, pp. 458–471, 2014.
+
+\bibitem{r4} C. R. Harvey and Y. Liu, “Backtesting,” J. Portfolio Manage., vol. 42, no. 1, pp. 13–28, 2015.
+
+\bibitem{r5} European Securities and Markets Authority, “ESMA agrees to prohibit binary options and restrict CFDs to protect retail investors,” Press release ESMA71-98-128, 2018.
+
+\bibitem{r6} United Nations General Assembly, “Transforming our world: The 2030 Agenda for Sustainable Development,” A/RES/70/1, 2015.
+
+\bibitem{r7} United Nations Statistics Division, “SDG indicator metadata, Indicator 9.3.2: Proportion of small-scale industries with a loan or line of credit,” UN Stats, New York, NY, USA. Accessed: Nov. 2026. [Online]. Available: https://unstats.un.org/sdgs/metadata/
+
+\bibitem{r8} R. Schwartz, J. Dodge, N. A. Smith, and O. Etzioni, “Green AI,” Commun. ACM, vol. 63, no. 12, pp. 54–63, 2020.
+
+\bibitem{r9} Y. Rekhter et al., “Address allocation for private internets,” IETF RFC 1918, 1996.
+
+\bibitem{r10} J. Moy, “OSPF version 2,” IETF RFC 2328, 1998.
+
+\bibitem{r11} T. Ylonen and C. Lonvick, “The Secure Shell (SSH) protocol architecture,” IETF RFC 4251, 2006.
+
+\bibitem{r12} P. Srisuresh and K. Egevang, “Traditional IP network address translator (Traditional NAT),” IETF RFC 3022, 2001.
+
+\bibitem{r13} L. Breiman, “Random forests,” Mach. Learn., vol. 45, no. 1, pp. 5–32, 2001.
+
+\bibitem{r14} F. Pedregosa et al., “Scikit-learn: Machine learning in Python,” J. Mach. Learn. Res., vol. 12, pp. 2825–2830, 2011.
+
+\bibitem{r15} M. López de Prado, Advances in Financial Machine Learning. Hoboken, NJ, USA: Wiley, 2018.
+
+\bibitem{r16} B. Efron, “Bootstrap methods: Another look at the jackknife,” Ann. Statist., vol. 7, no. 1, pp. 1–26, 1979.
+
+\bibitem{r17} D. H. Bailey and M. López de Prado, “The deflated Sharpe ratio: Correcting for selection bias, backtest overfitting, and non-normality,” J. Portfolio Manage., vol. 40, no. 5, pp. 94–107, 2014.
+
+\bibitem{r18} M. Zaharia et al., “Apache Spark: A unified engine for big data processing,” Commun. ACM, vol. 59, no. 11, pp. 56–65, 2016.
+
+\bibitem{r19} G. M. Amdahl, “Validity of the single processor approach to achieving large scale computing capabilities,” in Proc. AFIPS Spring Joint Comput. Conf., 1967, pp. 483–485.
+
+\bibitem{r20} A. H. Karp and H. P. Flatt, “Measuring parallel processor performance,” Commun. ACM, vol. 33, no. 5, pp. 539–543, 1990.
+
+\bibitem{r21} H. White, “A reality check for data snooping,” Econometrica, vol. 68, no. 5, pp. 1097–1126, 2000.
+
+\bibitem{r22} P. R. Hansen, “A test for superior predictive ability,” J. Bus. Econ. Statist., vol. 23, no. 4, pp. 365–380, 2005.
+
+\bibitem{r23} D. N. Politis and J. P. Romano, “The stationary bootstrap,” J. Amer. Statist. Assoc., vol. 89, no. 428, pp. 1303–1313, 1994.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,12 @@
+segment,zone,vlan,hosts_required,network,prefix,mask,usable_hosts,utilization,router,interface,description
+LAN-ANALISTAS,Zona 3 – Visualización,40.0,100,172.16.0.0/25,25,255.255.255.128,126,0.7936507936507936,R3,G0/0.40,Usuarios/analistas que consumen dashboards (DHCP)
+LAN-PROCESAMIENTO,Zona 2 – Procesamiento,20.0,50,172.16.0.128/26,26,255.255.255.192,62,0.8064516129032258,R2,G0/0.20,Clúster Spark + nodos multiprocessing
+LAN-INGESTA,Zona 1 – Captura e ingesta,10.0,20,172.16.0.192/27,27,255.255.255.224,30,0.6666666666666666,R1,G0/0,"Servidores de polling MT5, buffer y NTP"
+LAN-ALMACENAMIENTO,Zona 3 – Almacenamiento,30.0,12,172.16.0.224/28,28,255.255.255.240,14,0.8571428571428571,R3,G0/0.30,"PostgreSQL primario/réplica, data lake, backup"
+LAN-VISUALIZACION,Zona 3 – Visualización,31.0,10,172.16.0.240/28,28,255.255.255.240,14,0.7142857142857143,R3,G0/0.31,"Streamlit, gateway Power BI, Tableau Server, API"
+LAN-GESTION,Gestión / NOC,99.0,6,172.16.1.0/29,29,255.255.255.248,6,1.0,R2,G0/0.99,"Administración, syslog, SNMP"
+LAN-DMZ,DMZ / Borde,,6,172.16.1.8/29,29,255.255.255.248,6,1.0,R4,G0/1,Proxy inverso HTTPS y SFTP de solo lectura para usuarios externos (pymes); sin acceso a datos internos
+WAN-R1-R2,Núcleo,,2,172.16.1.16/30,30,255.255.255.252,2,1.0,R1,G0/1,Enlace GigE principal R1–R2
+WAN-R2-R3,Núcleo,,2,172.16.1.20/30,30,255.255.255.252,2,1.0,R2,G0/2,Enlace GigE principal R2–R3
+WAN-R1-R3,Núcleo,,2,172.16.1.24/30,30,255.255.255.252,2,1.0,R1,S0/0/0,Enlace serial de respaldo R1–R3
+WAN-R1-R4,Borde,,2,172.16.1.28/30,30,255.255.255.252,2,1.0,R1,S0/0/1,Enlace serial R1–R4 (borde/Internet)

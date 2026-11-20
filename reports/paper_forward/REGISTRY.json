@@ -1,0 +1,292 @@
+{
+ "schema": "paper-forward-registry-v1",
+ "engine_version": "forward-engine-v1",
+ "frozen_utc": "2026-11-09T01:11:02.964072+00:00",
+ "forward_after": "2026-11-06T23:45:00+00:00",
+ "preregistration": {
+  "version": "htf-prereg-v1",
+  "grid_hash": "482eae2ccd8dd02f",
+  "doc_sha256_at_freeze": "ce68cdc128d32bf533a2b96103e08975de228924671e4fe9e080d8cbf6848bd0",
+  "lock_module_sha256": "de72cd2057b6708f0b1c52e167da8c4e8e82a5797570ac83bd132df3bab6fc2d",
+  "htf_run_id": "20261109T001437Z",
+  "htf_artifacts_sha256": {
+   "results.csv": "3828af4c4c2dd105dc7520003c3ed97480baf7d000a6175f92437d8342f83d8b",
+   "controls.csv": "7701d040878f6b4ba3bb57122def3d1d2da327a68d297bf3a3caab6ba70e018a",
+   "h2_summary.csv": "84617379a899061281bc1239865b07a81dc3e316ae68f3f20248e8da64bcb663",
+   "h2_thresholds.csv": "9f1b019ca92ab68029473eb3893a867c9d1c24639958a538d67f1653a916fcfc",
+   "conf_trades.csv": "fdd5061d214283e90ea86cd680b39c0d58fbfe599bd61197b362f4bcfadc6c5b"
+  }
+ },
+ "code": {
+  "forward_engine.py": "6c75bff9dcfe3e233ea18e7b23c7160987c05fcf49ffe9400d71d7eadd440760",
+  "htf_research.py": "06c546c34474de288a9229147d7372bf330bd30849f17409e7d31fd7b903b178",
+  "alpha_data.py": "50911c28a34048977b4ed6f5968f4b901a942fbce26edd6dd10149312722db7a",
+  "alpha_features.py": "b7c6f63a41dfae5e9bfce80e35ba32f912b9a0c93a9469102d15c0a378ef8d6d",
+  "execution.py": "ffd3c9fa1e2030f2832479d2c968f8713e3d1bd6b95f220864218c15eb07aeed",
+  "labeling.py": "0d0c2abbac62ea28dba5db34df1d780ac1e75e1a11ca85eff6d030216beb81af",
+  "pending_orders.py": "d5f7310d50f2d75532f66b269f4709fe19cd2439e48a0dabff144cc4fe7eb53a",
+  "features.FeatureEngineer.atr": "8378eaf3eb0d86735bbdb1f293f0547bc7c0c5e6d92889a78b35588f48a43413",
+  "alpha_features.atr_series": "d66e0945b05e758c79908e604ad2bd5094f33f2a1487da2c0df945f28a01769f"
+ },
+ "data_fingerprint": {
+  "m15_dev_last_bar": "2026-01-20 06:45:00+00:00",
+  "m15_dev_rows": 79973,
+  "raw_manifest_hashes": {
+   "dxy_m15_mt5.csv": "5d872db5035370b5141a7cafc3ba3617caa6d09d7120216e35b1a6ebb9c6dca0",
+   "eurusd_m15_mt5.csv": "c806009ff7948d907c76da801449a1dc625d5429e0e79244c2a2d24525e4ffcb",
+   "gbpusd_m15_mt5.csv": "9cb1e643497e44baca4f550e0ec6e890714c17143b2af745d1a43a369c3948f5",
+   "usdjpy_m15_mt5.csv": "b915c62f45434f8f0a0b026ea50df7b58d4134cda194dbd990ad19e6f1933a68"
+  }
+ },
+ "costs": {
+  "spread_pips": 0.8,
+  "round_trip_commission_usd_per_lot": 7.0,
+  "slippage_pips": 0.0,
+  "stress": [
+   1.0,
+   1.5,
+   2.0
+  ],
+  "note": "el coste no se ha cambiado para que ninguna variante pase"
+ },
+ "tolerance": {
+  "max_delay_seconds": 30.0,
+  "max_mid_deviation_pips": 1.5,
+  "max_spread_pips": 3.0
+ },
+ "evidence_protocol": {
+  "min_trades": 100,
+  "ci": "bootstrap por bloques (media de bloque 10 operaciones, 2000 remuestreos, semilla 7)",
+  "divergence": {
+   "min_coverage": 0.8,
+   "min_fill_rate": 0.9,
+   "min_delta_r_lcb": -0.05,
+   "max_candle_mismatches": 0
+  },
+  "n_candidates": 5,
+  "multiplicity": "con varios candidatos se reporta también el LCB al 99 % (Bonferroni aproximado); ningún resultado forward activa nada de forma automática"
+ },
+ "warmup": {
+  "policy": "forward_only (no se lee ni una barra de desarrollo/holdout para calentar variables)",
+  "bars": {
+   "H1": 113,
+   "H4": 113
+  }
+ },
+ "state_policy": "RESEARCH_ONLY: genera señales y operaciones hipotéticas para acumular evidencia; no abre posiciones, no envía órdenes ni habilita --mode real. Promover un candidato a VALIDATED exige una decisión humana explícita, un registro nuevo y revisar la multiplicidad (5 candidatos).",
+ "global_state": "ABSTAIN",
+ "candidates": [
+  {
+   "id": "H1|ASIAN_cont|h16_tp99_sl2|F1.1",
+   "kind": "rule",
+   "tf": "H1",
+   "rule": "ASIAN_cont",
+   "barrier": {
+    "horizon": 16,
+    "tp": 99.0,
+    "sl": 2.0
+   },
+   "gate": 1.1,
+   "role": "discovery_pick",
+   "post_hoc": false,
+   "selection": "regla pre-registrada: máximo de expectativa neta en descubrimiento entre variantes H1 con ≥ 30 operaciones",
+   "state": "RESEARCH_ONLY",
+   "research_stats": {
+    "disc_n": 39.0,
+    "disc_mean_r": 0.1413133329918309,
+    "conf_n": 45.0,
+    "conf_mean_r": 0.1740021173216116,
+    "conf_ci_lo": -0.0741975627371185,
+    "conf_mean_r_x1_5": 0.151941521839655,
+    "note": "la confirmación de investigación NO es evidencia independiente"
+   }
+  },
+  {
+   "id": "H4|ASIAN_cont|h32_tp99_sl2|F1.1",
+   "kind": "rule",
+   "tf": "H4",
+   "rule": "ASIAN_cont",
+   "barrier": {
+    "horizon": 32,
+    "tp": 99.0,
+    "sl": 2.0
+   },
+   "gate": 1.1,
+   "role": "discovery_pick",
+   "post_hoc": false,
+   "selection": "regla pre-registrada: máximo de expectativa neta en descubrimiento entre variantes H4 con ≥ 30 operaciones",
+   "state": "RESEARCH_ONLY",
+   "research_stats": {
+    "disc_n": 32.0,
+    "disc_mean_r": 0.2873568902316015,
+    "conf_n": 39.0,
+    "conf_mean_r": 0.1592430526416375,
+    "conf_ci_lo": -0.1291867114608247,
+    "conf_mean_r_x1_5": 0.1485311476574062,
+    "note": "la confirmación de investigación NO es evidencia independiente"
+   }
+  },
+  {
+   "id": "H4|MOM32_rev|h16_tp99_sl2|F0.9",
+   "kind": "rule",
+   "tf": "H4",
+   "rule": "MOM32_rev",
+   "barrier": {
+    "horizon": 16,
+    "tp": 99.0,
+    "sl": 2.0
+   },
+   "gate": 0.9,
+   "role": "post_hoc_confirmation_lcb_positive",
+   "post_hoc": true,
+   "selection": "POST HOC: único LCB95 > 0 de la confirmación entre variantes con ≥ 100 operaciones; se congela para medirlo con datos nuevos (no se promueve)",
+   "state": "RESEARCH_ONLY",
+   "research_stats": {
+    "disc_n": 173.0,
+    "disc_mean_r": 0.0059950391837237,
+    "conf_n": 175.0,
+    "conf_mean_r": 0.1458066807938268,
+    "conf_ci_lo": 0.0108886790996801,
+    "conf_mean_r_x1_5": 0.13009665993546,
+    "note": "la confirmación de investigación NO es evidencia independiente"
+   }
+  },
+  {
+   "id": "H2|H1|h16",
+   "kind": "h2",
+   "tf": "H1",
+   "horizon": 16,
+   "barrier": {
+    "horizon": 16,
+    "tp": 99.0,
+    "sl": 2.0
+   },
+   "gate": 0.9,
+   "threshold": 0.54,
+   "model": {
+    "features": [
+     "ret_1",
+     "ret_4",
+     "ret_16",
+     "ret_32",
+     "dist_sma50",
+     "atr_volatility_ratio",
+     "tr_ratio"
+    ],
+    "mean": [
+     0.006156200846929028,
+     0.025606058194652764,
+     0.0884400115010217,
+     0.16713563855035773,
+     0.12446230627108312,
+     0.9985566836213008,
+     1.0218495026872807
+    ],
+    "scale": [
+     0.6958836932874262,
+     1.3490019630713797,
+     2.817017288758473,
+     3.9986606978592008,
+     2.787374097719518,
+     0.19330662700629178,
+     0.7503696332934984
+    ],
+    "coef": [
+     0.01028393078482464,
+     0.05090713604722529,
+     0.10151966777224632,
+     0.0845541303472354,
+     -0.3497123440412656,
+     0.06495399619297595,
+     -0.012441034972239582
+    ],
+    "intercept": 0.08936000179837168,
+    "C": 0.05,
+    "train_rows": 6788,
+    "inner_train_end": 6975,
+    "horizon": 16,
+    "max_abs_diff_vs_sklearn": 0.0,
+    "research_conf_n": 470,
+    "research_conf_mean_r": -0.04647459081034431
+   },
+   "role": "h2_accepted_in_validation",
+   "post_hoc": false,
+   "state": "RESEARCH_ONLY",
+   "selection": "umbral aceptado SOLO con validation (pre-registro H2); modelo ajustado con el 70 % inicial del descubrimiento y congelado",
+   "research_stats": {
+    "conf_n": 470,
+    "conf_mean_r": -0.04647459081034431,
+    "note": "la confirmación de investigación NO es evidencia independiente"
+   }
+  },
+  {
+   "id": "H2|H1|h32",
+   "kind": "h2",
+   "tf": "H1",
+   "horizon": 32,
+   "barrier": {
+    "horizon": 32,
+    "tp": 99.0,
+    "sl": 2.0
+   },
+   "gate": 0.9,
+   "threshold": 0.56,
+   "model": {
+    "features": [
+     "ret_1",
+     "ret_4",
+     "ret_16",
+     "ret_32",
+     "dist_sma50",
+     "atr_volatility_ratio",
+     "tr_ratio"
+    ],
+    "mean": [
+     0.0061777830356586835,
+     0.024971817322496787,
+     0.08457643408628684,
+     0.16168374301285918,
+     0.12050586502060157,
+     0.9984080145806888,
+     1.021628741610451
+    ],
+    "scale": [
+     0.6962504124674924,
+     1.3496426972591504,
+     2.8188369320808846,
+     4.001342798492284,
+     2.7892450632481625,
+     0.19339123696982186,
+     0.749096307904782
+    ],
+    "coef": [
+     0.008016660057958501,
+     0.04238743948297768,
+     0.05068223574960426,
+     0.0038208284657708686,
+     -0.2745288758949606,
+     0.008112129927979916,
+     -0.02915075085402946
+    ],
+    "intercept": 0.041529712833361127,
+    "C": 0.05,
+    "train_rows": 6772,
+    "inner_train_end": 6975,
+    "horizon": 32,
+    "max_abs_diff_vs_sklearn": 0.0,
+    "research_conf_n": 235,
+    "research_conf_mean_r": 0.06283920340967106
+   },
+   "role": "h2_accepted_in_validation",
+   "post_hoc": false,
+   "state": "RESEARCH_ONLY",
+   "selection": "umbral aceptado SOLO con validation (pre-registro H2); modelo ajustado con el 70 % inicial del descubrimiento y congelado",
+   "research_stats": {
+    "conf_n": 235,
+    "conf_mean_r": 0.06283920340967106,
+    "note": "la confirmación de investigación NO es evidencia independiente"
+   }
+  }
+ ],
+ "registry_sha256": "7e1fe85da15f3085c0ea5267765b899c093df386899482d3b233247ae6e68a70"
+}

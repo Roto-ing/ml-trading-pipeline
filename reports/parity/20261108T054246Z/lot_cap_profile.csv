@@ -1,0 +1,3 @@
+sl_atr,n_bars,stop_pips_min,stop_pips_p01,stop_pips_median,capped_bars,capped_pct,min_risk_ratio,stop_pips_threshold_for_cap
+1.0,59447,3.0643393522691476,3.5960095673729047,6.396692600505458,0,0.0,1.0,2.0
+2.0,59447,6.128678704538295,7.192019134745809,12.793385201010915,0,0.0,1.0,2.0

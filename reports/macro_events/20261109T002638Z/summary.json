@@ -1,0 +1,193 @@
+{
+ "after_window_descriptive": {
+  "alternative": "greater",
+  "control_median_pips": 11.200000000000099,
+  "mean_log_ratio": 1.1164465893000035,
+  "median_log_ratio": 1.122826809593755,
+  "median_log_ratio_ci95": [
+   0.9616737377219978,
+   1.2450804723233297
+  ],
+  "median_ratio": 3.073530219503865,
+  "n_controls": 137,
+  "n_events": 26,
+  "wilcoxon_p": 1.4901161193847656e-08
+ },
+ "alignment": {
+  "best_hour_mean_ratio": 5.237868749324283,
+  "best_hour_start_offset_bars": 2,
+  "hour_at_release_mean_ratio": 5.010851034054035,
+  "meaning": "la hora de mayor volatilidad relativa a los controles debe empezar en el comunicado (|offset| ≤ tolerancia)",
+  "passes": true,
+  "peak_bar_offset": 2,
+  "peak_bar_ratio": 7.365591397848715,
+  "ratio_bar_before_release": 1.2254901960785978,
+  "tolerance_bars": 2
+ },
+ "all_exploratory": true,
+ "calendar": "C:\\Users\\USUARIO\\OneDrive\\Desktop\\ml_trading_pipeline\\data\\external\\macro\\economic_calendar_first_release.csv",
+ "controls_candidates": 142,
+ "controls_valid": 140,
+ "events_total_in_dev_span": 26,
+ "events_used": 26,
+ "grid_hash": "482eae2ccd8dd02f",
+ "holdout_rows_read": 0,
+ "m1_m2": [
+  {
+   "alternative": "less",
+   "control_median_pips": 34.44999999999921,
+   "exploratory": true,
+   "local_control_median_log_ratio": -0.16447203865489735,
+   "local_control_wilcoxon_p": 0.05526714026927948,
+   "mean_log_ratio": -0.12794455704877333,
+   "median_log_ratio": -0.05094295907965739,
+   "median_log_ratio_ci95": [
+    -0.33270575382572437,
+    0.04399450865955872
+   ],
+   "median_ratio": 0.9503328768483504,
+   "n_controls": 140,
+   "n_events": 26,
+   "test": "M1_compresion_previa",
+   "wilcoxon_p": 0.03344160318374634,
+   "window_hours": [
+    -4.0,
+    0.0
+   ]
+  },
+  {
+   "alternative": "greater",
+   "control_median_pips": 10.699999999999044,
+   "exploratory": true,
+   "local_control_median_log_ratio": 1.6746742703910957,
+   "local_control_wilcoxon_p": 1.4901161193847656e-08,
+   "mean_log_ratio": 1.6907937571759806,
+   "median_log_ratio": 1.6315781893965493,
+   "median_log_ratio_ci95": [
+    1.4988695837348944,
+    1.808972208047871
+   ],
+   "median_ratio": 5.11193595890771,
+   "n_controls": 140,
+   "n_events": 26,
+   "test": "M2_expansion_en_el_anuncio",
+   "wilcoxon_p": 1.4901161193847656e-08,
+   "window_hours": [
+    0.0,
+    1.0
+   ]
+  }
+ ],
+ "m3": [
+  {
+   "all_dev_ci_hi": 0.21701991263317824,
+   "all_dev_ci_lo": -0.29315737401358766,
+   "all_dev_max_dd": -0.053814016972921985,
+   "all_dev_mean_r": -0.03605364669886958,
+   "all_dev_mean_r_x1_5": -0.07859756893839137,
+   "all_dev_mean_r_x2": -0.12114149117813565,
+   "all_dev_n": 25,
+   "all_dev_pf": 0.9349660084217108,
+   "all_dev_psr": 0.4447745467637254,
+   "all_dev_win": 0.36,
+   "conf_ci_hi": 0.13102497255875667,
+   "conf_ci_lo": -0.34074489477537956,
+   "conf_max_dd": -0.03348120271873922,
+   "conf_mean_r": -0.13143472272534526,
+   "conf_mean_r_x1_5": -0.17488428873227016,
+   "conf_mean_r_x2": -0.2183338547394333,
+   "conf_n": 13,
+   "conf_pf": 0.7306548471505754,
+   "conf_psr": 0.33713323851104876,
+   "conf_win": 0.3076923076923077,
+   "decisions_in_dev": 26,
+   "disc_ci_hi": 0.6117889825550237,
+   "disc_ci_lo": -0.378426310334878,
+   "disc_max_dd": -0.030870269846783982,
+   "disc_mean_r": 0.06727585232981241,
+   "disc_mean_r_x1_5": 0.025713044171644012,
+   "disc_mean_r_x2": -0.015849763986729992,
+   "disc_n": 12,
+   "disc_pf": 1.1074148606358654,
+   "disc_psr": 0.5595499639885728,
+   "disc_win": 0.4166666666666667,
+   "exploratory": true,
+   "signals": 26,
+   "signals_exec_ok": 25,
+   "test": "M3_cont",
+   "underpowered": true
+  },
+  {
+   "all_dev_ci_hi": -0.023393000542537738,
+   "all_dev_ci_lo": -0.5600546273150088,
+   "all_dev_max_dd": -0.07701060363290158,
+   "all_dev_mean_r": -0.2874051572556734,
+   "all_dev_mean_r_x1_5": -0.32887073528622507,
+   "all_dev_mean_r_x2": -0.37033631331698724,
+   "all_dev_n": 25,
+   "all_dev_pf": 0.4967218026586689,
+   "all_dev_psr": 0.08871160920786758,
+   "all_dev_win": 0.4,
+   "conf_ci_hi": 0.12989705688965555,
+   "conf_ci_lo": -0.6957454153431919,
+   "conf_max_dd": -0.05790796070447091,
+   "conf_mean_r": -0.2785265257110284,
+   "conf_mean_r_x1_5": -0.3200434568748053,
+   "conf_mean_r_x2": -0.36156038803879886,
+   "conf_n": 13,
+   "conf_pf": 0.46363817674230523,
+   "conf_psr": 0.18001479556852923,
+   "conf_win": 0.38461538461538464,
+   "decisions_in_dev": 26,
+   "disc_ci_hi": -0.01976518834033678,
+   "disc_ci_lo": -0.568621384946804,
+   "disc_max_dd": -0.04926867668839663,
+   "disc_mean_r": -0.2970236747623721,
+   "disc_mean_r_x1_5": -0.33843362023192985,
+   "disc_mean_r_x2": -0.37984356570169125,
+   "disc_n": 12,
+   "disc_pf": 0.5263978792222772,
+   "disc_psr": 0.18062295341549262,
+   "disc_win": 0.4166666666666667,
+   "exploratory": true,
+   "signals": 26,
+   "signals_exec_ok": 25,
+   "test": "M3_fade",
+   "underpowered": true
+  }
+ ],
+ "min_events_for_inference": 30,
+ "placebos": {
+  "placebo_minus3h": {
+   "alternative": "greater",
+   "control_median_pips": 16.300000000000203,
+   "mean_log_ratio": -0.14777147938445354,
+   "median_log_ratio": -0.2815988956376657,
+   "median_log_ratio_ci95": [
+    -0.42092136634475047,
+    0.15327387135371803
+   ],
+   "median_ratio": 0.7545762876820137,
+   "n_controls": 140,
+   "n_events": 26,
+   "wilcoxon_p": 0.9665583968162537
+  },
+  "placebo_plus2h": {
+   "alternative": "greater",
+   "control_median_pips": 5.950000000000122,
+   "mean_log_ratio": 0.7028276476977278,
+   "median_log_ratio": 0.7013765220479324,
+   "median_log_ratio_ci95": [
+    0.5629245113214496,
+    0.8768683177083324
+   ],
+   "median_ratio": 2.016526591189443,
+   "n_controls": 140,
+   "n_events": 26,
+   "wilcoxon_p": 1.173118171670038e-05
+  }
+ },
+ "run_id": "20261109T002638Z",
+ "runtime_seconds": 8.0,
+ "surprise_route": "disabled (no consensus / first-release verification): no se inventa consenso"
+}

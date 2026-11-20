@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph Z1["Zona 1 · Captura e ingesta · VLAN 10 · 172.16.0.192/27"]
+    MT5A[ING-MT5-01] --- SW1
+    MT5B[ING-MT5-02] --- SW1
+    BUF[ING-BUFFER-01] --- SW1
+    NTP[ING-NTP-01] --- SW1
+  end
+  subgraph Z2["Zona 2 · Procesamiento paralelo/distribuido"]
+    SPM[SPARK-MASTER] --- SW2
+    SPW[SPARK-W01..W04] --- SW2
+    MPN[MP-NODE-01/02] --- SW2
+    NOC[NOC / SYSLOG · VLAN 99] --- SW2
+  end
+  subgraph Z3["Zona 3 · Almacenamiento y visualización"]
+    DB[(DB-PG-01/02 · VLAN 30)] --- SW3
+    WEB[Streamlit · PBI GW · Tableau · VLAN 31] --- SW3
+    AN[Analistas DHCP · VLAN 40] --- SW3
+  end
+  SW1 ---|G0/0| R1((R1 Ingesta))
+  SW2 ===|trunk 20,99| R2((R2 Proceso))
+  SW3 ===|trunk 30,31,40| R3((R3 Datos/Vis))
+  R1 ===|"GigE 172.16.1.16/30 · cost 10"| R2
+  R2 ===|"GigE 172.16.1.20/30 · cost 10"| R3
+  R1 -.-|"Serial 172.16.1.24/30 · respaldo"| R3
+  R1 ---|"Serial 172.16.1.28/30"| R4((R4 Borde NAT))
+  R4 ---|198.51.100.0/29| BRK[BROKER-MT5-SRV 198.51.100.2]
+  R4 ---|"G0/1 DMZ 172.16.1.8/29 · ACL_DMZ_IN"| DMZ[DMZ-PROXY-01 / DMZ-SFTP-01]
+  DMZ -.->|"tcp 8000 solo lectura"| WEB
+

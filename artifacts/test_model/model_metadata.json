@@ -1,0 +1,6 @@
+{
+  "model_version": "rf_v001",
+  "threshold": 0.51,
+  "timeframe": "M15",
+  "model_type": "Pipeline"
+}

@@ -1,0 +1,37 @@
+! ===== SW2 - Cisco 2960 =====
+enable
+configure terminal
+hostname SW2
+no ip domain-lookup
+enable secret CambiarEstaClave!
+!
+vlan 20
+ name PROCESAMIENTO
+vlan 99
+ name GESTION
+!
+interface range FastEthernet0/1 - 16
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+!
+interface range FastEthernet0/17 - 24
+ switchport mode access
+ switchport access vlan 99
+!
+interface GigabitEthernet0/1
+ description TRUNK a R2 G0/0
+ switchport mode trunk
+ switchport trunk allowed vlan 20,99
+!
+interface Vlan99
+ ip address 172.16.1.4 255.255.255.248
+ no shutdown
+!
+ip default-gateway 172.16.1.1
+!
+line vty 0 4
+ password CambiarEstaClave!
+ login
+end
+write memory

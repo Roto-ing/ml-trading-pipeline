@@ -1,0 +1,12 @@
+gate,variants_passing,of
+G1_trades>=100,69,1220
+G2_expectancy>0,58,1220
+G3_lcb95>0,4,1220
+G4_pf>=1.10,46,1220
+G5_pos_folds>=3of4,0,1220
+G6_no_fold>50%,0,1220
+G7_x1.5>0,41,1220
+G8_dd<=15%,1143,1220
+G9_psr>=.95&dsr>=.90,0,1220
+G10_rc_spa,0,1220
+G11_parity,1220,1220

@@ -1,0 +1,101 @@
+{
+ "h8_tp1.5_sl1": {
+  "available": true,
+  "m5_first": "2025-07-07 05:00:00+00:00",
+  "window_signals": 10464,
+  "per_side": {
+   "1": {
+    "n_signals": 10464,
+    "n_ties": 50,
+    "pct_ties": 0.47782874617737003,
+    "resolved_with_m5": 28,
+    "m5_says_tp_first": 13,
+    "m5_says_sl_first": 15,
+    "m5_unresolved": 22,
+    "no_m5_bars": 0,
+    "pct_tp_first_of_resolved": 46.42857142857143,
+    "mean_pips_gain_if_tp_first": 15.59312864824717,
+    "mean_pips_effect_over_all_signals": 0.01937219728853337
+   },
+   "-1": {
+    "n_signals": 10464,
+    "n_ties": 58,
+    "pct_ties": 0.5542813455657493,
+    "resolved_with_m5": 29,
+    "m5_says_tp_first": 6,
+    "m5_says_sl_first": 23,
+    "m5_unresolved": 29,
+    "no_m5_bars": 0,
+    "pct_tp_first_of_resolved": 20.689655172413794,
+    "mean_pips_gain_if_tp_first": 15.608771225203249,
+    "mean_pips_effect_over_all_signals": 0.008949983500689936
+   }
+  }
+ },
+ "h16_tp2_sl2": {
+  "available": true,
+  "m5_first": "2025-07-07 05:00:00+00:00",
+  "window_signals": 10464,
+  "per_side": {
+   "1": {
+    "n_signals": 10464,
+    "n_ties": 45,
+    "pct_ties": 0.43004587155963303,
+    "resolved_with_m5": 14,
+    "m5_says_tp_first": 11,
+    "m5_says_sl_first": 3,
+    "m5_unresolved": 31,
+    "no_m5_bars": 0,
+    "pct_tp_first_of_resolved": 78.57142857142857,
+    "mean_pips_gain_if_tp_first": 22.099442835054557,
+    "mean_pips_effect_over_all_signals": 0.02323144793440368
+   },
+   "-1": {
+    "n_signals": 10464,
+    "n_ties": 46,
+    "pct_ties": 0.4396024464831804,
+    "resolved_with_m5": 16,
+    "m5_says_tp_first": 4,
+    "m5_says_sl_first": 12,
+    "m5_unresolved": 30,
+    "no_m5_bars": 0,
+    "pct_tp_first_of_resolved": 25.0,
+    "mean_pips_gain_if_tp_first": 24.39719608158475,
+    "mean_pips_effect_over_all_signals": 0.009326145291125668
+   }
+  }
+ },
+ "h3_tp1_sl1": {
+  "available": true,
+  "m5_first": "2025-07-07 05:00:00+00:00",
+  "window_signals": 10464,
+  "per_side": {
+   "1": {
+    "n_signals": 10464,
+    "n_ties": 72,
+    "pct_ties": 0.6880733944954128,
+    "resolved_with_m5": 53,
+    "m5_says_tp_first": 26,
+    "m5_says_sl_first": 27,
+    "m5_unresolved": 19,
+    "no_m5_bars": 0,
+    "pct_tp_first_of_resolved": 49.056603773584904,
+    "mean_pips_gain_if_tp_first": 12.73635083733067,
+    "mean_pips_effect_over_all_signals": 0.03164613166767942
+   },
+   "-1": {
+    "n_signals": 10464,
+    "n_ties": 80,
+    "pct_ties": 0.764525993883792,
+    "resolved_with_m5": 61,
+    "m5_says_tp_first": 28,
+    "m5_says_sl_first": 33,
+    "m5_unresolved": 19,
+    "no_m5_bars": 0,
+    "pct_tp_first_of_resolved": 45.90163934426229,
+    "mean_pips_gain_if_tp_first": 12.203676015082795,
+    "mean_pips_effect_over_all_signals": 0.03265509637063439
+   }
+  }
+ }
+}

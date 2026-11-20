@@ -1,0 +1,60 @@
+{
+ "addendum": 2,
+ "addendum_sha256": "089167d7283fdf63d51201d43b2ddee9e6bb40c3c78ddc6b66fcd8db4dda96f7",
+ "created_utc": "2026-11-12T22:30:28.290333+00:00",
+ "decision": {
+  "command": "paper_forward amend-protocol --addendum 2",
+  "decided_by": "Titular de la cuenta (instruccion explicita en el chat del 2026-11-12)",
+  "note": "Cuenta Exness Zero Spread (demo, EURUSDz) declarada por el titular como su cuenta operativa definitiva: spread 0.00 pip y comision de 10 USD por lote ida y vuelta. Comando ejecutado por el asistente a peticion del titular."
+ },
+ "known_limits": [
+  "El PAPER no envía órdenes: ni la comisión ni el spread de la cuenta real se observan. La veracidad del atestado es responsabilidad de quien lo firma.",
+  "Una demo puede mostrar spread 0.00 de forma constante aunque la cuenta real lo amplíe en noticias o en el rollover: esa diferencia no es detectable aquí.",
+  "Esta adenda se escribe después de iniciar la recolección; su campo ledger_state_at_creation deja constancia de cuántas operaciones existían en ese momento."
+ ],
+ "ledger_state_at_creation": {
+  "closed_trades_x1": 0,
+  "closed_trades_x1_by_observed_class": {},
+  "first_partition": "2026-11-08",
+  "last_partition": "2026-11-09",
+  "m15_bars": 80,
+  "orders_observed": 0,
+  "partitions": 2,
+  "quotes": 18,
+  "sealed_partitions": 0
+ },
+ "prev_addendum_sha256": "0bdfaf0cdb3f5d242e60ee4b41fdfd8defd5ca0f04b1165dd3cf0487afb54e42",
+ "protocol": {
+  "account_type": "zero_spread_commission_only",
+  "avg_spread_pips_lt": 0.05,
+  "declared_total_tolerance_pips": 0.005,
+  "divergence_subtracts_commission_excess": true,
+  "gate_statistics_cost": "contrato pre-registrado (0.8 pip + 7 USD/lote = 1.5 pip): el coste atestado nunca mejora r_net ni ninguna puerta P1-P11",
+  "max_total_cost_pips": 1.5,
+  "requires_recorded_attestation": true,
+  "round_trip_commission_usd_per_lot_gt": 0.0,
+  "trade_entry_must_fall_in_attested_period": true,
+  "usd_per_pip_per_lot": 10.0
+ },
+ "purpose": "Decisión humana explícita para cuentas de spread cero con comisión conocida (commission-only). A diferencia de la adenda 1, NO se limita a endurecer: relaja las reglas listadas en relaxes_addendum_1 y añade las salvaguardas listadas en safeguards. No cambia candidatos, reglas, hiperparámetros, el coste del contrato ni los umbrales P1-P11.",
+ "registry_sha256": "7e1fe85da15f3085c0ea5267765b899c093df386899482d3b233247ae6e68a70",
+ "relaxes_addendum_1": [
+  "Clasificación: una entrada observada con spread < 0.05 pip (INFORMATIVE_ZERO_SPREAD en la adenda 1) cuenta como VALID_FORWARD para promoción SOLO si existe un atestado commission-only válido y registrado y la entrada cae en su periodo. El ledger no se reescribe: conserva la clase observada.",
+  "Observación de coste: los fills de spread ≈ 0 cubiertos por ese atestado no cuentan para la cuota del 50 % que anulaba la divergencia (NOT_PROMOTABLE_ZERO_SPREAD).",
+  "P12: para account_type = zero_spread_commission_only el límite por componente (spread ≤ 0.8 pip y comisión ≤ 7 USD/lote) se sustituye por coste total (spread + comisión/10) ≤ 1.5 pip, con spread medio < 0.05 pip y comisión > 0. Una comisión superior a 7 USD/lote es admisible si el total no supera el del contrato."
+ ],
+ "safeguards": [
+  "El atestado debe registrarse en COST_ATTESTATION_LOG.jsonl (cadena de hashes); si el archivo se edita sin registrarlo deja de valer (vuelve a regir la adenda 1).",
+  "Solo cubre entradas dentro del periodo atestado; fuera de él las observaciones de spread ≈ 0 vuelven a ser informativas hasta renovar el atestado.",
+  "La divergencia entre contrato y ejecución observada (P10) resta a ΔR el exceso de la comisión atestada sobre la asumida.",
+  "Si el atestado declara un coste total, debe coincidir con spread + comisión/10; un total superior a 1.5 pip se rechaza (el contrato sería optimista)."
+ ],
+ "schema": "paper-forward-protocol-addendum-v2",
+ "unchanged": [
+  "Registro congelado, candidatos, reglas, hiperparámetros, variables, calendario y código de decisión.",
+  "Coste del contrato (0.8 pip + 7 USD/lote = 1.5 pip; estrés ×1.5 y ×2): todas las puertas se calculan con él.",
+  "Umbrales de las puertas P1-P11 y todas las constantes de la adenda 1 (su deriva se sigue comprobando).",
+  "Tipos de cuenta 'real' y 'demo_with_real_costs' de la adenda 1 y su validación.",
+  "Nada se promueve de forma automática: VALIDATED exige decisión humana, un registro nuevo y revisar la multiplicidad."
+ ]
+}

@@ -1,0 +1,12 @@
+gate,variantes_que_la_superan,de
+G1_trades>=100,96,166
+G2_expectancy>0,32,166
+G3_lcb95>0,4,166
+G4_pf>=1.10,16,166
+G5_pos_folds>=3of4,17,166
+G6_no_fold>50%,1,166
+G7_x1.5>0,27,166
+G8_dd<=15%,39,166
+G9_psr>=.95&dsr>=.90,0,166
+G10_rc_spa,0,166
+G11_parity,166,166

@@ -1,0 +1,11 @@
+{
+ "created_utc": "2026-11-09T00:13:11.075100+00:00",
+ "grid_hash": "482eae2ccd8dd02f",
+ "version": "htf-prereg-v1",
+ "doc_sha256": "99cd764f8a8b8d8284b55bf68ab97a9db2db87938ad413fd39f40a9ed7fb34e5",
+ "module_sha256_at_lock": "de72cd2057b6708f0b1c52e167da8c4e8e82a5797570ac83bd132df3bab6fc2d",
+ "n_grid": 160,
+ "n_controls": 16,
+ "results_computed_before_lock": false,
+ "holdout": "sealed_not_read"
+}

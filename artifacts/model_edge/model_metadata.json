@@ -1,0 +1,22 @@
+{
+  "model_version": "edge_base_rate_v3",
+  "threshold": Infinity,
+  "timeframe": "H1",
+  "model_type": "DummyClassifier",
+  "activation": {
+    "state": "ABSTAIN",
+    "reason": "threshold=+inf: la validaci\u00f3n del \u00faltimo fold no encontr\u00f3 un umbral con expectativa neta positiva y l\u00edmite inferior de confianza > 0; el sistema se abstiene | criterios OOS agregados no cumplidos: oos_trades, expectancy_net_r, expectancy_lcb_r, profit_factor, positive_fold_fraction, leave_one_fold_out_min_expectancy_r, expectancy_r_cost_x1.5, psr_vs_0",
+    "frozen_at": "2026-03-03 10:00:00+00:00",
+    "session": null,
+    "deployed_variant": "base_rate",
+    "deployed_fold": 6,
+    "run_id": "20261108T021303Z",
+    "report": "reports/edge/20261108T021303Z/strategy_validation.json",
+    "pooled_oos": {
+      "n_trades": 61.0,
+      "expectancy_r": -0.017778054470368163,
+      "profit_factor": 0.9627818771121971,
+      "win_rate": 0.4426229508196721
+    }
+  }
+}

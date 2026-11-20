@@ -1,0 +1,98 @@
+{
+ "addendum_sha256": "0bdfaf0cdb3f5d242e60ee4b41fdfd8defd5ca0f04b1165dd3cf0487afb54e42",
+ "created_utc": "2026-11-09T04:08:58.112206+00:00",
+ "protocol": {
+  "bootstrap": {
+   "mean_block_trades": 10.0,
+   "seed": 7
+  },
+  "cost_observation": {
+   "assumed": {
+    "round_trip_commission_pips": 0.7,
+    "round_trip_commission_usd_per_lot": 7.0,
+    "spread_pips": 0.8
+   },
+   "commission": "no observable en PAPER (no se envían órdenes): el coste pre-registrado es una referencia, nunca un sustituto de la ejecución real",
+   "zero_spread_eps_pips": 0.05,
+   "zero_spread_max_share": 0.5
+  },
+  "divergence": {
+   "max_candle_mismatches": 0,
+   "min_coverage": 0.8,
+   "min_delta_r_lcb": -0.05,
+   "min_fill_rate": 0.9
+  },
+  "eta": {
+   "min_days_for_observed_pace": 30,
+   "min_trades_for_observed_pace": 10,
+   "research_window_days": 589
+  },
+  "evidence_classes": [
+   "VALID_FORWARD",
+   "INFORMATIVE_NO_OBSERVED_QUOTE",
+   "INFORMATIVE_ZERO_SPREAD",
+   "EXCLUDED_NOT_EXECUTABLE"
+  ],
+  "invalidating_events": [
+   "time_convention_suspect",
+   "bar_conflict",
+   "replay_mismatch_sealed",
+   "late_bars_rejected",
+   "CODE_DRIFT",
+   "LEDGER_CORRUPT",
+   "TIME_CONVENTION_SUSPECT",
+   "PROTOCOL_DRIFT",
+   "ADDENDUM_DRIFT"
+  ],
+  "min_session_trades": 20,
+  "min_trades": 100,
+  "notional_risk_usd": 100.0,
+  "promotion_gates": {
+   "P10_requires": "divergencia live evaluada y aceptada (protocolo del registro) + ledger íntegro + 0 discrepancias de re-cálculo",
+   "P11_max_invalidating_incidents": 0,
+   "P12_cost_attestation": {
+    "max_avg_spread_pips": 0.8,
+    "max_round_trip_commission_usd_per_lot": 7.0,
+    "note": "atestado humano con costes reales (cuenta real o demo con costes reales); el PAPER sin órdenes no puede observar la comisión"
+   },
+   "P1_min_valid_trades": 100,
+   "P2_mean_r_gt": 0.0,
+   "P3_lcb95_gt": 0.0,
+   "P4_min_profit_factor": 1.1,
+   "P5_max_best_block_share": 0.5,
+   "P5_min_positive_blocks": 3,
+   "P6_leave_best_session_out_mean_r_gt": 0.0,
+   "P7_x1_5_mean_r_gt": 0.0,
+   "P7_x1_5_min_trades": 100,
+   "P8_max_drawdown_abs": 0.15,
+   "P9_lcb99_gt": 0.0,
+   "P9_min_dsr": 0.9,
+   "P9_min_psr": 0.95,
+   "P9_n_trials": 5
+  },
+  "report_min_n": 30,
+  "sessions_utc_hours": {
+   "ASIA": [
+    0,
+    7
+   ],
+   "LATE": [
+    21,
+    24
+   ],
+   "LONDON": [
+    7,
+    13
+   ],
+   "NEWYORK": [
+    13,
+    21
+   ]
+  },
+  "state_transition": "nunca automática: VALIDATED exige decisión humana explícita, un registro nuevo y revisar la multiplicidad (5 candidatos)",
+  "time_blocks": 4
+ },
+ "purpose": "Fijar antes de recibir datos forward el tratamiento del spread cero de las demos, la comisión no observable, las puertas de promoción P1-P12 y los umbrales de presentación. Solo endurece: no cambia candidatos, reglas, hiperparámetros, costes, variables ni umbrales del registro.",
+ "registry_sha256": "7e1fe85da15f3085c0ea5267765b899c093df386899482d3b233247ae6e68a70",
+ "schema": "paper-forward-protocol-addendum-v1"
+}

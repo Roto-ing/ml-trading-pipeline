@@ -1,0 +1,31 @@
+! ===== SW1 - Cisco 2960 =====
+enable
+configure terminal
+hostname SW1
+no ip domain-lookup
+enable secret CambiarEstaClave!
+!
+vlan 10
+ name INGESTA
+!
+interface range FastEthernet0/1 - 24
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+!
+interface GigabitEthernet0/1
+ description Uplink a R1 G0/0
+ switchport mode access
+ switchport access vlan 10
+!
+interface Vlan10
+ ip address 172.16.0.221 255.255.255.224
+ no shutdown
+!
+ip default-gateway 172.16.0.193
+!
+line vty 0 4
+ password CambiarEstaClave!
+ login
+end
+write memory

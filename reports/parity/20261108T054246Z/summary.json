@@ -1,0 +1,46 @@
+{
+ "run_id": "20261108T054246Z",
+ "seed": 11,
+ "quick": false,
+ "n_samples": 3000,
+ "n_long": 1500,
+ "n_short": 1500,
+ "n_ties_sl_tp_same_bar": 139,
+ "reason_counts": {
+  "SL": 1293,
+  "TP": 971,
+  "TIME": 736
+ },
+ "session_counts": {
+  "solape_ny": 798,
+  "tarde": 791,
+  "asia": 720,
+  "londres": 691
+ },
+ "spread_counts": {
+  "0.3": 752,
+  "0.8": 752,
+  "1.5": 752,
+  "3.0": 744
+ },
+ "total_field_comparisons": 153000,
+ "total_mismatches": 0,
+ "missing_trades": {
+  "backtest": 0,
+  "paper": 0
+ },
+ "engine_vs_backtester_all_passed": true,
+ "holdout_rows_read": 0,
+ "dev_bars": 79973,
+ "runtime_seconds": 87.3,
+ "gap_profile": {
+  "tolerance_pips": 1.5,
+  "bars": 79972,
+  "gap_bars": 200,
+  "gap_pct": 0.25008753063572253,
+  "max_gap_pips": 115.89999999999989,
+  "p99_gap_pips": 0.700000000000145,
+  "gap_bars_at_21_22_utc_pct": 84.5
+ },
+ "parity_passed": true
+}

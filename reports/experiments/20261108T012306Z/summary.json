@@ -1,0 +1,437 @@
+{
+  "chosen": "M15_h8_tp1_sl1_base",
+  "chosen_config_hash": "938ffe9d6af789f4",
+  "data": {
+    "hashes": {
+      "dxy_m15_mt5.csv": "5d872db5035370b5141a7cafc3ba3617caa6d09d7120216e35b1a6ebb9c6dca0",
+      "eurusd_m15_mt5.csv": "c806009ff7948d907c76da801449a1dc625d5429e0e79244c2a2d24525e4ffcb",
+      "gbpusd_m15_mt5.csv": "9cb1e643497e44baca4f550e0ec6e890714c17143b2af745d1a43a369c3948f5",
+      "usdjpy_m15_mt5.csv": "b915c62f45434f8f0a0b026ea50df7b58d4134cda194dbd990ad19e6f1933a68"
+    },
+    "manifest_verified": true
+  },
+  "decision": {
+    "dev_state": "RESEARCH_ONLY",
+    "holdout_failures": [
+      "holdout_expectancy_net<=0",
+      "holdout_expectancy_lcb<=0",
+      "holdout_profit_factor<=1",
+      "holdout_expectancy_cost_x1.5<=0"
+    ],
+    "holdout_passed": false,
+    "reason": "evidencia OOS insuficiente: oos_trades=26.0 (exigido >= 100); expectancy_net_r=-0.2695 (exigido > 0); expectancy_lcb_r=-0.568 (exigido > 0 (IC 90%, límite inferior)); profit_factor=0.5568 (exigido >= 1.15); folds_with_trades=1.0 (exigido >= 3); positive_fold_fraction=0.0 (exigido >= 60% de los folds con trades); leave_one_fold_out_min_expectancy_r=None (exigido > 0 (no depende de un solo fold)); expectancy_r_cost_x1.5=-0.4431 (exigido > 0 con costes ×1.5); psr_vs_0=0.0893 (exigido >= 0.9) | holdout (solo informativo): holdout_expectancy_net<=0; holdout_expectancy_lcb<=0; holdout_profit_factor<=1; holdout_expectancy_cost_x1.5<=0",
+    "state": "RESEARCH_ONLY"
+  },
+  "dev_activation": {
+    "ci": {
+      "expectancy_cash": [
+        -55.43533374843919,
+        4.062371342675842
+      ],
+      "expectancy_r": [
+        -0.56798778514822,
+        0.04241881282976958
+      ],
+      "profit_factor": [
+        0.2821686136639565,
+        1.0946315610229085
+      ],
+      "return": [
+        -0.1441318677459419,
+        0.01056216549095719
+      ],
+      "win_rate": [
+        0.2692307692307692,
+        0.5769230769230769
+      ]
+    },
+    "ci_level": 0.9,
+    "cost_sensitivity": {
+      "x1": {
+        "expectancy_cash": -26.496780691691626,
+        "expectancy_r": -0.2695434910038687,
+        "n_trades": 26.0,
+        "net_pnl": -688.9162979839823,
+        "profit_factor": 0.5567781938517333,
+        "win_rate": 0.4230769230769231
+      },
+      "x1.5": {
+        "expectancy_cash": -42.34607930343608,
+        "expectancy_r": -0.44309860217865865,
+        "n_trades": 26.0,
+        "net_pnl": -1100.998061889338,
+        "profit_factor": 0.3804801029565538,
+        "win_rate": 0.38461538461538464
+      },
+      "x2": {
+        "expectancy_cash": -50.88116368710284,
+        "expectancy_r": -0.5397306364307795,
+        "n_trades": 26.0,
+        "net_pnl": -1322.910255864674,
+        "profit_factor": 0.305212393096034,
+        "win_rate": 0.38461538461538464
+      }
+    },
+    "criteria": [
+      {
+        "criterion": "oos_trades",
+        "passed": false,
+        "rule": ">= 100",
+        "value": 26.0
+      },
+      {
+        "criterion": "expectancy_net_r",
+        "passed": false,
+        "rule": "> 0",
+        "value": -0.2695434910038687
+      },
+      {
+        "criterion": "expectancy_lcb_r",
+        "passed": false,
+        "rule": "> 0 (IC 90%, límite inferior)",
+        "value": -0.56798778514822
+      },
+      {
+        "criterion": "profit_factor",
+        "passed": false,
+        "rule": ">= 1.15",
+        "value": 0.5567781938517333
+      },
+      {
+        "criterion": "max_drawdown",
+        "passed": true,
+        "rule": ">= -15%",
+        "value": -0.07073257881959305
+      },
+      {
+        "criterion": "folds_with_trades",
+        "passed": false,
+        "rule": ">= 3",
+        "value": 1.0
+      },
+      {
+        "criterion": "positive_fold_fraction",
+        "passed": false,
+        "rule": ">= 60% de los folds con trades",
+        "value": 0.0
+      },
+      {
+        "criterion": "leave_one_fold_out_min_expectancy_r",
+        "passed": false,
+        "rule": "> 0 (no depende de un solo fold)",
+        "value": null
+      },
+      {
+        "criterion": "expectancy_r_cost_x1.5",
+        "passed": false,
+        "rule": "> 0 con costes ×1.5",
+        "value": -0.44309860217865865
+      },
+      {
+        "criterion": "psr_vs_0",
+        "passed": false,
+        "rule": ">= 0.9",
+        "value": 0.08927672118181484
+      }
+    ],
+    "dsr": 0.007405220161350871,
+    "max_drawdown": -0.07073257881959305,
+    "n_folds": 4,
+    "n_trials": 656,
+    "per_fold": {
+      "1": {
+        "avg_bars_held": 0.0,
+        "avg_loss": 0.0,
+        "avg_win": 0.0,
+        "breakeven_win_rate": null,
+        "commission": 0.0,
+        "expectancy_cash": 0.0,
+        "expectancy_r": 0.0,
+        "gross_pnl": 0.0,
+        "max_drawdown": 0.0,
+        "n_trades": 0.0,
+        "net_pnl": 0.0,
+        "payoff_ratio": null,
+        "profit_factor": 0.0,
+        "return": 0.0,
+        "total_cost": 0.0,
+        "win_rate": 0.0
+      },
+      "2": {
+        "avg_bars_held": 0.0,
+        "avg_loss": 0.0,
+        "avg_win": 0.0,
+        "breakeven_win_rate": null,
+        "commission": 0.0,
+        "expectancy_cash": 0.0,
+        "expectancy_r": 0.0,
+        "gross_pnl": 0.0,
+        "max_drawdown": 0.0,
+        "n_trades": 0.0,
+        "net_pnl": 0.0,
+        "payoff_ratio": null,
+        "profit_factor": 0.0,
+        "return": 0.0,
+        "total_cost": 0.0,
+        "win_rate": 0.0
+      },
+      "3": {
+        "avg_bars_held": 0.0,
+        "avg_loss": 0.0,
+        "avg_win": 0.0,
+        "breakeven_win_rate": null,
+        "commission": 0.0,
+        "expectancy_cash": 0.0,
+        "expectancy_r": 0.0,
+        "gross_pnl": 0.0,
+        "max_drawdown": 0.0,
+        "n_trades": 0.0,
+        "net_pnl": 0.0,
+        "payoff_ratio": null,
+        "profit_factor": 0.0,
+        "return": 0.0,
+        "total_cost": 0.0,
+        "win_rate": 0.0
+      },
+      "4": {
+        "avg_bars_held": 2.1538461538461537,
+        "avg_loss": 103.62250359037698,
+        "avg_win": 78.67465962469751,
+        "breakeven_win_rate": 0.5684263087962755,
+        "commission": 302.9564123202451,
+        "expectancy_cash": -26.496780691691626,
+        "expectancy_r": -0.2695434910038687,
+        "gross_pnl": -39.7239858691712,
+        "max_drawdown": -0.07073257881959272,
+        "n_trades": 26.0,
+        "net_pnl": -688.9162979839823,
+        "payoff_ratio": 0.759242991616,
+        "profit_factor": 0.5567781938517333,
+        "return": -0.06889162979839823,
+        "total_cost": 649.1923121148111,
+        "win_rate": 0.4230769230769231
+      }
+    },
+    "pooled": {
+      "avg_bars_held": 2.1538461538461537,
+      "avg_loss": 103.62250359037698,
+      "avg_win": 78.67465962469751,
+      "breakeven_win_rate": 0.5684263087962755,
+      "commission": 302.9564123202451,
+      "expectancy_cash": -26.496780691691626,
+      "expectancy_r": -0.2695434910038687,
+      "gross_pnl": -39.7239858691712,
+      "max_drawdown": -0.07073257881959272,
+      "n_trades": 26.0,
+      "net_pnl": -688.9162979839823,
+      "payoff_ratio": 0.759242991616,
+      "profit_factor": 0.5567781938517333,
+      "return": -0.06889162979839823,
+      "total_cost": 649.1923121148111,
+      "win_rate": 0.4230769230769231
+    },
+    "positive_folds": [],
+    "psr_vs_0": 0.08927672118181484,
+    "reason": "evidencia OOS insuficiente: oos_trades=26.0 (exigido >= 100); expectancy_net_r=-0.2695 (exigido > 0); expectancy_lcb_r=-0.568 (exigido > 0 (IC 90%, límite inferior)); profit_factor=0.5568 (exigido >= 1.15); folds_with_trades=1.0 (exigido >= 3); positive_fold_fraction=0.0 (exigido >= 60% de los folds con trades); leave_one_fold_out_min_expectancy_r=None (exigido > 0 (no depende de un solo fold)); expectancy_r_cost_x1.5=-0.4431 (exigido > 0 con costes ×1.5); psr_vs_0=0.0893 (exigido >= 0.9)",
+    "state": "RESEARCH_ONLY",
+    "threshold": 0.477387
+  },
+  "dev_fraction": 0.8,
+  "holdout": {
+    "brier": 0.24712820938879515,
+    "brier_reference_train_rate": 0.24544508086207273,
+    "brier_skill": -0.006857454713742106,
+    "deployed": {
+      "fold": 4,
+      "reproduced_exactly": true,
+      "session": {
+        "enabled": true,
+        "end_hour_utc": 16,
+        "start_hour_utc": 12
+      },
+      "threshold": 0.477387,
+      "variant": "baseline"
+    },
+    "events": 2215,
+    "no_trade": {
+      "expectancy_r": 0.0,
+      "n_trades": 0,
+      "net_pnl": 0.0
+    },
+    "period": {
+      "end": "2026-11-06 15:45:00+00:00",
+      "start": "2026-01-20 14:00:00+00:00"
+    },
+    "pr_auc": 0.4358996297430102,
+    "prevalence": 0.4325056433408578,
+    "primary_no_ml": {
+      "avg_bars_held": 2.646892655367232,
+      "avg_loss": 70.85096517296002,
+      "avg_win": 50.623694879050234,
+      "breakeven_win_rate": 0.5832571594983239,
+      "ci": {
+        "expectancy_cash": [
+          -24.62810447015004,
+          -13.596929187001246
+        ],
+        "expectancy_r": [
+          -0.3958425565655851,
+          -0.2318598740119025
+        ],
+        "profit_factor": [
+          0.43984635001531264,
+          0.635029334109079
+        ],
+        "return": [
+          -0.8718348982433114,
+          -0.4813312932198441
+        ],
+        "win_rate": [
+          0.384180790960452,
+          0.4661016949152542
+        ]
+      },
+      "commission": 2413.8494862990256,
+      "expectancy_cash": -19.03550283439067,
+      "expectancy_lcb_r": -0.3958425565655851,
+      "expectancy_r": -0.31129407962753086,
+      "gross_pnl": -1566.0333898763865,
+      "max_drawdown": -0.6970176969550465,
+      "n_trades": 354.0,
+      "net_pnl": -6738.568003374297,
+      "payoff_ratio": 0.7145096013225598,
+      "profit_factor": 0.5314825113286037,
+      "return": -0.6738568003374298,
+      "total_cost": 5172.534613497911,
+      "win_rate": 0.4265536723163842
+    },
+    "shadow_rejected_candidate": {
+      "diagnostic_only": true,
+      "holdout": {
+        "avg_bars_held": 2.3714285714285714,
+        "avg_loss": 111.12043117581865,
+        "avg_win": 75.03123426590176,
+        "breakeven_win_rate": 0.596934928904022,
+        "ci": {
+          "expectancy_cash": [
+            -52.66712671888603,
+            0.19528798511550416
+          ],
+          "expectancy_r": [
+            -0.5478705331822274,
+            0.012659440289083184
+          ],
+          "profit_factor": [
+            0.30966629376495924,
+            1.004378169552524
+          ],
+          "return": [
+            -0.18433494351610108,
+            0.0006835079479042645
+          ],
+          "win_rate": [
+            0.3142857142857143,
+            0.6
+          ]
+        },
+        "commission": 381.8579686878022,
+        "expectancy_cash": -26.022526973889313,
+        "expectancy_lcb_r": -0.5478705331822274,
+        "expectancy_r": -0.2676427463917993,
+        "gross_pnl": -92.52136832654969,
+        "max_drawdown": -0.09851387474711115,
+        "n_trades": 35.0,
+        "net_pnl": -910.788444086126,
+        "payoff_ratio": 0.6752244701713288,
+        "profit_factor": 0.5686100801442769,
+        "return": -0.0910788444086126,
+        "total_cost": 818.2670757595763,
+        "win_rate": 0.45714285714285713
+      },
+      "validation": {
+        "discard_reasons": "",
+        "expectancy_lcb_r": 0.10850834253510706,
+        "expectancy_r": 0.26947111409149016,
+        "fold": 4,
+        "n_trades": 42,
+        "profit_factor": 1.8453063378679155,
+        "session_end": 16,
+        "session_start": 12,
+        "threshold": 0.477387,
+        "variant": "baseline"
+      }
+    },
+    "strategy": {
+      "avg_bars_held": 2.3714285714285714,
+      "avg_loss": 111.12043117581865,
+      "avg_win": 75.03123426590176,
+      "breakeven_win_rate": 0.596934928904022,
+      "ci": {
+        "expectancy_cash": [
+          -52.66712671888603,
+          0.19528798511550416
+        ],
+        "expectancy_r": [
+          -0.5478705331822274,
+          0.012659440289083184
+        ],
+        "profit_factor": [
+          0.30966629376495924,
+          1.004378169552524
+        ],
+        "return": [
+          -0.18433494351610108,
+          0.0006835079479042645
+        ],
+        "win_rate": [
+          0.3142857142857143,
+          0.6
+        ]
+      },
+      "commission": 381.8579686878022,
+      "expectancy_cash": -26.022526973889313,
+      "expectancy_lcb_r": -0.5478705331822274,
+      "expectancy_r": -0.2676427463917993,
+      "gross_pnl": -92.52136832654969,
+      "max_drawdown": -0.09851387474711115,
+      "n_trades": 35.0,
+      "net_pnl": -910.788444086126,
+      "payoff_ratio": 0.6752244701713288,
+      "profit_factor": 0.5686100801442769,
+      "return": -0.0910788444086126,
+      "total_cost": 818.2670757595763,
+      "win_rate": 0.45714285714285713
+    },
+    "strategy_cost_x": {
+      "avg_bars_held": 2.2,
+      "avg_loss": 116.81054521485946,
+      "avg_win": 64.3352790848986,
+      "breakeven_win_rate": 0.6448426049366873,
+      "commission": 559.9050303419377,
+      "expectancy_cash": -39.17662051496315,
+      "expectancy_lcb_r": -0.6943126994633972,
+      "expectancy_r": -0.41574983387322967,
+      "gross_pnl": -171.3852244338434,
+      "max_drawdown": -0.1434232338709256,
+      "multiplier": 1.5,
+      "n_trades": 35.0,
+      "net_pnl": -1371.1817180237101,
+      "payoff_ratio": 0.5507660200246588,
+      "profit_factor": 0.4130745150184941,
+      "return": -0.13711817180237101,
+      "total_cost": 1199.7964935898667,
+      "win_rate": 0.42857142857142855
+    }
+  },
+  "hypotheses": {
+    "H0_null": "No existe edge neto con esta formulación; el sistema debe abstenerse (resultado válido).",
+    "H1_horizon": "Con horizontes de 3-12 velas M15 hay más tiempo para que el TP se alcance antes del cierre por tiempo; se espera mejor payoff bruto, pero también más exposición a ruido. Se mide neto de costes.",
+    "H2_reward_risk": "Un TP:SL de 1:1 sube la tasa de acierto, 2:1 la baja; el coste fijo (≈0.12 R) pesa menos con stops anchos. Solo se admiten relaciones económicamente plausibles (1:1, 1.5:1, 2:1).",
+    "H3_cross_asset": "El contexto USD (DXY, GBP/USD, USD/JPY, ya cerrados) aporta información causal que mejora la discriminación del meta-modelo frente a usar solo EUR/USD. Se acepta únicamente si mejora validation y supera baselines."
+  },
+  "n_candidates_tested_total": 15744,
+  "n_experiments": 24,
+  "protocol": "Registro reproducible de experimentos con holdout final sellado.\n\nProtocolo (fijado antes de ver resultados; ver ``HYPOTHESES``):\n\n1. El histórico se divide por tiempo en **desarrollo** (primer 80 % de las velas) y **holdout final** (último 20 %).\n   Entre ambos se aplica un embargo de ``max_holding_bars`` velas. El holdout no se toca durante el tuning.\n2. Cada experimento = (horizonte, TP/SL, ¿features cross-asset?). Se ejecuta un walk-forward expansivo **solo dentro\n   del desarrollo**; en cada fold, modelo, calibrador, umbral y sesión se eligen únicamente con ``validation``.\n3. La selección entre experimentos usa **solo evidencia de validation** (folds con umbral aceptado y mejor límite\n   inferior bootstrap observado). Las métricas de los tramos *test* del desarrollo se registran como\n   informativas y no intervienen en la elección.\n4. El experimento elegido se evalúa **una sola vez** en el holdout con umbral y sesión congelados. ``VALIDATED``\n   exige (a) los criterios OOS agregados del desarrollo y (b) confirmación en el holdout (expectativa neta > 0,\n   límite inferior > 0, PF > 1, expectativa > 0 con costes ×1.5).\n5. Todo (hash de configuración, hashes de datos, periodos, métricas, decisión) queda en el registro.\n",
+  "run_id": "20261108T012306Z",
+  "runtime_seconds": 962.6
+}

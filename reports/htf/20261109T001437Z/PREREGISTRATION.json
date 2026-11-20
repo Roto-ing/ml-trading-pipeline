@@ -1,0 +1,397 @@
+{
+ "asian": {
+  "H1": {
+   "asia_hours": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "break_hours": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  "H4": {
+   "asia_hours": [
+    0,
+    4
+   ],
+   "break_hours": [
+    8,
+    12
+   ]
+  }
+ },
+ "atr_period": 14,
+ "barriers": [
+  {
+   "horizon": 16,
+   "key": "h16_tp1.5_sl1",
+   "sl_atr": 1.0,
+   "tp_atr": 1.5
+  },
+  {
+   "horizon": 16,
+   "key": "h16_tp99_sl2",
+   "sl_atr": 2.0,
+   "tp_atr": 99.0
+  },
+  {
+   "horizon": 32,
+   "key": "h32_tp2_sl1",
+   "sl_atr": 1.0,
+   "tp_atr": 2.0
+  },
+  {
+   "horizon": 32,
+   "key": "h32_tp99_sl2",
+   "sl_atr": 2.0,
+   "tp_atr": 99.0
+  }
+ ],
+ "bias": {
+  "min_n": 100,
+  "min_t": 2.0,
+  "n_eff": "n / horizonte"
+ },
+ "control": {
+  "n": 16,
+  "p": 0.05,
+  "rule": "RANDOM_p5",
+  "seed": 5
+ },
+ "control_ids": [
+  "H1|RANDOM_p5|h16_tp1.5_sl1|F0.9",
+  "H1|RANDOM_p5|h16_tp1.5_sl1|F1.1",
+  "H1|RANDOM_p5|h16_tp99_sl2|F0.9",
+  "H1|RANDOM_p5|h16_tp99_sl2|F1.1",
+  "H1|RANDOM_p5|h32_tp2_sl1|F0.9",
+  "H1|RANDOM_p5|h32_tp2_sl1|F1.1",
+  "H1|RANDOM_p5|h32_tp99_sl2|F0.9",
+  "H1|RANDOM_p5|h32_tp99_sl2|F1.1",
+  "H4|RANDOM_p5|h16_tp1.5_sl1|F0.9",
+  "H4|RANDOM_p5|h16_tp1.5_sl1|F1.1",
+  "H4|RANDOM_p5|h16_tp99_sl2|F0.9",
+  "H4|RANDOM_p5|h16_tp99_sl2|F1.1",
+  "H4|RANDOM_p5|h32_tp2_sl1|F0.9",
+  "H4|RANDOM_p5|h32_tp2_sl1|F1.1",
+  "H4|RANDOM_p5|h32_tp99_sl2|F0.9",
+  "H4|RANDOM_p5|h32_tp99_sl2|F1.1"
+ ],
+ "costs": {
+  "round_trip_commission_usd_per_lot": 7.0,
+  "slippage_pips": 0.0,
+  "spread_pips": 0.8,
+  "stress": [
+   1.0,
+   1.5,
+   2.0
+  ]
+ },
+ "counts": {
+  "barriers": 4,
+  "control_variants": 16,
+  "grid_variants": 160,
+  "h2_threshold_evaluations": 20,
+  "h2_variants": 4,
+  "macro_tests": 4,
+  "per_timeframe": 80,
+  "primary_tests_total": 168,
+  "rules": 10,
+  "vol_gates": 2
+ },
+ "grid_ids": [
+  "H1|MOM16_mom|h16_tp1.5_sl1|F0.9",
+  "H1|MOM16_mom|h16_tp1.5_sl1|F1.1",
+  "H1|MOM16_mom|h16_tp99_sl2|F0.9",
+  "H1|MOM16_mom|h16_tp99_sl2|F1.1",
+  "H1|MOM16_mom|h32_tp2_sl1|F0.9",
+  "H1|MOM16_mom|h32_tp2_sl1|F1.1",
+  "H1|MOM16_mom|h32_tp99_sl2|F0.9",
+  "H1|MOM16_mom|h32_tp99_sl2|F1.1",
+  "H1|MOM16_rev|h16_tp1.5_sl1|F0.9",
+  "H1|MOM16_rev|h16_tp1.5_sl1|F1.1",
+  "H1|MOM16_rev|h16_tp99_sl2|F0.9",
+  "H1|MOM16_rev|h16_tp99_sl2|F1.1",
+  "H1|MOM16_rev|h32_tp2_sl1|F0.9",
+  "H1|MOM16_rev|h32_tp2_sl1|F1.1",
+  "H1|MOM16_rev|h32_tp99_sl2|F0.9",
+  "H1|MOM16_rev|h32_tp99_sl2|F1.1",
+  "H1|MOM32_mom|h16_tp1.5_sl1|F0.9",
+  "H1|MOM32_mom|h16_tp1.5_sl1|F1.1",
+  "H1|MOM32_mom|h16_tp99_sl2|F0.9",
+  "H1|MOM32_mom|h16_tp99_sl2|F1.1",
+  "H1|MOM32_mom|h32_tp2_sl1|F0.9",
+  "H1|MOM32_mom|h32_tp2_sl1|F1.1",
+  "H1|MOM32_mom|h32_tp99_sl2|F0.9",
+  "H1|MOM32_mom|h32_tp99_sl2|F1.1",
+  "H1|MOM32_rev|h16_tp1.5_sl1|F0.9",
+  "H1|MOM32_rev|h16_tp1.5_sl1|F1.1",
+  "H1|MOM32_rev|h16_tp99_sl2|F0.9",
+  "H1|MOM32_rev|h16_tp99_sl2|F1.1",
+  "H1|MOM32_rev|h32_tp2_sl1|F0.9",
+  "H1|MOM32_rev|h32_tp2_sl1|F1.1",
+  "H1|MOM32_rev|h32_tp99_sl2|F0.9",
+  "H1|MOM32_rev|h32_tp99_sl2|F1.1",
+  "H1|RNGEXP1.5_fade|h16_tp1.5_sl1|F0.9",
+  "H1|RNGEXP1.5_fade|h16_tp1.5_sl1|F1.1",
+  "H1|RNGEXP1.5_fade|h16_tp99_sl2|F0.9",
+  "H1|RNGEXP1.5_fade|h16_tp99_sl2|F1.1",
+  "H1|RNGEXP1.5_fade|h32_tp2_sl1|F0.9",
+  "H1|RNGEXP1.5_fade|h32_tp2_sl1|F1.1",
+  "H1|RNGEXP1.5_fade|h32_tp99_sl2|F0.9",
+  "H1|RNGEXP1.5_fade|h32_tp99_sl2|F1.1",
+  "H1|RNGEXP2_fade|h16_tp1.5_sl1|F0.9",
+  "H1|RNGEXP2_fade|h16_tp1.5_sl1|F1.1",
+  "H1|RNGEXP2_fade|h16_tp99_sl2|F0.9",
+  "H1|RNGEXP2_fade|h16_tp99_sl2|F1.1",
+  "H1|RNGEXP2_fade|h32_tp2_sl1|F0.9",
+  "H1|RNGEXP2_fade|h32_tp2_sl1|F1.1",
+  "H1|RNGEXP2_fade|h32_tp99_sl2|F0.9",
+  "H1|RNGEXP2_fade|h32_tp99_sl2|F1.1",
+  "H1|ASIAN_cont|h16_tp1.5_sl1|F0.9",
+  "H1|ASIAN_cont|h16_tp1.5_sl1|F1.1",
+  "H1|ASIAN_cont|h16_tp99_sl2|F0.9",
+  "H1|ASIAN_cont|h16_tp99_sl2|F1.1",
+  "H1|ASIAN_cont|h32_tp2_sl1|F0.9",
+  "H1|ASIAN_cont|h32_tp2_sl1|F1.1",
+  "H1|ASIAN_cont|h32_tp99_sl2|F0.9",
+  "H1|ASIAN_cont|h32_tp99_sl2|F1.1",
+  "H1|ASIAN_fade|h16_tp1.5_sl1|F0.9",
+  "H1|ASIAN_fade|h16_tp1.5_sl1|F1.1",
+  "H1|ASIAN_fade|h16_tp99_sl2|F0.9",
+  "H1|ASIAN_fade|h16_tp99_sl2|F1.1",
+  "H1|ASIAN_fade|h32_tp2_sl1|F0.9",
+  "H1|ASIAN_fade|h32_tp2_sl1|F1.1",
+  "H1|ASIAN_fade|h32_tp99_sl2|F0.9",
+  "H1|ASIAN_fade|h32_tp99_sl2|F1.1",
+  "H1|BIAS_hour|h16_tp1.5_sl1|F0.9",
+  "H1|BIAS_hour|h16_tp1.5_sl1|F1.1",
+  "H1|BIAS_hour|h16_tp99_sl2|F0.9",
+  "H1|BIAS_hour|h16_tp99_sl2|F1.1",
+  "H1|BIAS_hour|h32_tp2_sl1|F0.9",
+  "H1|BIAS_hour|h32_tp2_sl1|F1.1",
+  "H1|BIAS_hour|h32_tp99_sl2|F0.9",
+  "H1|BIAS_hour|h32_tp99_sl2|F1.1",
+  "H1|BIAS_dow|h16_tp1.5_sl1|F0.9",
+  "H1|BIAS_dow|h16_tp1.5_sl1|F1.1",
+  "H1|BIAS_dow|h16_tp99_sl2|F0.9",
+  "H1|BIAS_dow|h16_tp99_sl2|F1.1",
+  "H1|BIAS_dow|h32_tp2_sl1|F0.9",
+  "H1|BIAS_dow|h32_tp2_sl1|F1.1",
+  "H1|BIAS_dow|h32_tp99_sl2|F0.9",
+  "H1|BIAS_dow|h32_tp99_sl2|F1.1",
+  "H4|MOM16_mom|h16_tp1.5_sl1|F0.9",
+  "H4|MOM16_mom|h16_tp1.5_sl1|F1.1",
+  "H4|MOM16_mom|h16_tp99_sl2|F0.9",
+  "H4|MOM16_mom|h16_tp99_sl2|F1.1",
+  "H4|MOM16_mom|h32_tp2_sl1|F0.9",
+  "H4|MOM16_mom|h32_tp2_sl1|F1.1",
+  "H4|MOM16_mom|h32_tp99_sl2|F0.9",
+  "H4|MOM16_mom|h32_tp99_sl2|F1.1",
+  "H4|MOM16_rev|h16_tp1.5_sl1|F0.9",
+  "H4|MOM16_rev|h16_tp1.5_sl1|F1.1",
+  "H4|MOM16_rev|h16_tp99_sl2|F0.9",
+  "H4|MOM16_rev|h16_tp99_sl2|F1.1",
+  "H4|MOM16_rev|h32_tp2_sl1|F0.9",
+  "H4|MOM16_rev|h32_tp2_sl1|F1.1",
+  "H4|MOM16_rev|h32_tp99_sl2|F0.9",
+  "H4|MOM16_rev|h32_tp99_sl2|F1.1",
+  "H4|MOM32_mom|h16_tp1.5_sl1|F0.9",
+  "H4|MOM32_mom|h16_tp1.5_sl1|F1.1",
+  "H4|MOM32_mom|h16_tp99_sl2|F0.9",
+  "H4|MOM32_mom|h16_tp99_sl2|F1.1",
+  "H4|MOM32_mom|h32_tp2_sl1|F0.9",
+  "H4|MOM32_mom|h32_tp2_sl1|F1.1",
+  "H4|MOM32_mom|h32_tp99_sl2|F0.9",
+  "H4|MOM32_mom|h32_tp99_sl2|F1.1",
+  "H4|MOM32_rev|h16_tp1.5_sl1|F0.9",
+  "H4|MOM32_rev|h16_tp1.5_sl1|F1.1",
+  "H4|MOM32_rev|h16_tp99_sl2|F0.9",
+  "H4|MOM32_rev|h16_tp99_sl2|F1.1",
+  "H4|MOM32_rev|h32_tp2_sl1|F0.9",
+  "H4|MOM32_rev|h32_tp2_sl1|F1.1",
+  "H4|MOM32_rev|h32_tp99_sl2|F0.9",
+  "H4|MOM32_rev|h32_tp99_sl2|F1.1",
+  "H4|RNGEXP1.5_fade|h16_tp1.5_sl1|F0.9",
+  "H4|RNGEXP1.5_fade|h16_tp1.5_sl1|F1.1",
+  "H4|RNGEXP1.5_fade|h16_tp99_sl2|F0.9",
+  "H4|RNGEXP1.5_fade|h16_tp99_sl2|F1.1",
+  "H4|RNGEXP1.5_fade|h32_tp2_sl1|F0.9",
+  "H4|RNGEXP1.5_fade|h32_tp2_sl1|F1.1",
+  "H4|RNGEXP1.5_fade|h32_tp99_sl2|F0.9",
+  "H4|RNGEXP1.5_fade|h32_tp99_sl2|F1.1",
+  "H4|RNGEXP2_fade|h16_tp1.5_sl1|F0.9",
+  "H4|RNGEXP2_fade|h16_tp1.5_sl1|F1.1",
+  "H4|RNGEXP2_fade|h16_tp99_sl2|F0.9",
+  "H4|RNGEXP2_fade|h16_tp99_sl2|F1.1",
+  "H4|RNGEXP2_fade|h32_tp2_sl1|F0.9",
+  "H4|RNGEXP2_fade|h32_tp2_sl1|F1.1",
+  "H4|RNGEXP2_fade|h32_tp99_sl2|F0.9",
+  "H4|RNGEXP2_fade|h32_tp99_sl2|F1.1",
+  "H4|ASIAN_cont|h16_tp1.5_sl1|F0.9",
+  "H4|ASIAN_cont|h16_tp1.5_sl1|F1.1",
+  "H4|ASIAN_cont|h16_tp99_sl2|F0.9",
+  "H4|ASIAN_cont|h16_tp99_sl2|F1.1",
+  "H4|ASIAN_cont|h32_tp2_sl1|F0.9",
+  "H4|ASIAN_cont|h32_tp2_sl1|F1.1",
+  "H4|ASIAN_cont|h32_tp99_sl2|F0.9",
+  "H4|ASIAN_cont|h32_tp99_sl2|F1.1",
+  "H4|ASIAN_fade|h16_tp1.5_sl1|F0.9",
+  "H4|ASIAN_fade|h16_tp1.5_sl1|F1.1",
+  "H4|ASIAN_fade|h16_tp99_sl2|F0.9",
+  "H4|ASIAN_fade|h16_tp99_sl2|F1.1",
+  "H4|ASIAN_fade|h32_tp2_sl1|F0.9",
+  "H4|ASIAN_fade|h32_tp2_sl1|F1.1",
+  "H4|ASIAN_fade|h32_tp99_sl2|F0.9",
+  "H4|ASIAN_fade|h32_tp99_sl2|F1.1",
+  "H4|BIAS_hour|h16_tp1.5_sl1|F0.9",
+  "H4|BIAS_hour|h16_tp1.5_sl1|F1.1",
+  "H4|BIAS_hour|h16_tp99_sl2|F0.9",
+  "H4|BIAS_hour|h16_tp99_sl2|F1.1",
+  "H4|BIAS_hour|h32_tp2_sl1|F0.9",
+  "H4|BIAS_hour|h32_tp2_sl1|F1.1",
+  "H4|BIAS_hour|h32_tp99_sl2|F0.9",
+  "H4|BIAS_hour|h32_tp99_sl2|F1.1",
+  "H4|BIAS_dow|h16_tp1.5_sl1|F0.9",
+  "H4|BIAS_dow|h16_tp1.5_sl1|F1.1",
+  "H4|BIAS_dow|h16_tp99_sl2|F0.9",
+  "H4|BIAS_dow|h16_tp99_sl2|F1.1",
+  "H4|BIAS_dow|h32_tp2_sl1|F0.9",
+  "H4|BIAS_dow|h32_tp2_sl1|F1.1",
+  "H4|BIAS_dow|h32_tp99_sl2|F0.9",
+  "H4|BIAS_dow|h32_tp99_sl2|F1.1"
+ ],
+ "h2": {
+  "barrier": "tiempo con stop de desastre 2 ATR",
+  "features": [
+   "ret_1",
+   "ret_4",
+   "ret_16",
+   "ret_32",
+   "dist_sma50",
+   "atr_volatility_ratio",
+   "tr_ratio"
+  ],
+  "horizons": [
+   16,
+   32
+  ],
+  "inner_train": 0.7,
+  "label": "1[Close_{t+h} > Open_{t+1}]",
+  "model": "StandardScaler + LogisticRegression(C=0.05)",
+  "n_variants": 4,
+  "thresholds": [
+   0.52,
+   0.54,
+   0.56,
+   0.58,
+   0.6
+  ],
+  "validation_rule": {
+   "ci_level": 0.8,
+   "max_dd": 0.2,
+   "min_pf": 1.1,
+   "min_trades": 30
+  }
+ },
+ "h3": {
+  "design": "comparación pareada F1 vs F0 sobre las mismas reglas × barreras (sin variantes nuevas)"
+ },
+ "macro": {
+  "calendar": "data/external/macro/economic_calendar_first_release.csv (ruta scheduled_event_features; surprise_route_eligible = False)",
+  "controls": "mismas horas ET en miércoles sin evento a ±1 día (solo desarrollo)",
+  "events": [
+   "US_FOMC_DECISION"
+  ],
+  "hypotheses": {
+   "M1_compresion_previa": "rango M15 realizado en [-4h, 0) antes del comunicado < rango en controles (mediana del log-ratio < 0; Wilcoxon unilateral)",
+   "M2_expansion_en_el_anuncio": "rango en [0, +1h) > controles (mediana del log-ratio > 0). También es la PRUEBA DE SANIDAD de la hora UTC del calendario: con ventanas desplazadas ±2 h (placebo) no debe haber efecto",
+   "M3_continuacion_o_reversion": "decisión en release_time + 60 min (available_at ≤ decisión): lado = signo de (Close_{+60m} − Close_{0}); variantes cont y fade; M15 con el contrato único, barrera h16/SL2 ATR sin TP; exploratoria (n < 30)"
+  },
+  "min_events_for_inference": 30,
+  "n_tests": 4,
+  "not_used": {
+   "NFP/CPI": "calendario BLS no descargable (HTTP 403, no se elude)",
+   "US_GDP/US_PCE": "cobertura desde 2025 (< 20 eventos de desarrollo por tipo)",
+   "tasas FRED/BCE": "series lentas (slow_regime_only): no se usan para decisiones intradía alrededor de anuncios"
+  },
+  "windows_before_during_after_hours": {
+   "after": [
+    1,
+    5
+   ],
+   "before": [
+    -4,
+    0
+   ],
+   "during": [
+    0,
+    1
+   ]
+  }
+ },
+ "min_conf_trades": 100,
+ "mom_lags": [
+  16,
+  32
+ ],
+ "no_tp_value": 99.0,
+ "rng_k": [
+  1.5,
+  2.0
+ ],
+ "rule_definitions": {
+  "ASIAN_{cont,fade}": "rango asiático UTC del día (H1: barras 00–06; H4: barras 00 y 04; deben existir y ser completas); la primera barra de la ventana de ruptura (H1: 07–11; H4: 08 y 12) cuyo cierre supera el máximo (o rompe el mínimo) emite una señal por día: continuación (cont) o fallo de ruptura (fade)",
+  "BIAS_{hour,dow}": "tabla de sesgo estimada SOLO con descubrimiento: para cada hora UTC de apertura (hour) o día de la semana (dow), media de (Close_{t+h} − Open_{t+1}) / ATR_t, con h = horizonte de la barrera; se opera el signo de la media si n ≥ 100 y |t| ≥ 2 (t con n/h observaciones efectivas); la tabla se congela antes de la confirmación",
+  "MOM{16,32}_{mom,rev}": "ret_N = (Close_t − Close_{t−N}) / ATR_t; lado = sign(ret_N) (mom) o −sign(ret_N) (rev); sin umbral de intensidad; N ∈ {16, 32} barras",
+  "RANDOM_p5": "CONTROL: 5 % de las barras con lado aleatorio (semilla 5): si pasara los criterios, el canal (filtros, costes, calendario) tendría un defecto",
+  "RNGEXP{1.5,2}_fade": "TR_t / ATR_{t−1} ≥ k (k ∈ {1.5, 2.0}); lado = −sign(Close_t − Open_t) (reversión tras expansión de rango)"
+ },
+ "rules": [
+  "MOM16_mom",
+  "MOM16_rev",
+  "MOM32_mom",
+  "MOM32_rev",
+  "RNGEXP1.5_fade",
+  "RNGEXP2_fade",
+  "ASIAN_cont",
+  "ASIAN_fade",
+  "BIAS_hour",
+  "BIAS_dow"
+ ],
+ "selection": {
+  "min_select_trades": 30,
+  "rule": "por TF: el máximo de expectativa neta ×1 en descubrimiento entre variantes con ≥ min_select_trades; se congela y se mide una vez"
+ },
+ "tf_seconds": {
+  "H1": 3600,
+  "H4": 14400
+ },
+ "tf_sub_bars_m15": {
+  "H1": 4,
+  "H4": 16
+ },
+ "timeframes": [
+  "H1",
+  "H4"
+ ],
+ "version": "htf-prereg-v1",
+ "vol_gates_atr_ratio_min": [
+  0.9,
+  1.1
+ ],
+ "windows": {
+  "confirmation": "ventana OOS del desarrollo (4 folds de test de M15 en tiempo)",
+  "discovery": "barras con apertura < inicio OOS de M15 − purga",
+  "gap_bars": 34,
+  "holdout": "no se lee"
+ }
+}
