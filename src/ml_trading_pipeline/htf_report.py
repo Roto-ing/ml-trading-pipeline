@@ -1,3 +1,4 @@
+# Este archivo: escribe el documento de resultados de H1/H4 y macro.
 """Genera ``docs/RESULTADOS_H1_H4_MACRO.md`` a partir de la validación acumulada (``htf_multiplicity``). Cada cifra sale de los CSV/JSON de las corridas; el texto no cambia el veredicto."""
 
 from __future__ import annotations

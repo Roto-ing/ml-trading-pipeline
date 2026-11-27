@@ -1,3 +1,4 @@
+# Este archivo: walk-forward expansivo en paralelo, sin fuga de informacion.
 """Validación Walk-Forward expansiva, paralela y sin fuga de información.
 
 Protocolo por fold ``k`` (índices sobre eventos primarios ordenados en el tiempo)::

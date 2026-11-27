@@ -1,3 +1,4 @@
+# Este archivo: agrega variables de otros pares (GBPUSD, USDJPY, DXY) sin mirar el futuro.
 """Features cross-asset causales (otros pares, índice dólar) alineadas sin fuga temporal.
 
 Regla de disponibilidad: la vela de otro activo con apertura ``t`` está cerrada en ``t + timeframe``, el mismo

@@ -1,3 +1,4 @@
+# Este archivo: paper forward: registro congelado de candidatos y libro (ledger) sellado por fecha.
 """Paper forward (SIN órdenes reales): registro congelado de candidatos, ledger inmutable por fecha, ingestión de velas/quotes y evidencia forward.
 
 Qué es evidencia independiente: solo las velas M15 de fechas POSTERIORES al 2026-11-06 (apertura > ``FORWARD_AFTER`` = 2026-11-06 23:45 UTC; la última vela del historial exportado

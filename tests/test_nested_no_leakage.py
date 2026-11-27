@@ -1,3 +1,4 @@
+# Este archivo: pruebas de que la seleccion anidada no mira el futuro.
 """Selección anidada sin fuga: perturbar lo posterior al train de un fold no cambia lo que ese fold decide con su train."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# Este archivo: ayudas para las pruebas del paper forward (datos de ejemplo y reloj falso).
 """Utilidades compartidas por los tests del paper forward (fase 2): datos sintéticos, reloj simulado y un módulo MetaTrader5 falso de SOLO lectura.
 
 El módulo falso lanza ``AssertionError`` si alguien llama a una función de órdenes, posiciones o ``symbol_select``: así cualquier intento de escribir en el terminal rompe el test.

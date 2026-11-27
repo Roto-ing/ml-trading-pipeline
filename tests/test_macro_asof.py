@@ -1,3 +1,4 @@
+# Este archivo: pruebas de que los datos macro solo se unen hacia atras.
 """Los datos macro solo se unen hacia atrás: ninguna publicación futura llega a una vela anterior."""
 
 from __future__ import annotations

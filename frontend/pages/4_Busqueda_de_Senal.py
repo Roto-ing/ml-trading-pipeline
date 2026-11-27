@@ -1,3 +1,4 @@
+# Este archivo: pagina del dashboard con la busqueda de senal (los 930 experimentos).
 """Command Center · auditoría de señal y búsqueda pre-registrada de estrategia (target × modelo × barrera × variables).
 
 Lee ``reports/ALPHA_LATEST.json`` (``alpha_research``), ``reports/alpha/audit`` (``signal_audit``) y ``docs/REPORTE_HIPOTESIS.md``.

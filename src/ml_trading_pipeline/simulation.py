@@ -1,3 +1,4 @@
+# Este archivo: simula el resultado financiero barra por barra.
 """Simulación financiera sobre barras contiguas.
 
 Las probabilidades del meta-modelo solo existen en las barras con evento

@@ -1,3 +1,4 @@
+# Este archivo: marca la carpeta como paquete de Python.
 """Pipeline de investigación cuantitativa para EUR/USD."""
 
 from .config import PipelineConfig

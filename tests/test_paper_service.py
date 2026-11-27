@@ -1,3 +1,4 @@
+# Este archivo: pruebas del servicio paper con un MetaTrader 5 simulado.
 """Servicio PAPER contra un MT5 simulado de solo lectura: desconexión, datos tardíos, feed congelado, zona horaria, spread cero/anómalo, duplicados, reinicios, deriva y CLI."""
 
 from __future__ import annotations

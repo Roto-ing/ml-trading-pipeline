@@ -1,4 +1,5 @@
-﻿"""Contrato único de ejecución: etiquetas netas, TP/SL simultáneo, expiración y equivalencia backtest ↔ paper."""
+﻿# Este archivo: pruebas del contrato de ejecucion (entrada, SL, TP, costes).
+"""Contrato único de ejecución: etiquetas netas, TP/SL simultáneo, expiración y equivalencia backtest ↔ paper."""
 
 from __future__ import annotations
 

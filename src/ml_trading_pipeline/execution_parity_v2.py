@@ -1,3 +1,4 @@
+# Este archivo: segunda version de la auditoria de paridad, con mas casos.
 """Auditoría de paridad V2: secuencias reales, costes ×1/×1.5/×2, tamaño real de posición, órdenes pendientes y selección anidada.
 
 La V1 (``execution_parity_audit``) verificó operación por operación a coste ×1. Esta segunda auditoría añade lo que faltaba:

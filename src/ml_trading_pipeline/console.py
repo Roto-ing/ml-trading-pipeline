@@ -1,3 +1,4 @@
+# Este archivo: imprime en consola sin que falle por la codificacion de Windows.
 """Salida de consola a prueba de codificaciones.
 
 En Windows, cuando la salida no es una consola UTF-8 (cp1252 en una consola heredada, o al redirigir/canalizar la salida), ``print`` lanza ``UnicodeEncodeError`` con cualquier símbolo

@@ -1,3 +1,4 @@
+# Este archivo: genera escenarios de mercado con bootstrap por bloques.
 """Generación de escenarios de mercado por *stationary block bootstrap* estacional.
 
 Politis & Romano (1994): se remuestrean bloques de barras consecutivas de

@@ -1,3 +1,4 @@
+# Este archivo: genera el informe IEEE largo (el del Documento Tecnico) leyendo los numeros de la carpeta reports.
 """Paper IEEE v2 (inglés obligatorio + versión de apoyo en español) con datos reales, experimentos y benchmarks.
 
 Uso::
@@ -24,15 +25,14 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import paper_figures  # noqa: E402
+import team  # noqa: E402
 from paper_render import to_docx, to_latex  # noqa: E402
 
 from ml_trading_pipeline import network  # noqa: E402
 
 OUT = ROOT / "docs" / "ieee"
 FIG = OUT / "figures"
-AUTHORS = [("Diego Alejandro Soler Soler",
-            r"Ingeniería de Datos e Inteligencia Artificial\\Universidad Santo Tomás, Colombia\\"
-            r"Proyecto Integrador – IV semestre, 2026-2")]
+AUTHORS = team.AUTHORS  # los 6 integrantes (scripts/team.py)
 
 REF = {  # clave → texto IEEE; el índice se asigna en orden de primera cita
     "bis": "Bank for International Settlements, “Triennial Central Bank Survey of foreign exchange and OTC derivatives markets in 2025,” "
@@ -105,10 +105,16 @@ def load():
     alpha = {"S": jload(alpha_dir / "summary.json"), "reg": pd.read_csv(alpha_dir / "registry.csv"),
              "gates": pd.read_csv(alpha_dir / "gate_criteria.csv"), "audit": jload(rep / "alpha" / "audit" / "audit_summary.json"),
              "verdicts": pd.read_csv(rep / "alpha" / "audit" / "family_verdicts.csv"), "dir": alpha_dir}
+    # etapas 4-7: paridad de ejecucion, validacion PAPER, H1/H4 + macro y paper forward (todo sale de reports/)
+    later = {"parity": jload(rep / "parity_v2" / jload(rep / "PARITY_V2_LATEST.json")["run_id"] / "summary.json"),
+             "paper": jload(rep / "paper_validation" / jload(rep / "PAPER_VALIDATION_LATEST.json")["run_id"] / "decision.json"),
+             "htf": jload(rep / "htf_validation" / jload(rep / "HTF_VALIDATION_LATEST.json")["run_id"] / "summary.json"),
+             "macro": jload(rep / "macro_events" / jload(rep / "MACRO_EVENTS_LATEST.json")["run_id"] / "summary.json"),
+             "fwd": jload(rep / "paper_forward" / "STATUS_LATEST.json")}
     return {"S": jload(exp_dir / "summary.json"), "reg": pd.read_csv(exp_dir / "registry.csv"),
             "B": jload(bench_dir / "summary.json"), "sc": pd.read_csv(bench_dir / "scaling.csv"), "M": manifest,
             "raw": pd.read_csv(bench_dir / "benchmark_raw.csv"),
-            "exp_dir": exp_dir, "bench_dir": bench_dir, "A": alpha}
+            "exp_dir": exp_dir, "bench_dir": bench_dir, "A": alpha, "L": later}
 
 
 def scaling_rows(sc: pd.DataFrame, panel_rows: int) -> tuple[list, dict]:
@@ -243,6 +249,25 @@ def content(D: dict, lang: str) -> list:
     drag = pd.read_csv(ROOT / "data" / "processed" / "bi" / "fact_alpha_cost_drag.csv").groupby("sl_atr")["random_entry_mean_r"].mean()
     drag1, drag2 = float(drag.loc[1.0]), float(drag.loc[2.0])
 
+    # --- etapas 4-7: paridad de ejecucion, validacion PAPER, H1/H4 + macro y paper forward (reports/) ------------------------
+    Lt = D["L"]
+    lp, lv, lh, lm, lf = Lt["parity"], Lt["paper"], Lt["htf"], Lt["macro"], Lt["fwd"]
+    m2 = next(e for e in lm["m1_m2"] if str(e["test"]).startswith("M2"))
+    par_fields = int(lp["trade_level"]["field_comparisons"]) + int(lp["sequence"]["field_comparisons"])
+    par_mism = int(lp["trade_level"]["mismatches"]) + int(lp["sequence"]["mismatches"])
+    rch = lh["reality_check_cumulative"]
+    fwd_valid = sum(int(cd.get("n_valid", 0) or 0) for cd in lf["candidates"])
+    m15 = [f for f in files.values() if f["timeframe"] == "M15"]
+    span_years = (pd.Timestamp(max(str(f["last_timestamp"])[:10] for f in m15))
+                  - pd.Timestamp(min(str(f["first_timestamp"])[:10] for f in m15))).days / 365.25
+    later_rows = [
+        [tr("Execution parity (fields)", "Paridad de ejecución (campos)"), f"{par_fields:,}", tr(f"{par_mism} mismatches", f"{par_mism} discrepancias"), "–"],
+        [tr("PAPER validation, M15", "Validación PAPER, M15"), f"{int(lv['variants_evaluated']):,}",
+         tr(f"{int(lv['variants_passing_all_gates'])} pass", f"{int(lv['variants_passing_all_gates'])} pasan"), num(lv["rc_p"], 2)],
+        [tr("H1/H4, H2 and FOMC", "H1/H4, H2 y FOMC"), f"{int(lh['n_new_primary_tests'])}",
+         tr(f"{int(lh['variants_passing_all_gates'])} pass", f"{int(lh['variants_passing_all_gates'])} pasan"), num(rch["rc_p"], 2)],
+    ]
+
     # --- texto -------------------------------------------------------------------------------------------------------------
     title = tr("Auditable FX-Exposure Analytics for SMEs: Real-Data Parallel and Distributed Processing, a Segmented Network, and a "
                "Sealed-Holdout Decision to Abstain",
@@ -272,7 +297,9 @@ def content(D: dict, lang: str) -> list:
         f"{n_exp} experiments ({n_cand:,} threshold candidates) is selected on validation evidence only and evaluated once on a sealed "
         f"holdout of {ho['events']:,} events: {abs_en} so the decision is to abstain. A second stage audited the signal and widened the search to {a_n} pre-registered experiments "
         f"({a_cand:,} candidates): no feature predicts direction beyond a permutation null, none of the experiments passes the development gates, and "
-        f"White's Reality Check gives p = {num(rc['rc_p'], 2)}, so the state remains {a_state}. We argue that this outcome, reported with its evidence, is the correct risk-control result.",
+        f"White's Reality Check gives p = {num(rc['rc_p'], 2)}, so the state remains {a_state}. A third stage (execution-parity audit, H1/H4 bars, macro events "
+        f"and forward paper tracking) raised the cumulative search to {int(lh['n_raw_cumulative']):,} tests and the state is still {lh['state']}. "
+        f"We argue that this outcome, reported with its evidence, is the correct risk-control result.",
         f"Las pymes importadoras y exportadoras deciden cuándo cubrir su exposición EUR/USD con poca evidencia cuantitativa y sin "
         f"trazabilidad. Presentamos una plataforma de analítica que verifica, con datos reales y con hash, si existe una ventaja "
         f"estadística neta de costes antes de recomendar acción alguna, y se abstiene con el motivo visible cuando no existe. Integra "
@@ -284,7 +311,9 @@ def content(D: dict, lang: str) -> list:
         f"pre-registrada de {n_exp} experimentos ({n_cand:,} umbrales candidatos) se elige solo con evidencia de validation y se evalúa "
         f"una vez en un holdout sellado de {ho['events']:,} eventos: {abs_es} así que la decisión es abstenerse. Una segunda etapa auditó la señal y amplió la búsqueda a {a_n} experimentos pre-registrados "
         f"({a_cand:,} candidatos): ninguna variable predice la dirección más allá de un nulo por permutación, ningún experimento pasa las puertas "
-        f"del desarrollo y el Reality Check de White da p = {num(rc['rc_p'], 2)}, por lo que el estado sigue siendo {a_state}. Sostenemos que ese resultado, reportado con su evidencia, es el correcto como control de riesgo.")
+        f"del desarrollo y el Reality Check de White da p = {num(rc['rc_p'], 2)}, por lo que el estado sigue siendo {a_state}. Una tercera etapa "
+        f"(auditoría de paridad de ejecución, barras H1/H4, eventos macro y paper forward) elevó la búsqueda acumulada a {int(lh['n_raw_cumulative']):,} "
+        f"pruebas y el estado sigue siendo {lh['state']}. Sostenemos que ese resultado, reportado con su evidencia, es el correcto como control de riesgo.")
     blocks: list = [
         ("title", title), ("authors", AUTHORS), ("abstract", abstract),
         ("keywords", tr("foreign exchange, risk analytics, SMEs, abstention, walk-forward validation, Apache Spark, multiprocessing, "
@@ -676,14 +705,74 @@ def content(D: dict, lang: str) -> list:
         fig("alpha_validation_vs_oos.png", "Validation evidence versus out-of-sample net expectancy for experiments that traded: no relationship that anticipates profit.",
             "Evidencia de validation frente a expectativa neta fuera de muestra de los experimentos que operaron: no hay relación que anticipe ganancia.", "fig:alphaval"),
 
+        ("h1", tr("Execution audit, higher timeframes, macro events and forward paper tracking",
+                  "Auditoría de ejecución, temporalidades altas, eventos macro y paper forward")),
+        ("p", tr(f"The third stage checked the execution layer itself and then widened the question. An independent reference implementation of the "
+                 f"execution contract reproduced all {par_fields:,} compared fields of labels, backtest and paper trading with {par_mism} mismatches "
+                 f"({int(lp['trade_level']['trades']):,} trades and {int(lp['sequence']['cases'])} full signal sequences; largest equity difference "
+                 f"{lp['sequence']['max_equity_abs_diff_usd']:.0e} USD), and {int(lp['pending']['orders']):,} simulated pending orders satisfied every "
+                 f"fill and expiry invariant. The contract cost was kept fixed on purpose: it is an assumption (the broker demo quotes zero spread "
+                 f"outside the rollover), and lowering it would make variants pass for the wrong reason. The PAPER validation gates, applied to "
+                 f"{int(lv['variants_evaluated']):,} variants, leave none standing (the best passes {int(lv['best_gates_passed'])} gates, "
+                 f"RC p = {num(lv['rc_p'], 2)}, SPA p = {num(lv['spa_p'], 2)}, about {num(lv['n_effective_trials'], 0)} effective tests).",
+                 f"La tercera etapa revisó la propia capa de ejecución y después amplió la pregunta. Una implementación de referencia independiente del "
+                 f"contrato de ejecución reprodujo los {par_fields:,} campos comparados de etiquetas, backtest y paper trading con {par_mism} "
+                 f"discrepancias ({int(lp['trade_level']['trades']):,} operaciones y {int(lp['sequence']['cases'])} secuencias completas de señales; "
+                 f"mayor diferencia de equity {lp['sequence']['max_equity_abs_diff_usd']:.0e} USD), y {int(lp['pending']['orders']):,} órdenes "
+                 f"pendientes simuladas cumplieron todas las invariantes de ejecución y vencimiento. El coste del contrato se mantuvo fijo a "
+                 f"propósito: es un supuesto (la demo del broker cotiza spread cero fuera del rollover) y bajarlo haría que variantes pasen por una "
+                 f"razón equivocada. Las puertas de validación PAPER, aplicadas a {int(lv['variants_evaluated']):,} variantes, no dejan ninguna en "
+                 f"pie (la mejor pasa {int(lv['best_gates_passed'])} puertas, RC p = {num(lv['rc_p'], 2)}, SPA p = {num(lv['spa_p'], 2)}, "
+                 f"unas {num(lv['n_effective_trials'], 0)} pruebas efectivas).")),
+        ("p", tr(f"We then moved to H1 and H4 bars and to scheduled macro events under a locked pre-registration (grid hash {lh['grid_hash']}, "
+                 f"stored before any result was computed): {int(lh['n_new_primary_tests'])} primary tests (160 H1/H4 rules, 4 H2 model variants and "
+                 f"4 macro tests) plus {int(lh['controls']['n'])} random controls. None of the {int(lh['gated_rows'])} gated rows passes the 11 gates "
+                 f"(the best passes {int(lh['best_gates_passed_of_11'])}), and the cumulative search of {int(lh['n_raw_cumulative']):,} tests gives "
+                 f"White's Reality Check p = {num(rch['rc_p'], 2)} and Hansen's SPA p = {num(rch['spa_p'], 2)}. H1 and H4 do improve the net "
+                 f"expectancy over M15, but mechanically, because the cost in R weighs less, not because gross returns improve. Over {int(m2['n_events'])} "
+                 f"FOMC releases, the range of the release hour is {num(m2['median_ratio'], 1)} times that of control hours (Wilcoxon p = "
+                 f"{m2['wilcoxon_p']:.1e}): the volatility around announcements is predictable, but direction cannot be tested with that many "
+                 f"events. Table <<tab:later>> summarises the stage.",
+                 f"Después pasamos a barras H1 y H4 y a eventos macro programados bajo un pre-registro bloqueado (hash de la rejilla "
+                 f"{lh['grid_hash']}, guardado antes de calcular cualquier resultado): {int(lh['n_new_primary_tests'])} pruebas primarias (160 reglas "
+                 f"H1/H4, 4 variantes del modelo H2 y 4 pruebas macro) más {int(lh['controls']['n'])} controles aleatorios. Ninguna de las "
+                 f"{int(lh['gated_rows'])} filas evaluadas pasa las 11 puertas (la mejor pasa {int(lh['best_gates_passed_of_11'])}) y la búsqueda "
+                 f"acumulada de {int(lh['n_raw_cumulative']):,} pruebas da un Reality Check de White p = {num(rch['rc_p'], 2)} y un SPA de Hansen "
+                 f"p = {num(rch['spa_p'], 2)}. H1 y H4 sí mejoran la expectativa neta frente a M15, pero de forma mecánica, porque el coste en R "
+                 f"pesa menos, no porque mejore el retorno bruto. En {int(m2['n_events'])} comunicados del FOMC, el rango de la hora del comunicado "
+                 f"es {num(m2['median_ratio'], 1)} veces el de las horas de control (Wilcoxon p = {m2['wilcoxon_p']:.1e}): la volatilidad "
+                 f"alrededor de los anuncios es predecible, pero la dirección no se puede contrastar con tan pocos eventos. La Tabla "
+                 f"<<tab:later>> resume la etapa.")),
+        ("table", tr("Third-stage checks (RC p: White's Reality Check, cumulative for H1/H4, H2 and FOMC)",
+                     "Comprobaciones de la tercera etapa (p de RC: Reality Check de White, acumulado en H1/H4, H2 y FOMC)"),
+         [tr("Stage", "Etapa"), tr("Tests", "Pruebas"), tr("Result", "Resultado"), tr("RC p", "p de RC")],
+         later_rows, "tab:later"),
+        ("p", tr(f"Because the sealed holdout can only be opened once, the only independent evidence left is forward data. The "
+                 f"{len(lf['candidates'])} candidates left by the search were frozen on {str(lf['frozen_utc'])[:10]} in a registry "
+                 f"(SHA-256 {str(lf['registry_sha256'])[:12]}…) that fixes code, parameters and protocol. The paper-forward service reads closed "
+                 f"candles and quotes from MetaTrader 5 in read-only mode (it cannot send orders) and appends them to a ledger sealed per UTC date, "
+                 f"so past records cannot be edited without detection. At the last status snapshot ({str(lf['generated_utc'])[:10]}) "
+                 f"{int(lf['ledger']['n_sealed'])} days were sealed with {int(lf['ledger']['replay_mismatches'])} replay mismatches and "
+                 f"{fwd_valid} valid forward trades, against the 100 per candidate that the promotion gates require, so the global state is "
+                 f"{lf['global_state']}. Real-order mode stays disabled.",
+                 f"Como el holdout sellado solo puede abrirse una vez, la única evidencia independiente que queda son los datos forward. Los "
+                 f"{len(lf['candidates'])} candidatos que dejó la búsqueda se congelaron el {str(lf['frozen_utc'])[:10]} en un registro "
+                 f"(SHA-256 {str(lf['registry_sha256'])[:12]}…) que fija código, parámetros y protocolo. El servicio de paper forward lee velas "
+                 f"cerradas y cotizaciones de MetaTrader 5 en modo de solo lectura (no puede enviar órdenes) y las agrega a un ledger sellado por "
+                 f"fecha UTC, de modo que los registros pasados no se pueden editar sin que se detecte. En la última foto de estado "
+                 f"({str(lf['generated_utc'])[:10]}) había {int(lf['ledger']['n_sealed'])} días sellados con "
+                 f"{int(lf['ledger']['replay_mismatches'])} discrepancias de repetición y {fwd_valid} operaciones forward válidas, frente a las "
+                 f"100 por candidato que exigen las puertas de promoción, por lo que el estado global es {lf['global_state']}. El modo de "
+                 f"órdenes reales sigue deshabilitado.")),
+
         ("h1", tr("Ethics, bias, limitations and reproducibility", "Ética, sesgo, limitaciones y reproducibilidad")),
         ("bullets", [
             tr("Transparency: every decision, config hash, data hash and rejection reason is stored in an append-only registry and shown in the dashboard.",
                "Transparencia: cada decisión, hash de configuración, hash de datos y motivo de rechazo se guarda en un registro append-only y se muestra en el dashboard."),
             tr("Selection bias: multiple testing is the main risk; it is controlled with a sealed holdout, bootstrap lower bounds and the deflated Sharpe ratio, and the number of trials is reported.",
                "Sesgo de selección: las pruebas múltiples son el riesgo principal; se controlan con holdout sellado, límites inferiores bootstrap y Sharpe deflactado, y se reporta el número de pruebas."),
-            tr("Data: one broker demo feed, one traded instrument and about four years of M15; fixed spread; no macro calendar, interest-rate or order-flow data were added because they require licensed downloads that were not approved.",
-               "Datos: un feed demo de un broker, un instrumento operado y unos cuatro años de M15; spread fijo; no se añadieron datos macro, de calendario, de tasas ni de flujo de órdenes porque requieren descargas con licencia que no se aprobaron."),
+            tr(f"Data: one broker demo feed, one traded instrument and about {span_years:.0f} years of M15; fixed spread. The macro data are limited to ECB policy rates and an official-source event calendar (FOMC), added with a SHA-256 manifest; consensus forecasts, first-release values and order-flow data could not be obtained under the licences available.",
+               f"Datos: un feed demo de un broker, un instrumento operado y unos {span_years:.0f} años de M15; spread fijo. Los datos macro se limitan a las tasas oficiales del BCE y a un calendario de eventos de fuentes oficiales (FOMC), añadidos con un manifiesto SHA-256; no se pudieron obtener consensos, primeras publicaciones ni flujo de órdenes con las licencias disponibles."),
             tr(f"Power: the deployed strategy opens {int(strat['n_trades'])} holdout trades (it abstains), so its holdout result is exactly zero and the conclusion rests on the {int(prim['n_trades'])}-trade primary-signal reference and on the validation evidence.",
                f"Potencia: la estrategia desplegada abre {int(strat['n_trades'])} operaciones en el holdout (se abstiene), por lo que su resultado es exactamente cero y la conclusión se apoya en la referencia de la señal primaria ({int(prim['n_trades'])} operaciones) y en la evidencia de validation."),
             tr("Scope: the result is for this formulation and these data; it does not prove that no edge exists elsewhere. Nothing here is investment advice and real-order mode is disabled.",
@@ -692,22 +781,30 @@ def content(D: dict, lang: str) -> list:
                "Red: la topología está diseñada y sus configuraciones se generan y se prueban unitariamente, pero la simulación .pkt se arma siguiendo la guía; las credenciales de los archivos generados son marcadores que deben cambiarse."),
             tr("Reproducibility: fixed seeds, deterministic tasks, hashed data, and a single command per stage (data_sources, experiments, benchmark_real, bi_validation, this script).",
                "Reproducibilidad: semillas fijas, tareas deterministas, datos con hash y un comando por etapa (data_sources, experiments, benchmark_real, bi_validation y este script)."),
+            tr("Delivery: the source code, the datasets (data/raw, about 35 MB), the saved reports and a README.md with step-by-step run instructions "
+               "are delivered in the *_codigo.zip file that accompanies this report.",
+               "Entrega: el código fuente, los datasets (data/raw, unos 35 MB), los reportes guardados y un README.md con las instrucciones de "
+               "ejecución paso a paso se entregan en el archivo *_codigo.zip que acompaña a este informe."),
         ]),
 
         ("h1", tr("Conclusions", "Conclusiones")),
         ("p", tr(f"The platform meets its purpose: with real, traceable data, a hardened network, measured parallel and Spark processing and "
                  f"auditable dashboards, it showed that no net-of-cost edge survives a pre-registered, sealed-holdout protocol, and it abstained "
                  f"with evidence; a second, wider audited search ({a_n} experiments, Reality Check p = {num(rc['rc_p'], 2)}) found no signal "
-                 f"either. Future work includes additional instruments, a longer intraday history, licensed macro-calendar and spread data (the "
-                 f"as-of join module is ready and tested but no dataset was added) and, only if a hypothesis is "
-                 f"validated, a longer paper-trading period before any further step.",
+                 f"either, and neither did the third stage (H1/H4, macro events and forward tracking; {int(lh['n_raw_cumulative']):,} cumulative tests). "
+                 f"Future work includes additional instruments, a longer intraday history, consensus and first-release macro data (the "
+                 f"as-of join module is ready and tested, but the licences available did not allow obtaining them), spreads observed by the "
+                 f"forward service and, only if a hypothesis is validated, a longer paper-trading period before any further step.",
                  f"La plataforma cumple su propósito: con datos reales y trazables, una red reforzada, procesamiento paralelo y Spark medido y "
                  f"dashboards auditables, mostró que ninguna ventaja neta de costes sobrevive a un protocolo pre-registrado con holdout sellado, y "
                  f"se abstuvo con evidencia; una segunda búsqueda más amplia y auditada ({a_n} experimentos, Reality Check p = {num(rc['rc_p'], 2)}) "
-                 f"tampoco halló señal. Como trabajo futuro: más instrumentos, un histórico intradía más largo, calendario macro y spreads con "
-                 f"licencia (el módulo de unión as-of está listo y probado, pero no se añadió ningún dataset) y, solo si una hipótesis se "
-                 f"valida, un periodo más largo de paper trading antes de cualquier paso adicional.")),
+                 f"tampoco halló señal, ni la tercera etapa (H1/H4, eventos macro y seguimiento forward; {int(lh['n_raw_cumulative']):,} pruebas "
+                 f"acumuladas). Como trabajo futuro: más instrumentos, un histórico intradía más largo, datos macro de consenso y primera "
+                 f"publicación (el módulo de unión as-of está listo y probado, pero las licencias disponibles no permitieron obtenerlos), spreads "
+                 f"observados por el servicio forward y, solo si una hipótesis se valida, un periodo más largo de paper trading antes de "
+                 f"cualquier paso adicional.")),
         ("refs", []),  # se completa al final, con el orden real de citas
+        ("decl", tr("Declaration of AI use", "Declaración de uso de inteligencia artificial"), tr(team.AI_DECL["en"], team.AI_DECL["es"])),
     ]
     return blocks
 

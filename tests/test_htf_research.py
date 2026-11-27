@@ -1,3 +1,4 @@
+# Este archivo: pruebas de H1/H4: sin datos del futuro y resultados repetibles.
 """H1/H4 pre-registrado: barras, causalidad (invariancia al prefijo), ausencia de fuga en sesgo/H2, contigüidad, costes del contrato, gap-through-stop y bloqueo del preregistro."""
 
 from __future__ import annotations

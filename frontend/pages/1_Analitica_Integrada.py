@@ -1,3 +1,4 @@
+# Este archivo: pagina del dashboard con la analitica general: resultados, calibracion y rendimiento paralelo.
 """Dashboard analítico integral: estrategia OOS, calibración, rendimiento paralelo e infraestructura.
 
 Lee el modelo estrella exportado por ``python -m ml_trading_pipeline.research``

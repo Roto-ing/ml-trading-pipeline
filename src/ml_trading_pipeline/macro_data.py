@@ -1,3 +1,4 @@
+# Este archivo: descarga y registra datos macro (tasas del BCE y calendario).
 """Descarga trazable de datos macro externos con manifiesto (SHA-256, tamaño, columnas, zona horaria, disponibilidad histórica, licencia).
 
 Alcance autorizado por el usuario (y nada más):

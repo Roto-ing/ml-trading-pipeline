@@ -1,3 +1,4 @@
+# Este archivo: metricas extra: Sharpe, CVaR, calibracion y otras para evaluar el modelo.
 """Métricas avanzadas de riesgo, dirección y calibración.
 
 Complementan :mod:`metrics` con medidas usadas en investigación cuantitativa

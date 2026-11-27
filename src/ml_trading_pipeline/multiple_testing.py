@@ -1,3 +1,4 @@
+# Este archivo: tests de pruebas multiples: bootstrap, Reality Check de White y SPA de Hansen.
 """Control de multiplicidad sobre la búsqueda: bootstrap estacionario, White Reality Check y Hansen SPA.
 
 Entrada: matriz ``D`` (T días × K estrategias) con el resultado diario (en R) de cada estrategia FUERA DE MUESTRA frente al *benchmark* de

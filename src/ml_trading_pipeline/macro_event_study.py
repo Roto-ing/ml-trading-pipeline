@@ -1,3 +1,4 @@
+# Este archivo: estudia que pasa con el precio alrededor de los comunicados del FOMC.
 """Estudio de eventos FOMC (macro, ruta de EVENTOS PROGRAMADOS) — preregistro ``docs/PREREGISTRO_H1_H4_MACRO.md`` §9.
 
 Solo se usa la hora conocida de antemano del comunicado (calendario oficial, ``available_at`` = ``release_time`` + 1 min); no hay consenso ni valores publicados (la ruta de sorpresa está desactivada).

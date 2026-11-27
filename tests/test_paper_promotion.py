@@ -1,3 +1,4 @@
+# Este archivo: pruebas de las reglas de promocion del paper forward.
 """Clases de evidencia, puertas de promoción P1-P12, presentación de muestras pequeñas y plazo hacia 100 operaciones."""
 
 from __future__ import annotations

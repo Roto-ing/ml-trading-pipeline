@@ -1,3 +1,4 @@
+# Este archivo: el clasificador del proyecto (random forest + calibracion).
 from __future__ import annotations
 
 import logging

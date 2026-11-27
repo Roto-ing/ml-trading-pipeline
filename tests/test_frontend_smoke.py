@@ -1,3 +1,4 @@
+# Este archivo: prueba rapida de que el dashboard abre sin errores.
 """Smoke test del dashboard: debe renderizar con runtime vacío, parcial o corrupto."""
 
 import re

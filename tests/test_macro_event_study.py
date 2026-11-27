@@ -1,3 +1,4 @@
+# Este archivo: pruebas del estudio de eventos del FOMC.
 """Estudio de eventos FOMC (ruta de eventos programados): alineación ET→UTC con cambio horario, ausencia de futuro, controles sin días de evento,
 control positivo/negativo sintético de volatilidad, detección de desalineación horaria y decisión M3 con cálculo a mano bajo el contrato único."""
 

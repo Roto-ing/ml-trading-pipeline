@@ -1,3 +1,4 @@
+# Este archivo: pagina del dashboard que dice si la estrategia tiene evidencia de ganar o se abstiene.
 """Validación de estrategia: ¿existe evidencia OOS, neta de costes, para operar?
 
 Lee la última corrida de ``python -m ml_trading_pipeline.edge_research`` (``reports/EDGE_LATEST.json``)

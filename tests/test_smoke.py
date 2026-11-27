@@ -1,3 +1,4 @@
+# Este archivo: pruebas rapidas de que lo basico funciona.
 import numpy as np
 import pandas as pd
 

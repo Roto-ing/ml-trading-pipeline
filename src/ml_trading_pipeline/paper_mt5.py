@@ -1,3 +1,4 @@
+# Este archivo: conexion de solo lectura a MetaTrader 5 para el paper forward.
 """Adaptador MT5 ESTRICTO y de SOLO LECTURA para el paper forward, más la comprobación previa (preflight).
 
 Garantías (probadas en ``tests/test_paper_mt5.py``):

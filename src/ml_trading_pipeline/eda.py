@@ -1,3 +1,4 @@
+# Este archivo: analisis exploratorio y figuras (Matplotlib y Seaborn).
 """Análisis exploratorio (R6) y figuras de resultados con Matplotlib + Seaborn.
 
 Todas las funciones guardan PNG a 160 dpi en ``out_dir`` y devuelven la ruta.

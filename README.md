@@ -12,9 +12,63 @@ Integra las tres asignaturas en un solo sistema reproducible:
 
 Arquitectura, mapeo de requisitos R1–R9 y controles contra *data leakage*: [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md).
 
+## Entrega final del Proyecto Integrador
+
+**Integrantes:** Jerónimo Avendaño Becerra, Alvaro Javier Avendaño Bernal, Sharon Dayana Castiblanco Achury,
+Cristian Camilo Chaparro Suárez, Laura Ximena Rubio Buitrago y Diego Alejandro Soler Soler.
+
+**Qué se entrega** (los nombres siguen el formato pedido: primer nombre + primer apellido de cada integrante):
+
+| Archivo | Qué es |
+|---|---|
+| `JeronimoAvendano_AlvaroAvendano_SharonCastiblanco_CristianChaparro_LauraRubio_DiegoSoler_informe.pdf` | Reporte final en PDF (formato IEEE, versión en inglés y luego en español, 8 páginas cada una, con la declaración de uso de IA al final) |
+| `JeronimoAvendano_AlvaroAvendano_SharonCastiblanco_CristianChaparro_LauraRubio_DiegoSoler_codigo.zip` | Este proyecto: código, datos y este README |
+
+**Qué hay en el zip:** el código (`src/`, `frontend/`, `scripts/`, `tests/`), los datasets (`data/raw/`, 6 CSV de ≈ 35 MB con su
+`MANIFEST.json` de hashes, y `data/external/macro/`), los resultados ya calculados (`reports/`), la documentación (`docs/`) y el
+informe en LaTeX/Word (`docs/ieee/`). No incluye `venv`, `.env` ni claves. Lo que pesa mucho y se puede volver a generar
+(`data/processed/alpha`, `scenarios`, `real_panel`) se dejó fuera; los comandos para regenerarlo están más abajo.
+
+**Cómo correrlo rápido** (PowerShell, desde la carpeta del proyecto; Python 3.10 o más, probado con 3.13):
+
+```powershell
+python -m pip install -e ".[all]"                                   # 1. instalar
+python -m pytest -q tests\test_smoke.py tests\test_parallel_equivalence.py   # 2. prueba rápida (la suite completa: python -m pytest -q, ≈ 10 min)
+python -m streamlit run frontend\app.py                              # 3. dashboard
+python -m ml_trading_pipeline.benchmark_real --quick --skip-spark    # 4. serial vs multiprocessing (quitar --skip-spark si hay Java 8/11/17)
+python scripts\build_ieee_paper_final.py                             # 5. rehacer el reporte final (.tex y .docx) con los números de reports\
+```
+
+Los pasos 1–3 son los que importan para revisar el proyecto. La corrida completa de todo está en la sección «Ejecución» más
+abajo. Todo es **paper trading**: no se envían órdenes reales.
+
+**Notas simples sobre los archivos**
+
+* Casi todos los `.py` empiezan con una línea `# Este archivo: ...` que dice en una frase qué hace. Es documentación corta a propósito.
+* Siete archivos de `src/ml_trading_pipeline/` **no** tienen esa línea, porque el registro del paper forward guarda su hash y, si
+  se les cambia un solo carácter, el servicio avisa «deriva de código» y se detiene. Son estos:
+
+| Archivo | Qué hace (en simple) |
+|---|---|
+| `forward_engine.py` | arma las barras H1/H4 y las señales del paper forward a partir de velas M15 |
+| `htf_research.py` | prueba reglas simples en barras H1/H4 (con el pre-registro bloqueado) |
+| `alpha_data.py` | carga los datos, los parte por tiempo y calcula el resultado neto por barra para la búsqueda |
+| `alpha_features.py` | variables de la búsqueda de señal (solo usan datos del pasado) |
+| `execution.py` | el contrato de ejecución: entrada, SL, TP, costes (lo comparten etiquetas, backtest y paper) |
+| `labeling.py` | etiquetas de triple barrera con costes (versión serial y paralela) |
+| `pending_orders.py` | órdenes pendientes del paper: entran con la primera cotización de la vela siguiente |
+
+* Los demás archivos que no son código (`.json`, `.csv`, imágenes, `.joblib`) no admiten comentarios; el `MANIFEST.json` de
+  `data/raw/` describe los datos.
+
+**Uso de IA.** Se usó Claude (Anthropic) mediante Claude Code para apoyar la redacción, la depuración del código y la
+estructura del informe. Está declarado al final del PDF. Detalle de la entrega frente a los lineamientos: [`docs/ENTREGA_FINAL.md`](docs/ENTREGA_FINAL.md).
+
 **Entrega de avance (Computación Paralela y Distribuida).** Matriz de cumplimiento de los lineamientos, evidencia y pasos de
 reproducción: [`docs/ENTREGA_AVANCE_COMPUTACION_PARALELA.md`](docs/ENTREGA_AVANCE_COMPUTACION_PARALELA.md). Reporte IEEE en PDF:
-`docs/ieee/paper_es_v2.pdf` (español) y `docs/ieee/paper_en_v2.pdf` (inglés).
+`docs/ieee/avance_es.pdf` (español) y `docs/ieee/avance_en.pdf` (inglés), versión corta de 4 páginas. El reporte final (6–10
+páginas, con la tabla de cumplimiento de los lineamientos) está en `docs/ieee/final_en.pdf` y `docs/ieee/final_es.pdf`; el informe
+largo anterior sigue en `docs/ieee/paper_es_v2.pdf` y `docs/ieee/paper_en_v2.pdf`.
 
 ## Estructura
 

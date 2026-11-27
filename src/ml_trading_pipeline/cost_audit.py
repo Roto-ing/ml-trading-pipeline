@@ -1,3 +1,4 @@
+# Este archivo: revisa cuanto cuestan las operaciones (spread, comision) segun hora y volatilidad.
 """Auditoría de costes y datos de EUR/USD M15 (Fase 2).
 
 Qué se puede y qué NO se puede medir con las fuentes disponibles (todo queda registrado, nada se inventa):

@@ -1,3 +1,4 @@
+# Este archivo: pruebas de la pagina de experimentos.
 """Smoke test de la página de experimentos/datos/infraestructura y del esquema BI."""
 
 from __future__ import annotations

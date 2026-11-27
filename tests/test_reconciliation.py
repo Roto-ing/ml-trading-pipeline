@@ -1,3 +1,4 @@
+# Este archivo: prueba de que la etiqueta coincide con el resultado del backtest.
 import pandas as pd
 
 from ml_trading_pipeline.backtest import ForexBacktester

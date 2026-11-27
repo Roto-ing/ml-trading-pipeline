@@ -1,3 +1,4 @@
+# Este archivo: los estados de la estrategia: VALIDATED, RESEARCH_ONLY y ABSTAIN.
 """Estados de activación financiera de una estrategia (sin dependencias pesadas).
 
 * ``VALIDATED``     – evidencia OOS neta de costes suficiente: puede abrir posiciones paper.

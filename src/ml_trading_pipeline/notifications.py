@@ -1,3 +1,4 @@
+# Este archivo: manda alertas por Telegram si hay credenciales (si no, no hace nada).
 """Notificaciones Telegram para el sistema paper; sin secretos en código ni en disco.
 
 Diseño:

@@ -1,3 +1,4 @@
+# Este archivo: puertas de validacion PAPER aplicadas a todas las variantes.
 """Validación PAPER (Fase 5): puertas fijadas a priori aplicadas a TODAS las variantes exploradas y decisión honesta.
 
 ``VALIDATED PAPER`` solo si UNA variante supera, en la ventana OOS del desarrollo (el holdout sigue sellado), TODAS estas puertas:

@@ -1,3 +1,4 @@
+# Este archivo: pruebas del servicio paper trading de punta a punta.
 import json
 
 import pandas as pd

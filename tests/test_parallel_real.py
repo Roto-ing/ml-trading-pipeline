@@ -1,3 +1,4 @@
+# Este archivo: pruebas de paralelo, fallos y Spark con datos reales.
 """Multiprocessing: equivalencia serial/paralelo, tolerancia a fallos y acuerdo Spark↔NumPy sobre datos reales."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# Este archivo: comprueba que etiquetas, backtest y paper den exactamente lo mismo.
 """Auditoría de equivalencia de ejecución con DATOS REALES: etiquetas ↔ backtest ↔ paper ↔ motor alpha ↔ live.
 
 No basta con que los tests sintéticos pasen. Aquí se muestrean señales reales de EUR/USD M15 (solo desarrollo; el holdout nunca se

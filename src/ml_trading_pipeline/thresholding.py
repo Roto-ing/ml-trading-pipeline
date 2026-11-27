@@ -1,3 +1,4 @@
+# Este archivo: elige el umbral de la senal usando solo validation.
 """Selección de umbral y sesión con el motor de ejecución NETO, solo con datos de validation.
 
 Reglas:

@@ -1,3 +1,4 @@
+# Este archivo: pruebas de la auditoria de paridad v2.
 """Paridad V2: referencia independiente (con números calculados a mano), secuencias backtester ↔ referencia ↔ motor alpha y monitor de ejecución."""
 
 from __future__ import annotations

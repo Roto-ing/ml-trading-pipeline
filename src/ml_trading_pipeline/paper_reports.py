@@ -1,3 +1,4 @@
+# Este archivo: informes diario, semanal y final del paper forward.
 """Informes del paper forward: diario, semanal y final.
 
 Son una función PURA del ledger (crudo y derivado), el registro, la adenda y el registro de eventos: no usan el reloj del sistema ni números aleatorios (el bootstrap tiene semilla fija), así

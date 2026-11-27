@@ -1,3 +1,4 @@
+# Este archivo: trabajo de Apache Spark: ETL, features y etiquetas con los datos reales.
 """Procesamiento distribuido con Apache Spark (Requisito R4).
 
 Job ETL + feature engineering + etiquetado triple barrera sobre el dataset

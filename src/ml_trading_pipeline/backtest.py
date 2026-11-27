@@ -1,3 +1,4 @@
+# Este archivo: simula las operaciones sobre el historico (backtest).
 """Motor de backtesting event-driven bidireccional.
 
 Usa el contrato único de :mod:`ml_trading_pipeline.execution` (mismos rellenos,

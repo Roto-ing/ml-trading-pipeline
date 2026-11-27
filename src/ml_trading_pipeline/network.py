@@ -1,3 +1,4 @@
+# Este archivo: plan de red (VLSM) y configuraciones de los routers Cisco.
 """Plan de red Enterprise: VLSM, direccionamiento y configuraciones Cisco IOS.
 
 Fuente única de verdad para la infraestructura documentada (R2 de los

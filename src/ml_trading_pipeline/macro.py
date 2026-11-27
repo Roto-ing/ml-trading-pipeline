@@ -1,3 +1,4 @@
+# Este archivo: une datos macro a las velas mirando solo hacia atras.
 """Variables macroeconómicas con unión *as-of* hacia atrás y garantía anti-futuro. Tres rutas SEPARADAS (nunca se mezclan):
 
 1. ``scheduled_event_features`` — **tipo y hora de evento conocidos de antemano** (calendario oficial). No usa ningún valor publicado ni consenso. Se limita a eventos

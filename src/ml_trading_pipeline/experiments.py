@@ -1,3 +1,4 @@
+# Este archivo: corre los 24 experimentos pre-registrados con un holdout sellado.
 """Registro reproducible de experimentos con holdout final sellado.
 
 Protocolo (fijado antes de ver resultados; ver ``HYPOTHESES``):

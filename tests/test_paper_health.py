@@ -1,3 +1,4 @@
+# Este archivo: pruebas de la salud del servicio paper.
 """Salud operativa del PAPER forward: registro de eventos encadenado, latido, alertas HEALTH neutras e idempotentes, vigilante en otro proceso."""
 
 from __future__ import annotations

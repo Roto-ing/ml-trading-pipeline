@@ -1,3 +1,4 @@
+# Este archivo: colores del dashboard de Streamlit.
 # Tema "warm charcoal". Es la via estable de Streamlit para colorear widgets nativos;
 # el CSS propio (frontend/ui_theme.py) solo cubre las tarjetas personalizadas.
 [theme]

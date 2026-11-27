@@ -1,3 +1,4 @@
+# Este archivo: pagina del dashboard con los experimentos, los datos reales y la infraestructura.
 """Command Center · experimentos pre-registrados, datos reales trazables e infraestructura de procesamiento.
 
 Lee ``reports/EXPERIMENTS_LATEST.json`` (registro de 24 experimentos + holdout sellado),

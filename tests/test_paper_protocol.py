@@ -1,3 +1,4 @@
+# Este archivo: pruebas del protocolo del paper forward.
 """Adenda 1 al registro congelado (escritura única, deriva), calendario FX, sesiones y atestado de costes (P12)."""
 
 from __future__ import annotations

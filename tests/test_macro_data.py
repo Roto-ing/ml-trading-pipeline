@@ -1,3 +1,4 @@
+# Este archivo: pruebas de los datos macro externos.
 """Datos macro externos: higiene de claves, zona horaria, disponibilidad, join as-of backward y ausencia de fuga (modificar el futuro no cambia el pasado)."""
 
 from __future__ import annotations

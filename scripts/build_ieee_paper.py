@@ -1,3 +1,4 @@
+# Este archivo: genera el paper IEEE de la primera version (ingles y espanol).
 """Genera el paper IEEE (inglés y español) con las cifras de la última corrida.
 
 Uso::

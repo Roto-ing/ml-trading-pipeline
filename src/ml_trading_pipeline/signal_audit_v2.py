@@ -1,3 +1,4 @@
+# Este archivo: segunda revision de senal: direccion, momento y riesgo.
 """Auditoría de señal v2: ¿hay señal de DIRECCIÓN, de CUÁNDO (actividad) o de RIESGO (volatilidad) en EUR/USD M15? (Fase 4a)
 
 Separa tres preguntas que los resultados de la etapa 3 mezclaban (un R neto unilateral hereda la volatilidad: ATR alto ⇒ coste en R bajo):

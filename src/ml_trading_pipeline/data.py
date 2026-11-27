@@ -1,3 +1,4 @@
+# Este archivo: carga y valida las velas OHLCV (tambien puede simular datos).
 """Carga, simulación y validación de velas OHLCV."""
 
 from __future__ import annotations

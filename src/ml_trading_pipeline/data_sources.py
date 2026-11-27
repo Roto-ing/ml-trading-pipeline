@@ -1,3 +1,4 @@
+# Este archivo: trae los datos reales de MetaTrader 5, los registra con hash y revisa su calidad.
 """Datos reales trazables: exportación desde MetaTrader 5, manifiesto y auditoría de calidad.
 
 Cada archivo en ``data/raw`` queda descrito en ``data/raw/MANIFEST.json`` (fuente, rango, hash SHA-256,

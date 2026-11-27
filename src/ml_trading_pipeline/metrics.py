@@ -1,3 +1,4 @@
+# Este archivo: metricas financieras del backtest (Sharpe, drawdown, etc.).
 """Métricas financieras calculadas sobre el resultado del backtest."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# Este archivo: genera las tablas BI de validacion, experimentos y rendimiento.
 """Tablas BI de validación de estrategia, experimentos, calidad de datos y rendimiento (Power BI / Tableau / Streamlit).
 
 Lee los artefactos de las últimas corridas (``EXPERIMENTS_LATEST.json``, ``EDGE_LATEST.json``,

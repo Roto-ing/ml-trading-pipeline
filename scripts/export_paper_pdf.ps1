@@ -1,3 +1,4 @@
+# Este archivo: pasa el .docx del paper a PDF usando Word.
 # Exporta docs\ieee\paper_{es,en}_v2.docx a PDF con Microsoft Word (automatizacion COM).
 # Uso (desde la raiz del repositorio):
 #     powershell -ExecutionPolicy Bypass -File scripts\export_paper_pdf.ps1
@@ -14,6 +15,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$Names = @($Names | ForEach-Object { $_ -split "," } | Where-Object { $_ })   # con -File, "a,b" llega como un solo texto
 $root = Split-Path -Parent $PSScriptRoot
 $dir = Join-Path $root "docs\ieee"
 New-Item -ItemType Directory -Force $WorkDir | Out-Null

@@ -1,3 +1,4 @@
+# Este archivo: corre la busqueda de estrategias pre-registradas (muchos experimentos) y decide si alguna sirve.
 """Fases 3-5: búsqueda pre-registrada de estrategia (target × modelo × barrera × variables × sesión × umbral).
 
 Protocolo (fijado ANTES de ejecutar; ``reports/alpha/PREREGISTRATION.json`` guarda la cuadrícula y su hash):

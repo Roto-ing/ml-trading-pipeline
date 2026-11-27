@@ -1,3 +1,4 @@
+# Este archivo: revisa si alguna variable predice algo usando solo datos de entrenamiento.
 """Fase 1: auditoría de señal predictiva, solo sobre el TRAMO DE ENTRENAMIENTO del primer fold.
 
 Segmento de auditoría = ``make_bar_folds(...)[0].train`` (el prefijo temporal más antiguo del desarrollo, ≈ 24 000 velas M15) menos un

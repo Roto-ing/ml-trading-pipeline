@@ -1,3 +1,4 @@
+# Este archivo: datos del paquete de Python y sus dependencias.
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"

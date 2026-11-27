@@ -1,3 +1,4 @@
+# Este archivo: fuentes de datos de mercado: MetaTrader 5 y una de prueba.
 """Proveedores de datos de mercado para MT5 y pruebas deterministas."""
 
 from __future__ import annotations

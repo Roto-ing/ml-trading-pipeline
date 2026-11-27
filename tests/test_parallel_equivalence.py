@@ -1,3 +1,4 @@
+# Este archivo: pruebas de que paralelo da el mismo resultado que serial.
 """El paralelismo no debe cambiar resultados: equivalencia exacta serial ↔ paralelo."""
 
 import numpy as np

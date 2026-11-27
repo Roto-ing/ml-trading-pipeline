@@ -1,3 +1,4 @@
+# Este archivo: validacion walk-forward con embargo de tiempo.
 """Validación walk-forward con gap/embargo temporal."""
 
 from __future__ import annotations

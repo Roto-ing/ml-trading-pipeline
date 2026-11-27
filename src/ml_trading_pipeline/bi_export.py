@@ -1,3 +1,4 @@
+# Este archivo: exporta tablas en formato estrella para Power BI y Tableau.
 """Exportación de un modelo estrella (star schema) para Power BI / Tableau / Streamlit.
 
 Una sola fuente de datos alimenta los tres front-ends, de modo que los KPIs

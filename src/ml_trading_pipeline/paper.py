@@ -1,3 +1,4 @@
+# Este archivo: motor del paper trading (todo simulado, sin ordenes reales).
 """Motor de paper trading; no contiene ninguna llamada de ejecución real.
 
 Aplica el mismo contrato que el backtest (:mod:`ml_trading_pipeline.execution`):

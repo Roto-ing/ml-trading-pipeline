@@ -1,3 +1,4 @@
+# Este archivo: reglas para decidir si un candidato del paper forward puede pasar de nivel.
 """Clases de evidencia forward, puertas de promoción P1-P12 y ritmo hacia 100 operaciones (todo definido en ``paper_protocol``, adenda 1 al registro).
 
 Nada de lo que hay aquí promueve un candidato: ``eligible_for_review`` solo dice que, con los datos forward, las puertas se cumplen y un humano puede abrir la revisión (nuevo

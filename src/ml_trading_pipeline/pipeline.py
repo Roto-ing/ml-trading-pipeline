@@ -1,3 +1,4 @@
+# Este archivo: une todas las etapas del pipeline de principio a fin.
 """Orquestación end-to-end. Los módulos de dominio no dependen de este archivo."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# Este archivo: pagina del dashboard del paper forward (seguimiento sin ordenes reales).
 """Command Center · paper forward H1/H4 (sin órdenes reales).
 
 Lee ``reports/paper_forward/``: el registro congelado (``REGISTRY.json``), ``STATUS_LATEST.json``, ``EVIDENCE_LATEST.csv``, las particiones por fecha del ledger, el registro de eventos

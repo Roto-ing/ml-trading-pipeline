@@ -1,3 +1,4 @@
+# Este archivo: entrena el modelo.
 """Módulo institucional de entrenamiento para el pipeline de trading.
 
 Implementa:

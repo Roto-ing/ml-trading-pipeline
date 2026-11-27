@@ -1,3 +1,4 @@
+# Este archivo: pruebas de la salida por consola en Windows.
 """Consola de Windows (cp1252): ningún comando de supervisión puede romperse por un símbolo que la página de códigos no tiene (regresión de ``UnicodeEncodeError`` en ``health``)."""
 
 from __future__ import annotations

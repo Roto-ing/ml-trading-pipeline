@@ -1,3 +1,4 @@
+# Este archivo: arma el reporte final de la busqueda de senal (tablas, figuras y resumen).
 """Reporte comparativo de TODAS las hipótesis, figuras, tablas BI y resumen ejecutivo de la búsqueda de estrategia.
 
 Entrada: ``reports/ALPHA_LATEST.json`` (última corrida de ``alpha_research``) + ``reports/alpha/audit`` (``signal_audit``).

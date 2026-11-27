@@ -1,3 +1,4 @@
+# Este archivo: pruebas de que las variables no usan datos del futuro.
 """Causalidad de las variables: recalcular con la serie truncada no cambia ninguna fila ya observada."""
 
 from __future__ import annotations

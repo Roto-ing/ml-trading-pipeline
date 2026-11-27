@@ -1,3 +1,4 @@
+# Este archivo: pruebas de la adenda 2 (cuenta con spread cero y comision).
 """Adenda 2 del protocolo (cuentas de spread cero con comisión conocida, «commission-only»): escritura única encadenada a la adenda 1, atestado registrado en una cadena de hashes,
 clasificación por atestado SOLO dentro del periodo atestado, P12 por coste total, divergencia con el exceso de comisión, ledger que no se reescribe y umbrales P1-P11 intactos."""
 

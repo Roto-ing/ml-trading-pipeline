@@ -1,3 +1,4 @@
+# Este archivo: guarda y carga el modelo entrenado con sus validaciones.
 """Persistencia y validación estricta de artefactos de inferencia."""
 
 from __future__ import annotations

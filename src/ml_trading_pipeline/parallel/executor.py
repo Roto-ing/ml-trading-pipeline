@@ -1,3 +1,4 @@
+# Este archivo: ejecutor de procesos en paralelo con reintentos si algo falla.
 """Ejecutor de procesos con tolerancia a fallos y telemetría por tarea.
 
 Diseño

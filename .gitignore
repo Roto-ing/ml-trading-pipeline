@@ -22,3 +22,5 @@ reports/**/*.staging/
 *.aux
 *.log
 *.out
+
+entrega/

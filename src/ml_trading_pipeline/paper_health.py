@@ -1,3 +1,4 @@
+# Este archivo: salud del servicio paper: latido, alertas y eventos.
 """Salud operativa del PAPER forward: registro de eventos con hash encadenado, latido, alertas HEALTH por Telegram y vigilante.
 
 Principios:

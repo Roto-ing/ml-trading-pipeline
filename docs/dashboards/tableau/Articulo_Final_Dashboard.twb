@@ -1,0 +1,659 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<workbook locale='en_US' source-build='0.0.0 (0000.0.0.0)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption="1a Speedup" inline='true' name='speedup' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection name='speedupleaf'>
+            <connection class='textscan' directory="C:\Users\USUARIO\OneDrive\Desktop\ml_trading_pipeline\data\processed\bi\article" filename="art_speedup.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='speedupleaf' name="art_speedup.csv" table='[art_speedup#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="serie" ordinal='0' />
+            <column datatype='string' name="tramo" ordinal='1' />
+            <column datatype='integer' name="punto" ordinal='2' />
+            <column datatype='real' name="x" ordinal='3' />
+            <column datatype='real' name="y_tramo" ordinal='4' />
+            <column datatype='real' name="y_serie" ordinal='5' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[serie]' role='dimension' type='nominal' />
+      <column datatype='string' name='[tramo]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[punto]' role='dimension' type='ordinal' />
+      <column datatype='real' name='[x]' role='dimension' type='quantitative' />
+      <column datatype='real' name='[y_tramo]' role='measure' type='quantitative' />
+      <column datatype='real' name='[y_serie]' role='measure' type='quantitative' />
+      <column-instance column='[serie]' derivation='None' name='[none:serie:nk]' pivot='key' type='nominal' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.5' show-structure='true' />
+      <style><style-rule element='mark'><encoding attr='color' field='[none:serie:nk]' type='palette'><map to='#000000'><bucket>&quot;Ideal&quot;</bucket></map><map to='#1f5aa6'><bucket>&quot;Feature engineering (MP)&quot;</bucket></map><map to='#7f8c8d'><bucket>&quot;Triple barrier (MP)&quot;</bucket></map><map to='#e07b39'><bucket>&quot;Walk-forward (MP)&quot;</bucket></map><map to='#2e8b57'><bucket>&quot;Spark ETL&quot;</bucket></map><map to='#c0392b'><bucket>&quot;Núcleos físicos&quot;</bucket></map></encoding></style-rule></style>
+    </datasource>
+    <datasource caption="1b Eficiencia" inline='true' name='efficiency' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection name='efficiencyleaf'>
+            <connection class='textscan' directory="C:\Users\USUARIO\OneDrive\Desktop\ml_trading_pipeline\data\processed\bi\article" filename="art_efficiency.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='efficiencyleaf' name="art_efficiency.csv" table='[art_efficiency#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="serie" ordinal='0' />
+            <column datatype='string' name="tramo" ordinal='1' />
+            <column datatype='integer' name="punto" ordinal='2' />
+            <column datatype='real' name="x" ordinal='3' />
+            <column datatype='real' name="y_tramo" ordinal='4' />
+            <column datatype='real' name="y_serie" ordinal='5' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[serie]' role='dimension' type='nominal' />
+      <column datatype='string' name='[tramo]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[punto]' role='dimension' type='ordinal' />
+      <column datatype='real' name='[x]' role='dimension' type='quantitative' />
+      <column datatype='real' name='[y_tramo]' role='measure' type='quantitative' />
+      <column datatype='real' name='[y_serie]' role='measure' type='quantitative' />
+      <column-instance column='[serie]' derivation='None' name='[none:serie:nk]' pivot='key' type='nominal' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.5' show-structure='true' />
+      <style><style-rule element='mark'><encoding attr='color' field='[none:serie:nk]' type='palette'><map to='#000000'><bucket>&quot;Ideal&quot;</bucket></map><map to='#1f5aa6'><bucket>&quot;Feature engineering (MP)&quot;</bucket></map><map to='#7f8c8d'><bucket>&quot;Triple barrier (MP)&quot;</bucket></map><map to='#e07b39'><bucket>&quot;Walk-forward (MP)&quot;</bucket></map><map to='#2e8b57'><bucket>&quot;Spark ETL&quot;</bucket></map><map to='#c0392b'><bucket>&quot;Núcleos físicos&quot;</bucket></map></encoding></style-rule></style>
+    </datasource>
+    <datasource caption="2 Precio y volatilidad" inline='true' name='price_vol' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection name='price_volleaf'>
+            <connection class='textscan' directory="C:\Users\USUARIO\OneDrive\Desktop\ml_trading_pipeline\data\processed\bi\article" filename="art_price_vol.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='price_volleaf' name="art_price_vol.csv" table='[art_price_vol#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='datetime' name="fecha_hora" ordinal='0' />
+            <column datatype='real' name="close" ordinal='1' />
+            <column datatype='real' name="rv_pct" ordinal='2' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='datetime' name='[fecha_hora]' role='dimension' type='ordinal' />
+      <column datatype='real' name='[close]' role='measure' type='quantitative' />
+      <column datatype='real' name='[rv_pct]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.5' show-structure='true' />
+    </datasource>
+    <datasource caption="3a Histograma" inline='true' name='hist' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection name='histleaf'>
+            <connection class='textscan' directory="C:\Users\USUARIO\OneDrive\Desktop\ml_trading_pipeline\data\processed\bi\article" filename="art_hist.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='histleaf' name="art_hist.csv" table='[art_hist#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="tramo" ordinal='0' />
+            <column datatype='integer' name="punto" ordinal='1' />
+            <column datatype='real' name="x" ordinal='2' />
+            <column datatype='real' name="y_barra" ordinal='3' />
+            <column datatype='real' name="y_normal" ordinal='4' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[tramo]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[punto]' role='dimension' type='ordinal' />
+      <column datatype='real' name='[x]' role='dimension' type='quantitative' />
+      <column datatype='real' name='[y_barra]' role='measure' type='quantitative' />
+      <column datatype='real' name='[y_normal]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.5' show-structure='true' />
+    </datasource>
+    <datasource caption="3b QQ-plot" inline='true' name='qq' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection name='qqleaf'>
+            <connection class='textscan' directory="C:\Users\USUARIO\OneDrive\Desktop\ml_trading_pipeline\data\processed\bi\article" filename="art_qq.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='qqleaf' name="art_qq.csv" table='[art_qq#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='integer' name="punto" ordinal='0' />
+            <column datatype='real' name="x" ordinal='1' />
+            <column datatype='real' name="y_punto" ordinal='2' />
+            <column datatype='real' name="y_ajuste" ordinal='3' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='integer' name='[punto]' role='dimension' type='ordinal' />
+      <column datatype='real' name='[x]' role='dimension' type='quantitative' />
+      <column datatype='real' name='[y_punto]' role='measure' type='quantitative' />
+      <column datatype='real' name='[y_ajuste]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.5' show-structure='true' />
+    </datasource>
+    <datasource caption="4 Correlación móvil" inline='true' name='corr' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection name='corrleaf'>
+            <connection class='textscan' directory="C:\Users\USUARIO\OneDrive\Desktop\ml_trading_pipeline\data\processed\bi\article" filename="art_corr.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='corrleaf' name="art_corr.csv" table='[art_corr#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='date' name="fecha" ordinal='0' />
+            <column datatype='string' name="activo" ordinal='1' />
+            <column datatype='real' name="correlacion" ordinal='2' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='date' name='[fecha]' role='dimension' type='ordinal' />
+      <column caption="Activo" datatype='string' name='[activo]' role='dimension' type='nominal' />
+      <column datatype='real' name='[correlacion]' role='measure' type='quantitative' />
+      <column-instance column='[activo]' derivation='None' name='[none:activo:nk]' pivot='key' type='nominal' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.5' show-structure='true' />
+      <style><style-rule element='mark'><encoding attr='color' field='[none:activo:nk]' type='palette'><map to='#1f5aa6'><bucket>&quot;DXY&quot;</bucket></map><map to='#e07b39'><bucket>&quot;GBPUSD&quot;</bucket></map><map to='#6a51a3'><bucket>&quot;USDJPY&quot;</bucket></map></encoding></style-rule></style>
+    </datasource>
+    <datasource caption="5 Coste en R" inline='true' name='cost' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection name='costleaf'>
+            <connection class='textscan' directory="C:\Users\USUARIO\OneDrive\Desktop\ml_trading_pipeline\data\processed\bi\article" filename="art_cost.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='costleaf' name="art_cost.csv" table='[art_cost#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="tramo" ordinal='0' />
+            <column datatype='integer' name="punto" ordinal='1' />
+            <column datatype='real' name="x" ordinal='2' />
+            <column datatype='real' name="y_caja" ordinal='3' />
+            <column datatype='real' name="y_tramo" ordinal='4' />
+            <column datatype='string' name="serie" ordinal='5' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[tramo]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[punto]' role='dimension' type='ordinal' />
+      <column datatype='real' name='[x]' role='dimension' type='quantitative' />
+      <column datatype='real' name='[y_caja]' role='measure' type='quantitative' />
+      <column datatype='real' name='[y_tramo]' role='measure' type='quantitative' />
+      <column datatype='string' name='[serie]' role='dimension' type='nominal' />
+      <column-instance column='[serie]' derivation='None' name='[none:serie:nk]' pivot='key' type='nominal' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.5' show-structure='true' />
+      <style><style-rule element='mark'><encoding attr='color' field='[none:serie:nk]' type='palette'><map to='#3d3d3d'><bucket>&quot;Caja&quot;</bucket></map><map to='#c0392b'><bucket>&quot;Mediana global&quot;</bucket></map></encoding></style-rule></style>
+    </datasource>
+    <datasource caption="6 Tasa positiva neta" inline='true' name='posrate' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection name='posrateleaf'>
+            <connection class='textscan' directory="C:\Users\USUARIO\OneDrive\Desktop\ml_trading_pipeline\data\processed\bi\article" filename="art_posrate.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='posrateleaf' name="art_posrate.csv" table='[art_posrate#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="tp_sl" ordinal='0' />
+            <column datatype='integer' name="horizonte" ordinal='1' />
+            <column datatype='string' name="universo" ordinal='2' />
+            <column datatype='real' name="tasa_positiva" ordinal='3' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="TP:SL" datatype='string' name='[tp_sl]' role='dimension' type='nominal' />
+      <column caption="Horizonte (velas M15)" datatype='integer' name='[horizonte]' role='dimension' type='ordinal' />
+      <column caption="Universo" datatype='string' name='[universo]' role='dimension' type='nominal' />
+      <column caption="Tasa positiva neta" datatype='real' name='[tasa_positiva]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.5' show-structure='true' />
+    </datasource>
+    <datasource caption="7 Rango hora-día" inline='true' name='range' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection name='rangeleaf'>
+            <connection class='textscan' directory="C:\Users\USUARIO\OneDrive\Desktop\ml_trading_pipeline\data\processed\bi\article" filename="art_range.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='rangeleaf' name="art_range.csv" table='[art_range#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="dia" ordinal='0' />
+            <column datatype='integer' name="hora_utc" ordinal='1' />
+            <column datatype='real' name="rango_pips" ordinal='2' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="Día" datatype='string' name='[dia]' role='dimension' type='nominal' />
+      <column caption="Hora UTC" datatype='integer' name='[hora_utc]' role='dimension' type='ordinal' />
+      <column caption="Rango (pips)" datatype='real' name='[rango_pips]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-ordering='alphabetic' measure-percentage='0.5' show-structure='true' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="1a Speedup">
+      <layout-options>
+        <title><formatted-text><run bold='true' fontsize='11' fontcolor='#262626'>(a) Speedup (mediana, barras mín–máx)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="1a Speedup" name='speedup' /></datasources>
+          <datasource-dependencies datasource='speedup'>
+            <column datatype='integer' name='[punto]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[serie]' role='dimension' type='nominal' />
+            <column datatype='string' name='[tramo]' role='dimension' type='nominal' />
+            <column datatype='real' name='[x]' role='dimension' type='quantitative' />
+            <column datatype='real' name='[y_serie]' role='measure' type='quantitative' />
+            <column datatype='real' name='[y_tramo]' role='measure' type='quantitative' />
+            <column-instance column='[y_serie]' derivation='Avg' name='[avg:y_serie:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[y_tramo]' derivation='Avg' name='[avg:y_tramo:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[x]' derivation='None' name='[none:x:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[serie]' derivation='None' name='[none:serie:nk]' pivot='key' type='nominal' />
+            <column-instance column='[tramo]' derivation='None' name='[none:tramo:nk]' pivot='key' type='nominal' />
+            <column-instance column='[punto]' derivation='None' name='[none:punto:ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style><style-rule element='table'><format attr='show-null-value-warning' value='false' /></style-rule><style-rule element='axis'><encoding attr='space' class='0' field='[speedup].[avg:y_serie:qk]' field-type='quantitative' max='16.8' min='0' range-type='fixed' scope='rows' type='space' /><format attr='title' class='0' field='[speedup].[avg:y_serie:qk]' scope='rows' value="Speedup Sn = T1/Tn" /><encoding attr='space' class='0' field='[speedup].[none:x:qk]' field-type='quantitative' max='16.7' min='0.3' range-type='fixed' scope='cols' type='space' /><format attr='title' class='0' field='[speedup].[none:x:qk]' scope='cols' value="Procesos / núcleos n" /><encoding attr='space' class='0' field='[speedup].[avg:y_tramo:qk]' field-type='quantitative' fold='true' scope='rows' synchronized='true' type='space' /><format attr='display' class='0' field='[speedup].[avg:y_tramo:qk]' scope='rows' value='false' /></style-rule></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Automatic' />
+            <encodings><color column='[speedup].[none:serie:nk]' /></encodings>
+          </pane>
+          <pane id='1' y-axis-name='[speedup].[avg:y_serie:qk]' selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Circle' />
+            <encodings><color column='[speedup].[none:serie:nk]' /></encodings>
+            <style><style-rule element='mark'><format attr='size' value='1.2' /></style-rule></style>
+          </pane>
+          <pane id='2' y-axis-name='[speedup].[avg:y_tramo:qk]' selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Line' />
+            <encodings><color column='[speedup].[none:serie:nk]' /><lod column='[speedup].[none:tramo:nk]' /><path column='[speedup].[none:punto:ok]' /></encodings>
+            <style><style-rule element='mark'><format attr='size' value='0.6' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>([speedup].[avg:y_serie:qk] + [speedup].[avg:y_tramo:qk])</rows>
+        <cols>[speedup].[none:x:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="1b Eficiencia">
+      <layout-options>
+        <title><formatted-text><run bold='true' fontsize='11' fontcolor='#262626'>(b) Eficiencia paralela</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="1b Eficiencia" name='efficiency' /></datasources>
+          <datasource-dependencies datasource='efficiency'>
+            <column datatype='integer' name='[punto]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[serie]' role='dimension' type='nominal' />
+            <column datatype='string' name='[tramo]' role='dimension' type='nominal' />
+            <column datatype='real' name='[x]' role='dimension' type='quantitative' />
+            <column datatype='real' name='[y_serie]' role='measure' type='quantitative' />
+            <column datatype='real' name='[y_tramo]' role='measure' type='quantitative' />
+            <column-instance column='[y_serie]' derivation='Avg' name='[avg:y_serie:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[y_tramo]' derivation='Avg' name='[avg:y_tramo:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[x]' derivation='None' name='[none:x:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[serie]' derivation='None' name='[none:serie:nk]' pivot='key' type='nominal' />
+            <column-instance column='[tramo]' derivation='None' name='[none:tramo:nk]' pivot='key' type='nominal' />
+            <column-instance column='[punto]' derivation='None' name='[none:punto:ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style><style-rule element='table'><format attr='show-null-value-warning' value='false' /></style-rule><style-rule element='axis'><encoding attr='space' class='0' field='[efficiency].[avg:y_serie:qk]' field-type='quantitative' max='1.08' min='0' range-type='fixed' scope='rows' type='space' /><format attr='title' class='0' field='[efficiency].[avg:y_serie:qk]' scope='rows' value="Eficiencia En = Sn/n" /><encoding attr='space' class='0' field='[efficiency].[none:x:qk]' field-type='quantitative' max='16.7' min='0.3' range-type='fixed' scope='cols' type='space' /><format attr='title' class='0' field='[efficiency].[none:x:qk]' scope='cols' value="Procesos / núcleos n" /><encoding attr='space' class='0' field='[efficiency].[avg:y_tramo:qk]' field-type='quantitative' fold='true' scope='rows' synchronized='true' type='space' /><format attr='display' class='0' field='[efficiency].[avg:y_tramo:qk]' scope='rows' value='false' /></style-rule></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Automatic' />
+            <encodings><color column='[efficiency].[none:serie:nk]' /></encodings>
+          </pane>
+          <pane id='1' y-axis-name='[efficiency].[avg:y_serie:qk]' selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Circle' />
+            <encodings><color column='[efficiency].[none:serie:nk]' /></encodings>
+            <style><style-rule element='mark'><format attr='size' value='1.2' /></style-rule></style>
+          </pane>
+          <pane id='2' y-axis-name='[efficiency].[avg:y_tramo:qk]' selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Line' />
+            <encodings><color column='[efficiency].[none:serie:nk]' /><lod column='[efficiency].[none:tramo:nk]' /><path column='[efficiency].[none:punto:ok]' /></encodings>
+            <style><style-rule element='mark'><format attr='size' value='0.6' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>([efficiency].[avg:y_serie:qk] + [efficiency].[avg:y_tramo:qk])</rows>
+        <cols>[efficiency].[none:x:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="2 Precio y volatilidad">
+      <layout-options>
+        <title><formatted-text><run bold='true' fontsize='11' fontcolor='#262626'>Precio y volatilidad realizada anualizada (ventana 5 días)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="2 Precio y volatilidad" name='price_vol' /></datasources>
+          <datasource-dependencies datasource='price_vol'>
+            <column datatype='real' name='[close]' role='measure' type='quantitative' />
+            <column datatype='datetime' name='[fecha_hora]' role='dimension' type='ordinal' />
+            <column datatype='real' name='[rv_pct]' role='measure' type='quantitative' />
+            <column-instance column='[close]' derivation='Avg' name='[avg:close:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[rv_pct]' derivation='Avg' name='[avg:rv_pct:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[fecha_hora]' derivation='None' name='[none:fecha_hora:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style><style-rule element='table'><format attr='show-null-value-warning' value='false' /></style-rule><style-rule element='axis'><encoding attr='space' class='0' field='[price_vol].[avg:close:qk]' field-type='quantitative' max='1.22' min='0.96' range-type='fixed' scope='rows' type='space' /><format attr='title' class='0' field='[price_vol].[avg:close:qk]' scope='rows' value="EUR/USD (M15)" /><encoding attr='space' class='0' field='[price_vol].[avg:rv_pct:qk]' field-type='quantitative' max='21' min='0' range-type='fixed' scope='rows' type='space' /><format attr='title' class='0' field='[price_vol].[avg:rv_pct:qk]' scope='rows' value="Vol. realizada (%)" /><format attr='title' class='0' field='[price_vol].[none:fecha_hora:qk]' scope='cols' value="" /></style-rule></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Line' />
+            <encodings></encodings>
+            <style><style-rule element='mark'><format attr='mark-color' value='#1f5aa6' /><format attr='size' value='0.4' /></style-rule></style>
+          </pane>
+          <pane id='1' y-axis-name='[price_vol].[avg:close:qk]' selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Line' />
+            <encodings></encodings>
+            <style><style-rule element='mark'><format attr='mark-color' value='#1f5aa6' /><format attr='size' value='0.4' /></style-rule></style>
+          </pane>
+          <pane id='2' y-axis-name='[price_vol].[avg:rv_pct:qk]' selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Line' />
+            <encodings></encodings>
+            <style><style-rule element='mark'><format attr='mark-color' value='#e07b39' /><format attr='size' value='0.4' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>([price_vol].[avg:close:qk] + [price_vol].[avg:rv_pct:qk])</rows>
+        <cols>[price_vol].[none:fecha_hora:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="3a Histograma">
+      <layout-options>
+        <title><formatted-text><run bold='true' fontsize='11' fontcolor='#262626'>Colas pesadas: curtosis = 42.3  (línea roja: normal ajustada)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="3a Histograma" name='hist' /></datasources>
+          <datasource-dependencies datasource='hist'>
+            <column datatype='integer' name='[punto]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[tramo]' role='dimension' type='nominal' />
+            <column datatype='real' name='[x]' role='dimension' type='quantitative' />
+            <column datatype='real' name='[y_barra]' role='measure' type='quantitative' />
+            <column datatype='real' name='[y_normal]' role='measure' type='quantitative' />
+            <column-instance column='[y_barra]' derivation='Avg' name='[avg:y_barra:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[y_normal]' derivation='Avg' name='[avg:y_normal:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[x]' derivation='None' name='[none:x:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[tramo]' derivation='None' name='[none:tramo:nk]' pivot='key' type='nominal' />
+            <column-instance column='[punto]' derivation='None' name='[none:punto:ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style><style-rule element='table'><format attr='show-null-value-warning' value='false' /></style-rule><style-rule element='axis'><encoding attr='space' class='0' field='[hist].[avg:y_barra:qk]' field-type='quantitative' max='0.147' min='0' range-type='fixed' scope='rows' type='space' /><format attr='title' class='0' field='[hist].[avg:y_barra:qk]' scope='rows' value="Densidad" /><encoding attr='space' class='0' field='[hist].[none:x:qk]' field-type='quantitative' max='28.26' min='-29.36' range-type='fixed' scope='cols' type='space' /><format attr='title' class='0' field='[hist].[none:x:qk]' scope='cols' value="Retorno M15 (bp)" /><encoding attr='space' class='0' field='[hist].[avg:y_normal:qk]' field-type='quantitative' fold='true' scope='rows' synchronized='true' type='space' /><format attr='display' class='0' field='[hist].[avg:y_normal:qk]' scope='rows' value='false' /></style-rule></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Polygon' />
+            <encodings><lod column='[hist].[none:tramo:nk]' /><path column='[hist].[none:punto:ok]' /></encodings>
+            <style><style-rule element='mark'><format attr='mark-color' value='#4c7dbc' /></style-rule></style>
+          </pane>
+          <pane id='1' y-axis-name='[hist].[avg:y_barra:qk]' selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Polygon' />
+            <encodings><lod column='[hist].[none:tramo:nk]' /><path column='[hist].[none:punto:ok]' /></encodings>
+            <style><style-rule element='mark'><format attr='mark-color' value='#4c7dbc' /></style-rule></style>
+          </pane>
+          <pane id='2' y-axis-name='[hist].[avg:y_normal:qk]' selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Line' />
+            <encodings><lod column='[hist].[none:tramo:nk]' /><path column='[hist].[none:punto:ok]' /></encodings>
+            <style><style-rule element='mark'><format attr='mark-color' value='#c0392b' /><format attr='size' value='0.7' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>([hist].[avg:y_barra:qk] + [hist].[avg:y_normal:qk])</rows>
+        <cols>[hist].[none:x:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="3b QQ-plot">
+      <layout-options>
+        <title><formatted-text><run bold='true' fontsize='11' fontcolor='#262626'>QQ-plot frente a la Normal</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="3b QQ-plot" name='qq' /></datasources>
+          <datasource-dependencies datasource='qq'>
+            <column datatype='integer' name='[punto]' role='dimension' type='ordinal' />
+            <column datatype='real' name='[x]' role='dimension' type='quantitative' />
+            <column datatype='real' name='[y_ajuste]' role='measure' type='quantitative' />
+            <column datatype='real' name='[y_punto]' role='measure' type='quantitative' />
+            <column-instance column='[y_punto]' derivation='Avg' name='[avg:y_punto:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[y_ajuste]' derivation='Avg' name='[avg:y_ajuste:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[x]' derivation='None' name='[none:x:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[punto]' derivation='None' name='[none:punto:ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style><style-rule element='table'><format attr='show-null-value-warning' value='false' /></style-rule><style-rule element='axis'><encoding attr='space' class='0' field='[qq].[avg:y_punto:qk]' field-type='quantitative' max='170' min='-115' range-type='fixed' scope='rows' type='space' /><format attr='title' class='0' field='[qq].[avg:y_punto:qk]' scope='rows' value="Valores ordenados (bp)" /><encoding attr='space' class='0' field='[qq].[none:x:qk]' field-type='quantitative' max='4.8' min='-4.8' range-type='fixed' scope='cols' type='space' /><format attr='title' class='0' field='[qq].[none:x:qk]' scope='cols' value="Cuantiles teóricos" /><encoding attr='space' class='0' field='[qq].[avg:y_ajuste:qk]' field-type='quantitative' fold='true' scope='rows' synchronized='true' type='space' /><format attr='display' class='0' field='[qq].[avg:y_ajuste:qk]' scope='rows' value='false' /></style-rule></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Circle' />
+            <encodings><lod column='[qq].[none:punto:ok]' /></encodings>
+            <style><style-rule element='mark'><format attr='mark-color' value='#1f5aa6' /><format attr='size' value='0.5' /></style-rule></style>
+          </pane>
+          <pane id='1' y-axis-name='[qq].[avg:y_punto:qk]' selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Circle' />
+            <encodings><lod column='[qq].[none:punto:ok]' /></encodings>
+            <style><style-rule element='mark'><format attr='mark-color' value='#1f5aa6' /><format attr='size' value='0.5' /></style-rule></style>
+          </pane>
+          <pane id='2' y-axis-name='[qq].[avg:y_ajuste:qk]' selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Line' />
+            <encodings></encodings>
+            <style><style-rule element='mark'><format attr='mark-color' value='#c0392b' /><format attr='size' value='0.7' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>([qq].[avg:y_punto:qk] + [qq].[avg:y_ajuste:qk])</rows>
+        <cols>[qq].[none:x:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="4 Correlacion movil">
+      <layout-options>
+        <title><formatted-text><run bold='true' fontsize='11' fontcolor='#262626'>EUR/USD frente a DXY, GBP/USD y USD/JPY: relaciones cambiantes, no constantes</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="4 Correlación móvil" name='corr' /></datasources>
+          <datasource-dependencies datasource='corr'>
+            <column caption="Activo" datatype='string' name='[activo]' role='dimension' type='nominal' />
+            <column datatype='real' name='[correlacion]' role='measure' type='quantitative' />
+            <column datatype='date' name='[fecha]' role='dimension' type='ordinal' />
+            <column-instance column='[correlacion]' derivation='Avg' name='[avg:correlacion:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[fecha]' derivation='None' name='[none:fecha:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[activo]' derivation='None' name='[none:activo:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style><style-rule element='table'><format attr='show-null-value-warning' value='false' /></style-rule><style-rule element='axis'><encoding attr='space' class='0' field='[corr].[avg:correlacion:qk]' field-type='quantitative' max='1.0' min='-1.05' range-type='fixed' scope='rows' type='space' /><format attr='title' class='0' field='[corr].[avg:correlacion:qk]' scope='rows' value="Correlación móvil (60 días, retornos diarios)" /><format attr='title' class='0' field='[corr].[none:fecha:qk]' scope='cols' value="" /></style-rule></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Line' />
+            <encodings><color column='[corr].[none:activo:nk]' /></encodings>
+            <style><style-rule element='mark'><format attr='size' value='0.6' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>[corr].[avg:correlacion:qk]</rows>
+        <cols>[corr].[none:fecha:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="5 Coste en R">
+      <layout-options>
+        <title><formatted-text><run bold='true' fontsize='11' fontcolor='#262626'>El coste fijo pesa más cuando el stop es estrecho  (línea roja: mediana global = 0.25 R)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="5 Coste en R" name='cost' /></datasources>
+          <datasource-dependencies datasource='cost'>
+            <column datatype='integer' name='[punto]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[serie]' role='dimension' type='nominal' />
+            <column datatype='string' name='[tramo]' role='dimension' type='nominal' />
+            <column datatype='real' name='[x]' role='dimension' type='quantitative' />
+            <column datatype='real' name='[y_caja]' role='measure' type='quantitative' />
+            <column datatype='real' name='[y_tramo]' role='measure' type='quantitative' />
+            <column-instance column='[y_caja]' derivation='Avg' name='[avg:y_caja:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[y_tramo]' derivation='Avg' name='[avg:y_tramo:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[x]' derivation='None' name='[none:x:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[tramo]' derivation='None' name='[none:tramo:nk]' pivot='key' type='nominal' />
+            <column-instance column='[punto]' derivation='None' name='[none:punto:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[serie]' derivation='None' name='[none:serie:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style><style-rule element='table'><format attr='show-null-value-warning' value='false' /></style-rule><style-rule element='axis'><encoding attr='space' class='0' field='[cost].[avg:y_caja:qk]' field-type='quantitative' max='0.491' min='0' range-type='fixed' scope='rows' type='space' /><format attr='title' class='0' field='[cost].[avg:y_caja:qk]' scope='rows' value="Coste ida y vuelta en R (1.5 pips / stop)" /><encoding attr='space' class='0' field='[cost].[none:x:qk]' field-type='quantitative' max='23.6' min='-0.6' range-type='fixed' scope='cols' type='space' /><format attr='title' class='0' field='[cost].[none:x:qk]' scope='cols' value="Hora UTC" /><encoding attr='space' class='0' field='[cost].[avg:y_tramo:qk]' field-type='quantitative' fold='true' scope='rows' synchronized='true' type='space' /><format attr='display' class='0' field='[cost].[avg:y_tramo:qk]' scope='rows' value='false' /></style-rule></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Polygon' />
+            <encodings><lod column='[cost].[none:tramo:nk]' /><path column='[cost].[none:punto:ok]' /></encodings>
+            <style><style-rule element='mark'><format attr='mark-color' value='#cb7c4a' /></style-rule></style>
+          </pane>
+          <pane id='1' y-axis-name='[cost].[avg:y_caja:qk]' selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Polygon' />
+            <encodings><lod column='[cost].[none:tramo:nk]' /><path column='[cost].[none:punto:ok]' /></encodings>
+            <style><style-rule element='mark'><format attr='mark-color' value='#cb7c4a' /></style-rule></style>
+          </pane>
+          <pane id='2' y-axis-name='[cost].[avg:y_tramo:qk]' selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Line' />
+            <encodings><color column='[cost].[none:serie:nk]' /><lod column='[cost].[none:tramo:nk]' /><path column='[cost].[none:punto:ok]' /></encodings>
+            <style><style-rule element='mark'><format attr='size' value='0.35' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>([cost].[avg:y_caja:qk] + [cost].[avg:y_tramo:qk])</rows>
+        <cols>[cost].[none:x:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="6 Tasa positiva neta">
+      <layout-options>
+        <title><formatted-text><run bold='true' fontsize='11' fontcolor='#262626'>Tasa positiva NETA de costes por experimento (desarrollo) · TP:SL (× ATR) por horizonte (velas M15)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="6 Tasa positiva neta" name='posrate' /></datasources>
+          <datasource-dependencies datasource='posrate'>
+            <column caption="Horizonte (velas M15)" datatype='integer' name='[horizonte]' role='dimension' type='ordinal' />
+            <column caption="Tasa positiva neta" datatype='real' name='[tasa_positiva]' role='measure' type='quantitative' />
+            <column caption="TP:SL" datatype='string' name='[tp_sl]' role='dimension' type='nominal' />
+            <column caption="Universo" datatype='string' name='[universo]' role='dimension' type='nominal' />
+            <column-instance column='[tp_sl]' derivation='None' name='[none:tp_sl:nk]' pivot='key' type='nominal' />
+            <column-instance column='[universo]' derivation='None' name='[none:universo:nk]' pivot='key' type='nominal' />
+            <column-instance column='[horizonte]' derivation='None' name='[none:horizonte:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[tasa_positiva]' derivation='Avg' name='[avg:tasa_positiva:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <sort class='manual' column='[posrate].[none:universo:nk]' direction='ASC'><dictionary><bucket>&quot;solo EUR/USD&quot;</bucket><bucket>&quot;+ DXY/GBP/JPY&quot;</bucket></dictionary></sort>
+          <aggregation value='true' />
+        </view>
+        <style><style-rule element='table'><format attr='show-null-value-warning' value='false' /></style-rule><style-rule element='cell'><format attr='text-format' field='[posrate].[avg:tasa_positiva:qk]' value='n0.000' /></style-rule><style-rule element='mark'><encoding attr='color' field='[posrate].[avg:tasa_positiva:qk]' max='0.5' min='0.25' type='custom-interpolated'><color-palette custom='true' name='' type='ordered-sequential'><color>#f7fbff</color><color>#deebf7</color><color>#c6dbef</color><color>#9ecae1</color><color>#6baed6</color><color>#4292c6</color><color>#2171b5</color><color>#08519c</color><color>#08306b</color></color-palette></encoding></style-rule></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Square' />
+            <encodings><color column='[posrate].[avg:tasa_positiva:qk]' /><text column='[posrate].[avg:tasa_positiva:qk]' /></encodings>
+            <style><style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='false' /><format attr='size' value='8' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>[posrate].[none:tp_sl:nk]</rows>
+        <cols>([posrate].[none:universo:nk] / [posrate].[none:horizonte:ok])</cols>
+      </table>
+    </worksheet>
+    <worksheet name="7 Rango hora-dia">
+      <layout-options>
+        <title><formatted-text><run bold='true' fontsize='11' fontcolor='#262626'>Rango M15 medio (pips) por hora UTC y día: la liquidez concentra la oportunidad (y el coste relativo)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption="7 Rango hora-día" name='range' /></datasources>
+          <datasource-dependencies datasource='range'>
+            <column caption="Día" datatype='string' name='[dia]' role='dimension' type='nominal' />
+            <column caption="Hora UTC" datatype='integer' name='[hora_utc]' role='dimension' type='ordinal' />
+            <column caption="Rango (pips)" datatype='real' name='[rango_pips]' role='measure' type='quantitative' />
+            <column-instance column='[hora_utc]' derivation='None' name='[none:hora_utc:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[dia]' derivation='None' name='[none:dia:nk]' pivot='key' type='nominal' />
+            <column-instance column='[rango_pips]' derivation='Avg' name='[avg:rango_pips:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <sort class='manual' column='[range].[none:dia:nk]' direction='ASC'><dictionary><bucket>&quot;Lun&quot;</bucket><bucket>&quot;Mar&quot;</bucket><bucket>&quot;Mié&quot;</bucket><bucket>&quot;Jue&quot;</bucket><bucket>&quot;Vie&quot;</bucket><bucket>&quot;Sáb&quot;</bucket><bucket>&quot;Dom&quot;</bucket></dictionary></sort>
+          <aggregation value='true' />
+        </view>
+        <style><style-rule element='table'><format attr='show-null-value-warning' value='false' /></style-rule><style-rule element='mark'><encoding attr='color' field='[range].[avg:rango_pips:qk]' max='13.0' min='2.5' type='custom-interpolated'><color-palette custom='true' name='' type='ordered-sequential'><color>#ffffe5</color><color>#fff7bc</color><color>#fee391</color><color>#fec44f</color><color>#fe9929</color><color>#ec7014</color><color>#cc4c02</color><color>#993404</color><color>#662506</color></color-palette></encoding></style-rule></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Square' />
+            <encodings><color column='[range].[avg:rango_pips:qk]' /></encodings>
+            <style><style-rule element='mark'><format attr='size' value='8' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>[range].[none:hora_utc:ok]</rows>
+        <cols>[range].[none:dia:nk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Articulo final">
+      <style />
+      <size maxheight='2060' maxwidth='1600' minheight='2060' minwidth='1600' />
+      <datasources>
+        <datasource caption="4 Correlación móvil" name='corr' />
+        <datasource caption="6 Tasa positiva neta" name='posrate' />
+        <datasource caption="7 Rango hora-día" name='range' />
+      </datasources>
+      <datasource-dependencies datasource='corr'>
+        <column caption="Activo" datatype='string' name='[activo]' role='dimension' type='nominal' />
+        <column-instance column='[activo]' derivation='None' name='[none:activo:nk]' pivot='key' type='nominal' />
+      </datasource-dependencies>
+      <datasource-dependencies datasource='posrate'>
+        <column caption="Tasa positiva neta" datatype='real' name='[tasa_positiva]' role='measure' type='quantitative' />
+        <column-instance column='[tasa_positiva]' derivation='Avg' name='[avg:tasa_positiva:qk]' pivot='key' type='quantitative' />
+      </datasource-dependencies>
+      <datasource-dependencies datasource='range'>
+        <column caption="Rango (pips)" datatype='real' name='[rango_pips]' role='measure' type='quantitative' />
+        <column-instance column='[rango_pips]' derivation='Avg' name='[avg:rango_pips:qk]' pivot='key' type='quantitative' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='3' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='1942' id='101' w='98500' x='750' y='388' type-v2='text'><formatted-text><run bold='true' fontcolor='#262626' fontsize='17'>Artículo final · Analítica de riesgo cambiario EUR/USD</run></formatted-text></zone>
+          <zone h='2136' id='102' w='98500' x='750' y='2524' type-v2='text'><formatted-text><run fontcolor='#1f5aa6' fontsize='10'>●  Feature engineering (MP)          </run><run fontcolor='#7f8c8d' fontsize='10'>●  Triple barrier (MP)          </run><run fontcolor='#e07b39' fontsize='10'>●  Walk-forward (MP)          </run><run fontcolor='#2e8b57' fontsize='10'>●  Spark ETL          </run><run fontcolor='#000000' fontsize='10'>- - -  Ideal          </run><run fontcolor='#c0392b' fontsize='10'>- - -  Núcleos físicos          </run></formatted-text></zone>
+          <zone h='21359' id='103' w='48875' x='750' y='4854' name="1a Speedup" show-title='true' />
+          <zone h='21359' id='104' w='48875' x='50375' y='4854' name="1b Eficiencia" show-title='true' />
+          <zone h='24272' id='105' w='48875' x='750' y='26796' name="2 Precio y volatilidad" show-title='true' />
+          <zone h='24272' id='106' w='24438' x='50375' y='26796' name="3a Histograma" show-title='true' />
+          <zone h='24272' id='107' w='24438' x='74812' y='26796' name="3b QQ-plot" show-title='true' />
+          <zone h='2136' id='108' w='48875' x='750' y='51650' leg-item-layout='horz' name="4 Correlacion movil" pane-specification-id='0' param='[corr].[none:activo:nk]' show-title='false' type-v2='color' />
+          <zone h='20097' id='109' w='48875' x='750' y='53786' name="4 Correlacion movil" show-title='true' />
+          <zone h='22233' id='110' w='48875' x='50375' y='51650' name="5 Coste en R" show-title='true' />
+          <zone h='21068' id='111' w='47500' x='750' y='74466' name="6 Tasa positiva neta" show-title='true' />
+          <zone h='3495' id='112' w='21250' x='750' y='95922' name="6 Tasa positiva neta" pane-specification-id='0' param='[posrate].[avg:tasa_positiva:qk]' show-title='true' type-v2='color' />
+          <zone h='24951' id='113' w='40000' x='49000' y='74466' name="7 Rango hora-dia" show-title='true' />
+          <zone h='4369' id='114' w='9500' x='89750' y='74466' name="7 Rango hora-dia" pane-specification-id='0' param='[range].[avg:rango_pips:qk]' show-title='true' type-v2='color' />
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='dashboard' maximized='true' name="Articulo final">
+      <viewpoints><viewpoint name="1a Speedup" /><viewpoint name="1b Eficiencia" /><viewpoint name="2 Precio y volatilidad" /><viewpoint name="3a Histograma" /><viewpoint name="3b QQ-plot" /><viewpoint name="4 Correlacion movil" /><viewpoint name="5 Coste en R" /><viewpoint name="6 Tasa positiva neta"><zoom type='entire-view' /></viewpoint><viewpoint name="7 Rango hora-dia"><zoom type='entire-view' /></viewpoint></viewpoints>
+      <active id='-1' />
+    </window>
+    <window class='worksheet' name="1a Speedup"><cards><edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge><edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge></cards></window>
+    <window class='worksheet' name="1b Eficiencia"><cards><edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge><edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge></cards></window>
+    <window class='worksheet' name="2 Precio y volatilidad"><cards><edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge><edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge></cards></window>
+    <window class='worksheet' name="3a Histograma"><cards><edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge><edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge></cards></window>
+    <window class='worksheet' name="3b QQ-plot"><cards><edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge><edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge></cards></window>
+    <window class='worksheet' name="4 Correlacion movil"><cards><edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge><edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge></cards></window>
+    <window class='worksheet' name="5 Coste en R"><cards><edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge><edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge></cards></window>
+    <window class='worksheet' name="6 Tasa positiva neta"><cards><edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge><edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge></cards></window>
+    <window class='worksheet' name="7 Rango hora-dia"><cards><edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge><edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge></cards></window>
+  </windows>
+</workbook>

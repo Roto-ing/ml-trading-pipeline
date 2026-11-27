@@ -1,3 +1,4 @@
+# Este archivo: pruebas de los informes del paper forward.
 """Informes del paper forward (diario, semanal, final): función pura del ledger, corte «hasta el final del periodo», sin estimaciones con muestras pequeñas, clases de evidencia
 separadas, puertas de promoción, incidentes, escritura idempotente y CLI."""
 

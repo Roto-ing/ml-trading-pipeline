@@ -1,3 +1,4 @@
+# Este archivo: parametros del pipeline en un solo lugar.
 # config.py
 """Configuración centralizada del pipeline.
 

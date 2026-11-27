@@ -1,3 +1,4 @@
+# Este archivo: pruebas de las ordenes pendientes (paper).
 """Ejecución pendiente: señal al cierre de t → primer quote válido de t+1 → reconciliación con Open[t+1] histórico."""
 
 from __future__ import annotations

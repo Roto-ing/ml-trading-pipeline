@@ -1,11 +1,13 @@
+# Este archivo: convierte los bloques de texto del paper a LaTeX y a Word.
 """Motor mínimo de documentos: bloques → LaTeX (IEEEtran conference) y DOCX (2 columnas).
 
 Bloques soportados::
 
     ("title", str) · ("authors", [(name, affil)]) · ("abstract", str) · ("keywords", str)
     ("h1", str) · ("h2", str) · ("p", str) · ("eq", latex, plain) · ("bullets", [str])
-    ("table", caption, header, rows, label) · ("fig", path, caption, label, wide: bool)
+    ("table", caption, header, rows, label[, wide[, columnas_latex[, anchos_docx]]]) · ("fig", path, caption, label, wide: bool)
     ("refs", [str])
+    ("decl", titulo, [parrafos])   # apartado final (despues de las referencias), p. ej. la declaracion de uso de IA
 
 En los párrafos, el texto entre ``$...$`` es LaTeX matemático. Fuera de ``$`` se escapan
 ``% & _ # $``. Las citas se escriben como ``[n]``.
@@ -68,6 +70,7 @@ def to_latex(blocks: list, lang: str) -> str:
             r"\graphicspath{{figures/}}", r"\begin{document}"]
     body: list[str] = []
     refs: list[str] = []
+    decl = None
     title = authors = abstract = keywords = None
     for b in blocks:
         kind = b[0]
@@ -95,7 +98,7 @@ def to_latex(blocks: list, lang: str) -> str:
             _, caption, header, rows, label = b[:5]
             wide = len(b) > 5 and b[5]
             env = "table*" if wide else "table"
-            cols = "l" + "r" * (len(header) - 1)
+            cols = b[6] if len(b) > 6 and b[6] else "l" + "r" * (len(header) - 1)   # b[6]: columnas LaTeX propias (p{..}) para tablas de texto
             t = [rf"\begin{{{env}}}[!t]", r"\centering", r"\footnotesize", rf"\caption{{{esc(caption)}}}",
                  rf"\label{{{label}}}", r"\setlength{\tabcolsep}{3pt}", rf"\begin{{tabular}}{{{cols}}}", r"\toprule",
                  " & ".join(rf"\textbf{{{esc(h)}}}" for h in header) + r" \\", r"\midrule"]
@@ -112,10 +115,18 @@ def to_latex(blocks: list, lang: str) -> str:
                                    rf"\caption{{{esc(caption)}}}", rf"\label{{{label}}}", rf"\end{{{env}}}"]))
         elif kind == "refs":
             refs = b[1]
+        elif kind == "decl":
+            decl = (b[1], b[2])
     out = head + [rf"\title{{{esc(title)}}}"]
     if authors:
-        blocks_a = [rf"\IEEEauthorblockN{{{esc(n)}}}" + "\n" +
-                    r"\IEEEauthorblockA{" + r"\\".join(esc(x) for x in a.split("\\\\")) + "}" for n, a in authors]
+        if len(authors) > 1 and len({a for _, a in authors}) == 1:
+            # varios autores con la misma afiliacion: nombres de 3 en 3 y la afiliacion una sola vez
+            filas = [", ".join(esc(n) for n, _ in authors[i:i + 3]) for i in range(0, len(authors), 3)]
+            blocks_a = [r"\IEEEauthorblockN{" + r"\\".join(filas) + "}" + "\n" +
+                        r"\IEEEauthorblockA{" + r"\\".join(esc(x) for x in authors[0][1].split("\\\\")) + "}"]
+        else:
+            blocks_a = [rf"\IEEEauthorblockN{{{esc(n)}}}" + "\n" +
+                        r"\IEEEauthorblockA{" + r"\\".join(esc(x) for x in a.split("\\\\")) + "}" for n, a in authors]
         out.append(r"\author{" + r"\and ".join(blocks_a) + "}")
     out += [r"\maketitle"]
     if abstract:
@@ -127,6 +138,9 @@ def to_latex(blocks: list, lang: str) -> str:
         out.append(r"\begin{thebibliography}{99}")
         out += [rf"\bibitem{{r{i}}} {esc(r)}" for i, r in enumerate(refs, start=1)]
         out.append(r"\end{thebibliography}")
+    if decl:
+        out.append(rf"\section*{{{esc(decl[0])}}}")
+        out += [esc(par) + "\n" for par in decl[1]]
     out.append(r"\end{document}")
     return "\n\n".join(out)
 
@@ -170,6 +184,7 @@ def to_docx(blocks: list, path: Path, fig_dir: Path, lang: str) -> None:
              "XIX", "XX"]
     started_cols = False
     refs: list[str] = []
+    decl = None
 
     def ensure_cols():
         nonlocal started_cols
@@ -188,12 +203,22 @@ def to_docx(blocks: list, path: Path, fig_dir: Path, lang: str) -> None:
         elif kind == "authors":
             p = doc.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            for name, affil in b[1]:
-                r = p.add_run(name + "\n")
-                r.font.size = Pt(11)
-                r2 = p.add_run(affil.replace(r"\\", "\n") + "\n")
+            autores = b[1]
+            if len(autores) > 1 and len({a for _, a in autores}) == 1:
+                # misma afiliacion: nombres de 3 en 3 y la afiliacion una sola vez
+                for i in range(0, len(autores), 3):
+                    r = p.add_run(",  ".join(n for n, _ in autores[i:i + 3]) + "\n")
+                    r.font.size = Pt(11)
+                r2 = p.add_run(autores[0][1].replace(r"\\", "\n") + "\n")
                 r2.italic = True
                 r2.font.size = Pt(9)
+            else:
+                for name, affil in autores:
+                    r = p.add_run(name + "\n")
+                    r.font.size = Pt(11)
+                    r2 = p.add_run(affil.replace(r"\\", "\n") + "\n")
+                    r2.italic = True
+                    r2.font.size = Pt(9)
         elif kind == "abstract":
             ensure_cols()
             p = doc.add_paragraph()
@@ -215,6 +240,7 @@ def to_docx(blocks: list, path: Path, fig_dir: Path, lang: str) -> None:
             sub_n = 0
             p = doc.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.paragraph_format.keep_with_next = True
             label = b[1] if b[1].lower().startswith(("referenc", "apéndice")) else f"{roman[sec_n]}. {b[1]}"
             if not b[1].lower().startswith("referenc"):
                 sec_n += 1
@@ -249,6 +275,7 @@ def to_docx(blocks: list, path: Path, fig_dir: Path, lang: str) -> None:
             tab_n += 1
             p = doc.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.paragraph_format.keep_with_next = True   # el titulo de la tabla va pegado a la tabla
             r = p.add_run(f"TABLE {roman[tab_n - 1]}\n{caption.upper()}" if lang == "en"
                           else f"TABLA {roman[tab_n - 1]}\n{caption.upper()}")
             r.font.size = Pt(8)
@@ -267,6 +294,28 @@ def to_docx(blocks: list, path: Path, fig_dir: Path, lang: str) -> None:
                     cells[i].text = ""
                     run = cells[i].paragraphs[0].add_run(plain_math(str(v)) if "$" in str(v) else str(v))
                     run.font.size = Pt(7.5)
+            for ri, row in enumerate(t.rows):  # una fila no se parte entre páginas; el encabezado se repite si la tabla cruza página
+                if not wide and ri < len(t.rows) - 1:  # tablas de una columna: las filas van juntas para no partir la tabla entre columnas
+                    for cell in row.cells:
+                        for par in cell.paragraphs:
+                            par.paragraph_format.keep_with_next = True
+                trPr = row._tr.get_or_add_trPr()
+                trPr.append(OxmlElement("w:cantSplit"))
+                if ri == 0:
+                    trPr.append(OxmlElement("w:tblHeader"))
+            widths = b[7] if len(b) > 7 and b[7] else None   # b[7]: anchos de columna en pulgadas (suman ≈ 7.2 si es ancha, ≈ 3.4 si no)
+            if widths:
+                t.autofit = False
+                for row in t.rows:
+                    for ci, cell in enumerate(row.cells):
+                        cell.width = Inches(widths[ci])
+            elif wide and len(header) > 4:  # primera columna (texto) más ancha: evita que los nombres se partan en varias líneas
+                t.autofit = False
+                first_w, total_w = 1.7, 7.2
+                other_w = (total_w - first_w) / (len(header) - 1)
+                for row in t.rows:
+                    for ci, cell in enumerate(row.cells):
+                        cell.width = Inches(first_w if ci == 0 else other_w)
             if wide:
                 doc.add_paragraph().paragraph_format.space_after = Pt(2)
                 _columns(doc.add_section(WD_SECTION.CONTINUOUS), 2)
@@ -280,6 +329,7 @@ def to_docx(blocks: list, path: Path, fig_dir: Path, lang: str) -> None:
             if src.exists():
                 doc.add_picture(str(src), width=Inches(6.4 if wide else 3.4))
                 doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+                doc.paragraphs[-1].paragraph_format.keep_with_next = True   # la figura y su pie no se separan
             p = doc.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER if wide else WD_ALIGN_PARAGRAPH.LEFT
             r = p.add_run(f"Fig. {fig_n}. ")
@@ -289,6 +339,8 @@ def to_docx(blocks: list, path: Path, fig_dir: Path, lang: str) -> None:
                 _columns(doc.add_section(WD_SECTION.CONTINUOUS), 2)
         elif kind == "refs":
             refs = b[1]
+        elif kind == "decl":
+            decl = (b[1], b[2])
     if refs:
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -298,5 +350,18 @@ def to_docx(blocks: list, path: Path, fig_dir: Path, lang: str) -> None:
             p.paragraph_format.left_indent = Inches(0.25)
             p.paragraph_format.first_line_indent = Inches(-0.25)
             _runs(p, f"[{i}] {ref}", 8)
+    if decl:  # apartado final (despues de las referencias)
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_before = Pt(8)
+        p.paragraph_format.keep_with_next = True   # que el titulo no quede solo al final de una pagina
+        p.add_run(decl[0].upper()).font.size = Pt(10)
+        for par in decl[1]:
+            p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            p.paragraph_format.space_after = Pt(2)
+            _runs(p, par, 9)
     doc.core_properties.title = next((b[1] for b in blocks if b[0] == "title"), "")
+    doc.core_properties.author = ", ".join(n for b in blocks if b[0] == "authors" for n, _ in b[1])  # si no, el PDF dice "python-docx"
+    doc.core_properties.comments = ""  # quita el "generated by python-docx" de la plantilla
     doc.save(path)

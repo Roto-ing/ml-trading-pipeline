@@ -1,3 +1,4 @@
+# Este archivo: comandos de consola para correr el pipeline.
 """Punto de entrada de consola para reproducir una corrida."""
 
 from __future__ import annotations

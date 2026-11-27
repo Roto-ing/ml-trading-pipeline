@@ -1,3 +1,4 @@
+# Este archivo: pagina del dashboard con la auditoria de ejecucion, costes y puertas de validacion.
 """Command Center · auditoría de ejecución, costes, paridad y puertas de validación PAPER (EUR/USD M15).
 
 Lee los punteros ``reports/*_LATEST.json`` que escriben ``execution_parity_audit``, ``cost_audit``, ``multiplicity_report``, ``hypotheses``,

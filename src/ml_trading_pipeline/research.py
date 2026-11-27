@@ -1,3 +1,4 @@
+# Este archivo: corre todo el proyecto de principio a fin (EDA, walk-forward, benchmarks, Spark, BI).
 """Orquestador end-to-end del sistema de analítica (Proyecto Integrador).
 
 Etapas (cada una cronometrada)::

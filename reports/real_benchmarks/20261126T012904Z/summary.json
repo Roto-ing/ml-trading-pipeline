@@ -1,0 +1,189 @@
+{
+  "run_id": "20261126T012904Z",
+  "repeats": 1,
+  "hardware": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "python": "3.13.14",
+    "logical_cpus": 16,
+    "physical_cpus": 8,
+    "ram_gb": 15.3
+  },
+  "panel": {
+    "csv": "data\\processed\\real_panel\\market_panel.csv",
+    "rows": 335711,
+    "megabytes": 22.39,
+    "sha256": "216571a4dab1db1561786b98eda5dc756195d82f358ecceb8c0f814ccf44d2d9",
+    "series": [
+      {
+        "path_id": 0,
+        "alias": "EURUSD_M15",
+        "file": "eurusd_m15_mt5.csv",
+        "rows": 99999,
+        "source_sha256": "c806009ff7948d907c76da801449a1dc625d5429e0e79244c2a2d24525e4ffcb",
+        "first": "2022-11-02 02:45:00+00:00",
+        "last": "2026-11-06 21:30:00+00:00"
+      },
+      {
+        "path_id": 1,
+        "alias": "GBPUSD_M15",
+        "file": "gbpusd_m15_mt5.csv",
+        "rows": 100583,
+        "source_sha256": "9cb1e643497e44baca4f550e0ec6e890714c17143b2af745d1a43a369c3948f5",
+        "first": "2022-10-25 00:00:00+00:00",
+        "last": "2026-11-06 21:30:00+00:00"
+      },
+      {
+        "path_id": 2,
+        "alias": "EURUSD_M5",
+        "file": "eurusd_m5_mt5.csv",
+        "rows": 99999,
+        "source_sha256": "567ccdffdf9584f22f675b7acbe526a856aa556c19368885f5fabd650459123b",
+        "first": "2025-07-07 05:00:00+00:00",
+        "last": "2026-11-06 21:50:00+00:00"
+      },
+      {
+        "path_id": 3,
+        "alias": "EURUSD_H1",
+        "file": "eurusd.csv",
+        "rows": 35130,
+        "source_sha256": "3590da3558aca4544dd6e3a226fb08029bc34817bbb8e1cda3bd049e414b742d",
+        "first": "2021-01-03 22:00:00+00:00",
+        "last": "2026-08-21 20:00:00+00:00"
+      }
+    ],
+    "synthetic_rows": 0,
+    "note": "Panel 100 % real (broker MT5 demo). Sin remuestreo ni datos simulados.",
+    "created_utc": "2026-11-26T01:29:10+00:00"
+  },
+  "equivalence": {
+    "feature_engineering": true,
+    "triple_barrier_decomposition": true,
+    "walkforward": true
+  },
+  "fault_tolerance": {
+    "injected_exception": {
+      "tasks": 8,
+      "failures_injected": 8,
+      "retries_used": 8,
+      "unrecovered": 0,
+      "identical_output": true,
+      "wall_time_s": 5.17
+    },
+    "worker_crash": {
+      "tasks": 8,
+      "pool_broken": true,
+      "recovered_serially": true,
+      "identical_output": true,
+      "wall_time_s": 5.94
+    }
+  },
+  "spark": {
+    "status": "skipped"
+  },
+  "scaling": [
+    {
+      "workload": "real_feature_engineering",
+      "workers": 1,
+      "wall_time_s": 17.3745782999,
+      "wall_time_std": null,
+      "repeats": 1,
+      "tasks": 6,
+      "load_imbalance": 1.0,
+      "failures": 0,
+      "speedup": 1.0,
+      "efficiency": 1.0,
+      "karp_flatt": null,
+      "amdahl_serial_fraction": 0.9529044808,
+      "amdahl_predicted_speedup": 1.0,
+      "throughput_tasks_per_s": 0.3453321224,
+      "peak_rss_mb": 602.1
+    },
+    {
+      "workload": "real_feature_engineering",
+      "workers": 6,
+      "wall_time_s": 16.6926945,
+      "wall_time_std": null,
+      "repeats": 1,
+      "tasks": 6,
+      "load_imbalance": 1.1711270343,
+      "failures": 0,
+      "speedup": 1.040849235,
+      "efficiency": 0.1734748725,
+      "karp_flatt": 0.952904724,
+      "amdahl_serial_fraction": 0.9529044808,
+      "amdahl_predicted_speedup": 1.0408494545,
+      "throughput_tasks_per_s": 0.3594386754,
+      "peak_rss_mb": 1746.3
+    },
+    {
+      "workload": "real_triple_barrier_decomp",
+      "workers": 1,
+      "wall_time_s": 7.8194375001,
+      "wall_time_std": null,
+      "repeats": 1,
+      "tasks": 16,
+      "load_imbalance": 1.0,
+      "failures": 0,
+      "speedup": 1.0,
+      "efficiency": 1.0,
+      "karp_flatt": null,
+      "amdahl_serial_fraction": 0.9999941519,
+      "amdahl_predicted_speedup": 1.0,
+      "throughput_tasks_per_s": 2.0461829895,
+      "peak_rss_mb": 451.1
+    },
+    {
+      "workload": "real_triple_barrier_decomp",
+      "workers": 16,
+      "wall_time_s": 9.8411805,
+      "wall_time_std": null,
+      "repeats": 1,
+      "tasks": 16,
+      "load_imbalance": 1.9636813842,
+      "failures": 0,
+      "speedup": 0.7945629592,
+      "efficiency": 0.0496601849,
+      "karp_flatt": 1.275790409,
+      "amdahl_serial_fraction": 0.9999941519,
+      "amdahl_predicted_speedup": 1.0000054826,
+      "throughput_tasks_per_s": 1.6258212112,
+      "peak_rss_mb": 3216.3
+    },
+    {
+      "workload": "real_walkforward_m15",
+      "workers": 1,
+      "wall_time_s": 118.3153074,
+      "wall_time_std": null,
+      "repeats": 1,
+      "tasks": 12,
+      "load_imbalance": 1.0,
+      "failures": 0,
+      "speedup": 1.0,
+      "efficiency": 1.0,
+      "karp_flatt": null,
+      "amdahl_serial_fraction": 0.1449203591,
+      "amdahl_predicted_speedup": 1.0,
+      "throughput_tasks_per_s": 0.1014239008,
+      "peak_rss_mb": 639.5
+    },
+    {
+      "workload": "real_walkforward_m15",
+      "workers": 12,
+      "wall_time_s": 25.5770837,
+      "wall_time_std": null,
+      "repeats": 1,
+      "tasks": 12,
+      "load_imbalance": 1.6308211413,
+      "failures": 0,
+      "speedup": 4.6258325925,
+      "efficiency": 0.3854860494,
+      "karp_flatt": 0.1449206909,
+      "amdahl_serial_fraction": 0.1449203591,
+      "amdahl_predicted_speedup": 4.625839101,
+      "throughput_tasks_per_s": 0.4691699859,
+      "peak_rss_mb": 3580.4
+    }
+  ],
+  "note": "Speedup = T_1/T_n con T_1 en proceso fresco; eficiencia = S_n/n. Speedups limitados por núcleos físicos (8 núcleos, 16 hilos lógicos), por el número de tareas y por la carga heterogénea."
+}

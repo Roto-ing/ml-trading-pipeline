@@ -1,3 +1,4 @@
+# Este archivo: prueba de que agregar velas nuevas no cambia las features pasadas.
 import pandas as pd
 
 from ml_trading_pipeline.config import FeatureConfig

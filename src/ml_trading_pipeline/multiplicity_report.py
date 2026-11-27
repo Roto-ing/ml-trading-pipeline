@@ -1,3 +1,4 @@
+# Este archivo: cuenta y corrige todas las variantes probadas en la busqueda.
 """Contabilidad completa de multiplicidad sobre TODAS las variantes exploradas (Fase 3).
 
 Une las corridas registradas (etapa 3: 930 experimentos con familias fijas; selección anidada por fold; hipótesis económicas de la Fase 4) y calcula:

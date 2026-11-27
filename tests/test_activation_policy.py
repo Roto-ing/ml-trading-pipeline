@@ -1,3 +1,4 @@
+# Este archivo: pruebas de la politica de activacion: si no hay evidencia, se abstiene.
 """Política de activación financiera: selección temporal de umbral, ABSTAIN sin fallback y bloqueo de operaciones."""
 
 from __future__ import annotations

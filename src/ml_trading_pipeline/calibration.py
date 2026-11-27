@@ -1,3 +1,4 @@
+# Este archivo: calibra las probabilidades del modelo con splines monotonos.
 """Calibración probabilística robusta con B-Splines cúbicos monótonos.
 
 ``MonotoneSplineCalibrator`` aprende ``g: score → P(y=1)`` así:

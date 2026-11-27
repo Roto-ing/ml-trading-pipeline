@@ -1,3 +1,4 @@
+# Este archivo: arma el libro de Tableau (.twb/.twbx) con los datos del proyecto.
 """Genera el libro de Tableau (.twb y .twbx empaquetado) del Command Center de búsqueda de señal.
 
 Fuentes: ``data/processed/bi/fact_alpha_*.csv`` (las produce ``python -m ml_trading_pipeline.alpha_report``).

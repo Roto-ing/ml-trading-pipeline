@@ -1,3 +1,4 @@
+# Este archivo: pruebas de la vela en que se ejecuta una orden pendiente.
 """La entrada y la expiración parten de la vela EFECTIVAMENTE ejecutada; un fill fuera de t+1 nunca se registra como t+1."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# Este archivo: valida si la estrategia gana dinero despues de costes (walk-forward).
 """Investigación de edge: walk-forward financiero, neto de costes, con política de activación.
 
     python -m ml_trading_pipeline.edge_research --csv data/raw/eurusd.csv --folds 6

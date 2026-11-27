@@ -1,3 +1,4 @@
+# Este archivo: compara el precio de entrada esperado con el que se observo en paper.
 """Monitor de ejecución OBSERVADA (paper): Open[t+1] histórico vs fill observado, spread por hora y coste observado vs asumido.
 
 Lee ``runtime/execution_audit.csv`` (una fila ``EXECUTION`` por orden y, cuando ``Open[t+1]`` ya es histórico, una fila ``RECONCILED``). No inventa

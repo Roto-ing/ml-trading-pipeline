@@ -1,3 +1,4 @@
+# Este archivo: graficas opcionales.
 """Visualizaciones opcionales; se mantienen fuera del core de cálculo."""
 
 from __future__ import annotations

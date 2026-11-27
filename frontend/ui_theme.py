@@ -1,3 +1,4 @@
+# Este archivo: colores y estilos que comparten todas las paginas del dashboard.
 """Sistema visual compartido ("warm charcoal") para el dashboard de trading.
 
 Convenciones de color (semanticas, nunca decorativas):

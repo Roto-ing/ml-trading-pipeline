@@ -1,3 +1,4 @@
+# Este archivo: pruebas del motor de busqueda de senal.
 """Motor de búsqueda: equivalencia con el backtester, aislamiento del holdout, reproducibilidad, puertas y multiplicidad."""
 
 from __future__ import annotations

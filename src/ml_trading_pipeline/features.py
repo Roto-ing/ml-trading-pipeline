@@ -1,3 +1,4 @@
+# Este archivo: calcula las variables (features) a partir de las velas, solo con datos del pasado.
 """Feature engineering causal institucional para series OHLCV en EURUSD M15.
 
 Genera un conjunto de características de alta relación señal-ruido (SNR) diseñadas

@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "streamlit", "run", "frontend/app.py", "--server.headless", "true", "--server.port", "8501", "--browser.gatherUsageStats", "false"],
       "port": 8501
+    },
+    {
+      "name": "dashboard-demo",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-Command", "$env:ML_TRADING_RUNTIME_DIR = Join-Path (Get-Location) 'runtime\\demo_mock'; python -m streamlit run frontend/app.py --server.headless true --server.port 8501 --browser.gatherUsageStats false"],
+      "port": 8501
     }
   ]
 }

@@ -1,3 +1,4 @@
+# Este archivo: decide el estado de la estrategia segun su resultado neto de costes.
 """Evidencia financiera neta de costes y política de activación (VALIDATED / RESEARCH_ONLY / ABSTAIN).
 
 Separa explícitamente cuatro planos que no deben mezclarse:

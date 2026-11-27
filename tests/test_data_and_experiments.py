@@ -1,3 +1,4 @@
+# Este archivo: pruebas de los datos trazables y de los experimentos.
 """Datos trazables, anti-leakage de joins cross-asset y protocolo de experimentos (dev / holdout sellado)."""
 
 from __future__ import annotations

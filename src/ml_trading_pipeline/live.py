@@ -1,3 +1,4 @@
+# Este archivo: servicio paper trading: lee velas, calcula la senal y registra operaciones simuladas (sin ordenes reales).
 """Inferencia live segura para MT5, exclusivamente en modo paper."""
 
 from __future__ import annotations

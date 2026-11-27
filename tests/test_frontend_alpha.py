@@ -1,3 +1,4 @@
+# Este archivo: pruebas de la pagina de busqueda de senal.
 """Página de búsqueda de señal: mensaje de no-edge, nunca verde sin VALIDATED, y esquema de las tablas BI alpha."""
 
 from __future__ import annotations

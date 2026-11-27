@@ -1,3 +1,4 @@
+# Este archivo: pruebas de las optimizaciones del pipeline.
 """Tests unitarios para las optimizaciones institucionales del pipeline:
 
 1. Filtrado CUSUM / Volatilidad y Triple Barrier asimétrico en targets.py.

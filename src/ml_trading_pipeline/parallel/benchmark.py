@@ -1,3 +1,4 @@
+# Este archivo: mide speedup y eficiencia del procesamiento paralelo.
 """Medición de rendimiento paralelo (Requisito R5).
 
 Para ``n`` workers y tiempo de pared ``T_n``:

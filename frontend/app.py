@@ -1,3 +1,4 @@
+# Este archivo: pagina principal del dashboard (Streamlit): muestra el estado del paper trading.
 """Terminal de monitoreo paper trading (solo lectura sobre el directorio runtime).
 
 Lee ``state.json``, ``status.json`` (heartbeat del servicio), ``notifications.json``

@@ -1,3 +1,4 @@
+# Este archivo: archivos de estado del paper trading (que se guarda y donde).
 """Archivos de estado y ledger para ejecuciones paper reproducibles."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# Este archivo: pruebas de las puertas y la multiplicidad de H1/H4.
 """Multiplicidad acumulada y puertas G1–G11 de la familia nueva: cada puerta se activa por separado, los controles detectan un canal defectuoso, el Reality Check conserva potencia
 con la matriz acumulada, el reparto por folds de series diarias y el ensamblado de extremo a extremo sobre las corridas reales (sin tocar puntero, documento ni holdout)."""
 

@@ -1,3 +1,4 @@
+# Este archivo: pruebas de la conexion de solo lectura a MetaTrader 5.
 """Adaptador MT5 estricto de solo lectura y preflight: lista blanca de la API, cuenta DEMO, símbolo exacto y visible, solo velas forward, velas cerradas con el reloj más lento, guarda horaria."""
 
 from __future__ import annotations

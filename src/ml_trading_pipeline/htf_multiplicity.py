@@ -1,3 +1,4 @@
+# Este archivo: corrige por pruebas multiples los resultados de H1/H4 y macro.
 """Multiplicidad acumulada y puertas PAPER G1–G11 de la familia nueva (H1/H4 + H2 + macro) — preregistro ``docs/PREREGISTRO_H1_H4_MACRO.md`` §10.
 
 No elige nada: aplica las puertas fijadas a priori de :mod:`paper_validation` a TODAS las variantes nuevas, calcula White Reality Check y Hansen SPA (a) de la familia nueva y (b) acumulados con las

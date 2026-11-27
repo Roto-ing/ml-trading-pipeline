@@ -1,3 +1,4 @@
+# Este archivo: metricas de clasificacion del modelo.
 """Métricas de clasificación del modelo."""
 
 from __future__ import annotations

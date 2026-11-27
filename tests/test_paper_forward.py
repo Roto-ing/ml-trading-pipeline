@@ -1,3 +1,4 @@
+# Este archivo: pruebas del paper forward.
 """Paper forward: motor causal (equivalencia con la investigación, causalidad, operaciones calculadas a mano), ejecución observada, registro congelado, ledger sellado,
 ingestión forward-only, evidencia y garantías de seguridad (sin órdenes, sin leer desarrollo/holdout, nunca promueve)."""
 

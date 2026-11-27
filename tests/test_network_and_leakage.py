@@ -1,3 +1,4 @@
+# Este archivo: pruebas del plan de red y de que no hay fuga de datos.
 import ipaddress
 
 import numpy as np

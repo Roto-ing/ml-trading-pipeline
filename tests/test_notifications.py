@@ -1,3 +1,4 @@
+# Este archivo: pruebas de las alertas de Telegram.
 import json
 import logging
 import urllib.error

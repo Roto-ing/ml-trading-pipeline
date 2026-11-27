@@ -1,3 +1,4 @@
+# Este archivo: mide el tiempo serial vs multiprocessing vs Spark con los datos reales.
 """Benchmarks serial vs multiprocessing vs Spark sobre datos REALES y trazables.
 
 Panel real (sin bootstrap sintético): EUR/USD M15, GBP/USD M15, EUR/USD M5 y EUR/USD H1 exportados del terminal MT5

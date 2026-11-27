@@ -1,3 +1,4 @@
+# Este archivo: pruebas de la pagina del paper forward.
 """Página «Paper forward» del dashboard: solo lectura, nunca verde sin VALIDATED, estados vacíos, ledger real y convención horaria sospechosa."""
 
 from __future__ import annotations

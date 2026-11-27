@@ -1,3 +1,4 @@
+# Este archivo: prueba larga: los experimentos dan lo mismo si se repiten.
 """Reproducibilidad extremo a extremo del registro de experimentos (opt-in: toma varios minutos).
 
 Activar con ``ML_TRADING_SLOW_TESTS=1`` y los datos reales exportados en ``data/raw``.

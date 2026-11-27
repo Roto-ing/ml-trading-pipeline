@@ -1,3 +1,4 @@
+# Este archivo: pruebas de las puertas de validacion PAPER.
 """Puertas de validación PAPER: lógica de cada puerta, nunca VALIDATED con RC/SPA desfavorable y la página de auditoría sin verde."""
 
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# Este archivo: protocolo del paper forward y sus adendas (reglas fijas).
 """Protocolo operativo y de promoción del paper forward: adenda 1 al registro congelado.
 
 El registro (``REGISTRY.json``) NO se modifica. Esta adenda fija, ANTES de que exista un solo dato forward, tres cosas que el registro no decía con el detalle necesario:

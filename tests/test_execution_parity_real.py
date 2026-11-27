@@ -1,3 +1,4 @@
+# Este archivo: pruebas de paridad de ejecucion con datos reales.
 """Paridad de ejecución con DATOS REALES de desarrollo (nunca el holdout): referencia independiente ↔ etiquetas ↔ backtest ↔ paper ↔ alpha."""
 
 from __future__ import annotations

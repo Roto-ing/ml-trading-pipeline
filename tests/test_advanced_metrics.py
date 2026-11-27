@@ -1,3 +1,4 @@
+# Este archivo: pruebas de las metricas avanzadas.
 import numpy as np
 import pandas as pd
 import pytest

@@ -1,3 +1,4 @@
+# Este archivo: simulacion Monte Carlo fuera de muestra, en paralelo.
 """Monte Carlo fuera de muestra del modelo congelado (carga CPU-bound paralela).
 
 Cada tarea = un camino: warm-up real (solo para calentar indicadores) +

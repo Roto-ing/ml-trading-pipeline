@@ -1,7 +1,9 @@
+# Este archivo: dibuja las figuras del paper: el diagrama del sistema y la topologia de red.
 """Figuras esquemáticas del paper: diagrama de bloques del sistema y topología de red."""
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import matplotlib
@@ -24,7 +26,8 @@ def _arrow(ax, x0, y0, x1, y1, color="black", style="-|>", ls="-"):
                 arrowprops=dict(arrowstyle=style, color=color, lw=1.0, linestyle=ls, shrinkA=2, shrinkB=2))
 
 
-def system_diagram(path: Path, lang: str = "en") -> str:
+def system_diagram(path: Path, lang: str = "en", tags: bool = True) -> str:
+    # tags=False quita las etiquetas (R1)..(R4) del avance; el informe final usa otra numeracion de requisitos
     T = {
         "en": ["Zone 1 · Ingestion (R1)", "Zone 2 · Parallel / distributed processing (R2)",
                "Zone 3 · Storage & visualization (R3) · DMZ (R4)", "MT5 broker\n(NAT, R4)", "Export + manifest\nSHA-256 · UTC QC",
@@ -39,6 +42,8 @@ def system_diagram(path: Path, lang: str = "en") -> str:
                "Panel real\n≥100k filas", "Apache Spark\nETL local[n]", "Serial vs MP\nvs Spark",
                "S_n · E_n ·\nthroughput", "Star schema\n(CSV BI)", "Registro +\ndecisión congelada", "Streamlit", "Power BI /\nTableau"],
     }[lang]
+    if not tags:
+        T = [re.sub(r" \(R\d\)", "", t).replace(", R4)", ")") for t in T]
     fig, ax = plt.subplots(figsize=(7.4, 3.7))
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
@@ -78,7 +83,7 @@ def system_diagram(path: Path, lang: str = "en") -> str:
     _arrow(ax, xs[5] + w / 2, 0.58, zx["art"] + w / 2, 0.165)
     _arrow(ax, zx["star"] + w, 0.117, zx["st"], 0.117)
     _arrow(ax, zx["star"] + w / 2, 0.07, zx["pbi"] + w / 2, 0.07, ls=":")
-    out = path / f"sys_architecture_{lang}.png"
+    out = path / f"sys_architecture{'' if tags else '_final'}_{lang}.png"
     fig.savefig(out, dpi=220, bbox_inches="tight")
     plt.close(fig)
     return str(out)

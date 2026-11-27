@@ -1,3 +1,4 @@
+// Este archivo: medidas DAX para pegar en Power BI.
 // Medidas DAX para el modelo de bi_validation (pegar en una tabla de medidas vacía de Power BI)
 
 Estado = SELECTEDVALUE ( fact_strategy_state[state], "n/d" )

@@ -1,3 +1,4 @@
+# Este archivo: pruebas de que Spark da lo mismo que NumPy.
 """El etiquetado triple barrera de Spark (lead/ventanas JVM) coincide con el kernel NumPy."""
 
 import numpy as np

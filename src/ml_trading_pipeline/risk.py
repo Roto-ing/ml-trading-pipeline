@@ -1,3 +1,4 @@
+# Este archivo: reglas de riesgo (tamano de posicion, limites de perdida).
 # risk.py
 """Gestión de riesgo para backtest y paper trading live."""
 

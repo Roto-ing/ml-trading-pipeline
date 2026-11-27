@@ -1,3 +1,4 @@
+# Este archivo: ajustes comunes de las pruebas (datos de ejemplo y sin mandar mensajes reales).
 import pandas as pd
 import pytest
 

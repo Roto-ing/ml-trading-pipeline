@@ -1,3 +1,4 @@
+# Este archivo: pruebas de la DMZ y las ACL de la red.
 """DMZ de borde: segmentación, ACL y trazabilidad segmento → componente del pipeline."""
 
 from __future__ import annotations

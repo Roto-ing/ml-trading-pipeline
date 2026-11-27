@@ -1,3 +1,4 @@
+# Este archivo: junta varios modelos (RF, ExtraTrees, HGB, LightGBM) en uno solo.
 """Ensamble probabilístico con pesos convexos aprendidos fuera de muestra.
 
 Miembros disponibles:

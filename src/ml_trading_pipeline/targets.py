@@ -1,3 +1,4 @@
+# Este archivo: arma las etiquetas del modelo (triple barrera).
 """Targets basados en triple barrier / first touch con filtrado de eventos CUSUM y volatilidad."""
 
 from __future__ import annotations

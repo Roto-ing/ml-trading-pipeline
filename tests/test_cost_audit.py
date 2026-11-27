@@ -1,3 +1,4 @@
+# Este archivo: pruebas de la auditoria de costes.
 """Modelos de coste, comparación mid/bid-ask y regla «no reducir costes sin evidencia»."""
 
 from __future__ import annotations

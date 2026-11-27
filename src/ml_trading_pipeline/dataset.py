@@ -1,3 +1,4 @@
+# Este archivo: arma el dataset y lo parte en train, validation y test por tiempo.
 """Construcción de dataset y particiones temporales."""
 
 from __future__ import annotations

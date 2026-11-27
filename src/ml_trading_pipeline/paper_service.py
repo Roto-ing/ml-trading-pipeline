@@ -1,3 +1,4 @@
+# Este archivo: servicio del paper forward: captura velas y cotizaciones y las guarda en el ledger.
 """Servicio PAPER: captura de velas y quotes (solo lectura), procesado determinista del ledger, salud operativa e informes. NO envía órdenes.
 
 Ciclo (cada vela M15, ``grace_seconds`` después del cierre):

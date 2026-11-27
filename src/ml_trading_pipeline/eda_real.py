@@ -1,3 +1,4 @@
+# Este archivo: analisis exploratorio sobre los datos reales.
 """EDA sobre los datos reales M15 + contexto USD y evidencia de los experimentos (Matplotlib/Seaborn).
 
 Ocho figuras: 1 precio y volatilidad realizada · 2 distribución de retornos M15 (colas) · 3 rango por hora UTC y día ·

@@ -1,3 +1,4 @@
+# Este archivo: las 25 hipotesis economicas pre-registradas y su prueba.
 """Hipótesis económicas pre-registradas para EUR/USD M15 (Fase 4) con descubrimiento → confirmación y contabilidad de multiplicidad.
 
 Diseño (fijado ANTES de calcular ningún resultado; ``PREREGISTRATION.json`` guarda variantes, parámetros y hash):

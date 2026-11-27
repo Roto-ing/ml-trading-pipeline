@@ -1,3 +1,4 @@
+# Este archivo: guarda una foto (hashes) del codigo, datos y reportes antes de cambiar algo.
 """Fase 0: congela la evidencia antes de tocar nada (código, datos, configuración, reportes, artefactos, entorno).
 
 ``python -m ml_trading_pipeline.evidence_snapshot [--label texto]`` escribe ``reports/snapshots/<id>/SNAPSHOT.json``.
